@@ -1,0 +1,92 @@
+name: Signed Android release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: atlas-releases
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.event_name == 'push' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the release tag
+        id: version
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^VERSION_NAME=//p' version.properties | tr -d '\r')"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            printf 'Set VERSION_NAME to x.y.z in version.properties.\n' >&2
+            exit 1
+          fi
+          tag="v$version"
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" != "$tag" ]]; then
+            printf 'Tag must match VERSION_NAME in version.properties (%s).\n' "$tag" >&2
+            exit 1
+          fi
+          printf 'tag=%s\n' "$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: python3 scripts/validate_catalog.py
+      - name: Assemble with the repository signing key
+        env:
+          ATLAS_KEYSTORE_B64: ${{ secrets.ATLAS_KEYSTORE_B64 }}
+          ATLAS_STORE_PASSWORD: ${{ secrets.ATLAS_STORE_PASSWORD }}
+          ATLAS_KEY_ALIAS: ${{ secrets.ATLAS_KEY_ALIAS }}
+          ATLAS_KEY_PASSWORD: ${{ secrets.ATLAS_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for secret in ATLAS_KEYSTORE_B64 ATLAS_STORE_PASSWORD ATLAS_KEY_ALIAS ATLAS_KEY_PASSWORD; do
+            if [[ -z "${!secret}" ]]; then
+              printf 'Missing repository secret %s\n' "$secret" >&2
+              exit 1
+            fi
+          done
+          umask 077
+          export ATLAS_STORE_FILE="$RUNNER_TEMP/atlas-release.p12"
+          trap 'rm -f "$ATLAS_STORE_FILE"' EXIT
+          printf '%s' "$ATLAS_KEYSTORE_B64" | base64 --decode > "$ATLAS_STORE_FILE"
+          unset ATLAS_KEYSTORE_B64
+          bash ./gradlew --no-daemon :app:lintDebug :app:assembleRelease
+      - name: Verify and prepare release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          previous=()
+          releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')"
+          if [[ -n "$releases" ]]; then
+            prior="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+            gh release download "$prior" --repo "$GITHUB_REPOSITORY" --pattern update.json --dir "$RUNNER_TEMP/previous"
+            previous=(--previous "$RUNNER_TEMP/previous/update.json")
+          fi
+          python3 scripts/release_metadata.py --apk app/build/outputs/apk/release/app-release.apk \
+            --sdk "$ANDROID_HOME" --tag "$RELEASE_TAG" --out release-out "${previous[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-signed-release
+          path: release-out/
+          if-no-files-found: error
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            # A normal push protects an existing tag. The Actions token does not start another tag build.
+            git push origin "$GITHUB_SHA:refs/tags/$RELEASE_TAG"
+          fi
+          gh release create "$RELEASE_TAG" release-out/TamLyHoc.apk release-out/update.json \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest --generate-notes --title "Atlas $RELEASE_TAG"
