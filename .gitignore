@@ -1,0 +1,17 @@
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.apk
+*.aab
+.env
+release-out/
+__pycache__/
+.DS_Store
+signing/
+*.b64
