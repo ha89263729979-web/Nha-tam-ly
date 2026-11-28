@@ -1,0 +1,384 @@
+"use strict";
+
+const messages = {
+  vi: {
+    app: "Tâm lý học", nav: "Các mục học tập", people: "Nhà tâm lý học",
+    diagnosis: "Chẩn đoán tâm lý", interventions: "Can thiệp tâm lý",
+    hero: "Các trường phái tâm lý học", schools: "Trường phái & hướng nghiên cứu",
+    search: "Tìm nhà tâm lý học hoặc trường phái", results: "Kết quả tìm kiếm",
+    none: "Không tìm thấy kết quả.", loading: "Đang mở tài liệu…",
+    loadError: "Chưa mở được dữ liệu học tập.", retry: "Thử lại",
+    missing: "Không tìm thấy hồ sơ này.", goHome: "Về danh sách",
+    bio: "Tiểu sử", research: "Hướng nghiên cứu", theories: "Học thuyết và lý thuyết",
+    study: "Nghiên cứu", method: "Cách thực hiện", result: "Kết quả và cách diễn giải",
+    influence: "Ảnh hưởng", from: "Tiếp nhận từ", later: "Ảnh hưởng về sau",
+    works: "Công trình", sources: "Nguồn đọc thêm", portrait: "Nguồn chân dung",
+    figure: "Nguồn hình", timelineSources: "Nguồn trục thời gian",
+    future: "Nội dung sẽ được bổ sung ở các phiên bản sau.",
+    flip: "Chuyển sang tiếng Nga", close: "Đóng", update: "Cập nhật",
+    version: "Phiên bản", available: "Bản mới", check: "Kiểm tra",
+    download: "Tải bản mới", install: "Mở trình cài đặt", notify: "Bật thông báo",
+    installHelp: "Android sẽ yêu cầu bạn xác nhận cài đặt.",
+    status: {
+      idle: "Chưa kiểm tra bản nâng cấp.",
+      current: "Bạn đang dùng phiên bản mới nhất.",
+      available: "Có bản nâng cấp mới. Bản tải sẽ được chuẩn bị tự động khi có Wi-Fi hoặc Ethernet.",
+      downloading: "Đang tải và xác minh bản nâng cấp…",
+      checking: "Đang kiểm tra bản nâng cấp…",
+      ready: "Bản nâng cấp đã sẵn sàng.",
+      offline: "Chưa kết nối được. Ứng dụng sẽ kiểm tra lại khi có mạng.",
+      error: "Chưa xác minh được bản nâng cấp. Bạn có thể kiểm tra lại sau.",
+      unconfigured: "Cập nhật trực tuyến được bật trong bản phát hành từ GitHub.",
+      preview: "Chức năng cập nhật có trong ứng dụng Android."
+    }
+  },
+  ru: {
+    app: "Психология", nav: "Учебные разделы", people: "Психологи",
+    diagnosis: "Психологическая диагностика", interventions: "Психологические интервенции",
+    hero: "Школы психологии", schools: "Школы и направления",
+    search: "Поиск психологов и направлений", results: "Результаты поиска",
+    none: "Ничего не найдено.", loading: "Открываем учебник…",
+    loadError: "Не удалось открыть учебные материалы.", retry: "Повторить",
+    missing: "Профиль не найден.", goHome: "Все направления",
+    bio: "Биография", research: "Темы исследований", theories: "Теории и модели",
+    study: "Исследование", method: "Метод", result: "Результаты и интерпретация",
+    influence: "Влияние", from: "Интеллектуальные истоки", later: "Дальнейшее влияние",
+    works: "Работы", sources: "Источники", portrait: "Источник портрета",
+    figure: "Источник иллюстрации", timelineSources: "Источники хронологии",
+    future: "Материалы появятся в следующих версиях.",
+    flip: "Переключить на вьетнамский", close: "Закрыть", update: "Обновления",
+    version: "Версия", available: "Новая версия", check: "Проверить",
+    download: "Скачать обновление", install: "Открыть установщик", notify: "Включить уведомления",
+    installHelp: "Android попросит подтвердить установку.",
+    status: {
+      idle: "Проверка обновлений ещё не выполнялась.",
+      current: "Установлена последняя версия.",
+      available: "Доступно обновление. Оно загрузится автоматически через Wi‑Fi или Ethernet.",
+      downloading: "Загрузка и проверка обновления…",
+      checking: "Проверка обновлений…",
+      ready: "Обновление готово к установке.",
+      offline: "Не удалось подключиться. При появлении сети проверка повторится.",
+      error: "Не удалось проверить обновление. Повторите попытку позже.",
+      unconfigured: "Обновления включаются в релизной сборке из GitHub.",
+      preview: "Обновления доступны в приложении Android."
+    }
+  }
+};
+
+const screen = document.getElementById("screen");
+const tabs = document.getElementById("tabs");
+const dialog = document.getElementById("release-dialog");
+const packs = new Map();
+const localeKey = "atlas.locale";
+const bridge = window.AtlasAndroid;
+let request = 0;
+let activePack;
+let currentRoute;
+let locale = getStoredLocale();
+let updateState = { state: bridge ? "idle" : "preview", configured: Boolean(bridge) };
+let restoreTopicIds = [];
+let restoreScroll = null;
+
+function getStoredLocale() {
+  let saved;
+  try { saved = localStorage.getItem(localeKey); } catch (_) { /* private WebView storage */ }
+  if (saved === "ru" || saved === "vi") return saved;
+  if (bridge && bridge.initialLanguage() === "ru") return "ru";
+  return String(navigator.language).toLowerCase().startsWith("ru") ? "ru" : "vi";
+}
+
+function escapeHtml(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, char =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+function rich(value) {
+  return escapeHtml(value)
+    .replace(/&lt;(\/?(?:b|i|em|strong))&gt;/gi, "<$1>")
+    .replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+}
+
+function cleanUrl(value) {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" && !parsed.username && !parsed.password ? parsed.href : "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function external(label, url) {
+  const href = cleanUrl(url);
+  return href ? '<a href="' + escapeHtml(href) + '" rel="noreferrer">' + escapeHtml(label) + '</a>' : escapeHtml(label);
+}
+
+function staticImage(value) {
+  return /^media\/[a-z0-9_-]+\.(jpg|png)$/.test(value) ? value : "";
+}
+
+function route() {
+  const path = location.hash.slice(1).split("/").filter(Boolean);
+  if (path[0] === "diagnosis" || path[0] === "interventions") return { tab: path[0], id: "" };
+  if (path[0] === "school" && /^[a-z0-9-]+$/.test(path[1] || "")) return { tab: "people", school: path[1], id: "" };
+  if (path[0] === "person" && /^[a-z0-9-]+$/.test(path[1] || "")) return { tab: "people", id: path[1] };
+  return { tab: "people", id: "" };
+}
+
+async function catalogue(language) {
+  if (packs.has(language)) return packs.get(language);
+  const response = await fetch("data/" + language + ".json");
+  if (!response.ok) throw new Error("catalogue response " + response.status);
+  const pack = await response.json();
+  if (pack.schema !== 1 || pack.locale !== language) throw new Error("catalogue format");
+  packs.set(language, pack);
+  return pack;
+}
+
+function personCount(value) {
+  if (locale === "vi") return value + " hồ sơ";
+  const category = new Intl.PluralRules("ru").select(value);
+  return value + " " + ({ one: "профиль", few: "профиля", many: "профилей", other: "профиля" }[category]);
+}
+
+function header(m, r) {
+  document.documentElement.lang = locale;
+  document.title = m.app;
+  document.getElementById("brand-text").textContent = m.app;
+  document.getElementById("update-button").setAttribute("aria-label", m.update);
+  const language = document.getElementById("language");
+  language.setAttribute("aria-label", m.flip);
+  language.querySelectorAll("[data-lang]").forEach(part => part.classList.toggle("active", part.dataset.lang === locale));
+  tabs.setAttribute("aria-label", m.nav);
+  tabs.innerHTML = [
+    ["people", "book"], ["diagnosis", "diagnosis"], ["interventions", "help"]
+  ].map(([kind, icon]) =>
+    '<a class="tab" href="#/' + kind + '"' + (r.tab === kind ? ' aria-current="page"' : "") + '>' +
+    '<span class="tab-icon" aria-hidden="true"><span class="icon ' + icon + '"></span></span>' +
+    '<span>' + escapeHtml(m[kind]) + '</span></a>').join("");
+}
+
+function schoolCard(school, people) {
+  const first = people.find(p => p.id === school.people[0]);
+  const image = first ? '<img alt="" src="' + staticImage(first.portrait) + '" loading="lazy">' : "";
+  return '<a class="card" href="#/school/' + school.id + '">' + image +
+    '<span class="card-body"><strong class="card-title">' + escapeHtml(school.title) + '</strong>' +
+    '<span class="meta">' + escapeHtml(school.period + " · " + personCount(school.people.length)) + '</span></span><span class="chevron" aria-hidden="true"></span></a>';
+}
+
+function personCard(p) {
+  return '<a class="card" href="#/person/' + p.id + '">' +
+    '<img alt="" src="' + staticImage(p.portrait) + '" loading="lazy">' +
+    '<span class="card-body"><strong class="card-title">' + escapeHtml(p.name) + '</strong>' +
+    '<span class="meta">' + escapeHtml(p.years + " · " + p.country) + '</span></span><span class="chevron" aria-hidden="true"></span></a>';
+}
+
+function filterValue(s) {
+  return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d").trim();
+}
+
+function search(pack, m, query) {
+  const term = filterValue(query);
+  const target = document.getElementById("results");
+  document.getElementById("result-heading").textContent = term ? m.results : m.schools;
+  if (!term) {
+    target.innerHTML = pack.schools.map(s => schoolCard(s, pack.people)).join("");
+    return;
+  }
+  const persons = pack.people.filter(p => [p.name, p.shortName, p.country].some(t => filterValue(t).includes(term)));
+  const schools = pack.schools.filter(s => filterValue(s.title).includes(term));
+  target.innerHTML = persons.map(personCard).concat(schools.map(s => schoolCard(s, pack.people))).join("") ||
+    '<p class="empty">' + escapeHtml(m.none) + '</p>';
+}
+
+function sourceList(items) {
+  if (!items || !items.length) return "";
+  return '<ul class="sources">' + items.map(([label, url]) => '<li>' + external(label, url) + '</li>').join("") + '</ul>';
+}
+
+function cover(pack, m) {
+  const covers = ["calkins", "jung", "pavlov"].map(id => pack.people.find(person => person.id === id)).filter(Boolean);
+  return '<section class="hero"><div class="hero-copy"><h1>' + escapeHtml(m.hero) + '</h1>' +
+    '<p class="hero-meta">' + escapeHtml(personCount(pack.people.length) + (locale === "ru" ? " · с 1879 года" : " · Từ năm 1879")) + '</p></div>' +
+    '<div class="portrait-strip" aria-hidden="true">' + covers.map(p => '<img alt="" src="' + staticImage(p.portrait) + '">').join("") + '</div></section>' +
+    '<label class="search-box"><span class="icon search" aria-hidden="true"></span><input type="search" id="school-search" placeholder="' +
+    escapeHtml(m.search) + '" aria-label="' + escapeHtml(m.search) + '" autocomplete="off"></label>' +
+    '<div class="section-heading"><h2 id="result-heading">' + escapeHtml(m.schools) + '</h2></div>' +
+    '<div id="results" class="stack" aria-live="polite"></div>' +
+    '<details class="theory"><summary><span></span><span>' + escapeHtml(m.timelineSources) + '</span></summary><div class="theory-body">' +
+    sourceList(pack.timelineSources) + '</div></details>';
+}
+
+function backLink(href, title) {
+  return '<a class="back" href="' + href + '"><i aria-hidden="true">←</i><span>' + escapeHtml(title) + '</span></a>';
+}
+
+function roster(pack, m, school) {
+  return backLink("#/people", m.schools) +
+    '<section class="school-header"><div class="period">' + escapeHtml(school.period) + '</div><h1>' + escapeHtml(school.title) + '</h1><p>' +
+    rich(school.description) + '</p></section><div class="section-heading"><h2>' + escapeHtml(m.people) + '</h2>' +
+    '<small>' + escapeHtml(personCount(school.people.length)) + '</small></div>' +
+    '<div class="stack">' + school.people.map(id => personCard(pack.people.find(p => p.id === id))).join("") + '</div>';
+}
+
+function renderTable(rows, label) {
+  if (!rows.length) return "";
+  return '<div class="table-wrap" tabindex="0" aria-label="' + escapeHtml(label) + '"><table>' +
+    '<thead><tr>' + rows[0].map(col => '<th scope="col">' + rich(col) + '</th>').join("") + '</tr></thead>' +
+    '<tbody>' + rows.slice(1).map(row => '<tr>' + row.map((cell, i) =>
+      (i === 0 ? '<th scope="row">' + rich(cell) + '</th>' : '<td>' + rich(cell) + '</td>')).join("") + '</tr>').join("") + '</tbody></table></div>';
+}
+
+function theoryCard(t, i, m) {
+  const open = restoreTopicIds.includes(String(i)) || (restoreScroll === null && i === 0);
+  return '<details class="theory" data-topic="' + i + '"' + (open ? " open" : "") + '><summary><span>' + (i + 1) + '</span><span>' +
+    escapeHtml(t.title) + '</span></summary><div class="theory-body"><p class="works"><b>' + escapeHtml(m.works) + '</b> ' +
+    rich(t.works) + '</p><p>' + rich(t.explanation) + '</p>' + renderTable(t.table, t.title) + '<h3 class="mini">' +
+    escapeHtml(t.evidence_label) + '</h3><p>' + rich(t.evidence) + '</p>' + sourceList(t.sources) + '</div></details>';
+}
+
+function credit(label, item) {
+  if (!item) return "";
+  return '<p class="photo-credit">' + external(label, item.url) + ' · ' + escapeHtml(item.name) +
+    (item.license ? ' · ' + external(item.license, item.licenseUrl) : '') + '</p>';
+}
+
+function profile(pack, m, p) {
+  const school = pack.schools.find(s => s.people.includes(p.id));
+  const sections = ["bio", "theories", "study", "influence"];
+  const figure = p.study.figure;
+  const figureMarkup = figure ?
+    '<figure><img alt="' + escapeHtml(figure.caption) + '" src="' + staticImage(figure.image) + '" loading="lazy"><figcaption><b>' +
+    escapeHtml(figure.kind) + '</b> · ' + escapeHtml(figure.caption) + '</figcaption>' + credit(m.figure, figure.credit) + '</figure>' : "";
+  return backLink("#/school/" + school.id, school.title) +
+    '<div class="person-top"><img alt="' + escapeHtml(p.name) + '" src="' + staticImage(p.portrait) + '"><div>' +
+    '<span class="period">' + escapeHtml(p.schoolNote) + '</span><h1>' + escapeHtml(p.name) + '</h1><p class="meta">' +
+    escapeHtml(p.years + " · " + p.country) + '</p></div></div>' +
+    '<nav class="jumpbar" aria-label="' + escapeHtml(m.nav) + '">' + sections.map(s => '<button data-jump="' + s + '" type="button">' + escapeHtml(m[s]) + '</button>').join("") +
+    '</nav><article class="reading">' +
+    '<section id="bio"><h2>' + escapeHtml(m.bio) + '</h2><p>' + rich(p.bio) + '</p><h3>' + escapeHtml(m.research) + '</h3><p>' +
+    rich(p.research) + '</p>' + credit(m.portrait, p.portraitCredit) + '</section>' +
+    '<section id="theories"><h2>' + escapeHtml(m.theories) + '</h2>' + p.theories.map((t,i) => theoryCard(t,i,m)).join("") + '</section>' +
+    '<section id="study"><h2>' + escapeHtml(m.study) + '</h2><div class="spread"><h3 class="mini">' + escapeHtml(p.study.title) +
+    '</h3><h3>' + escapeHtml(m.method) + '</h3><p>' + rich(p.study.method) + '</p><h3>' + escapeHtml(m.result) + '</h3><p>' +
+    rich(p.study.result) + '</p>' + figureMarkup + '</div></section>' +
+    '<section id="influence"><h2>' + escapeHtml(m.influence) + '</h2><div class="spread"><h3 class="mini">' + escapeHtml(m.from) +
+    '</h3><p>' + rich(p.influences.from) + '</p><h3>' + escapeHtml(m.later) + '</h3><p>' + rich(p.influences.later) +
+    '</p></div><h3>' + escapeHtml(m.sources) + '</h3>' + sourceList(p.sources) + '</section></article>';
+}
+
+function missing(m) {
+  return '<p class="empty">' + escapeHtml(m.missing) + '</p>' + backLink("#/people", m.goHome);
+}
+
+async function render() {
+  const thisRequest = ++request;
+  const m = messages[locale];
+  const next = route();
+  currentRoute = next;
+  header(m, next);
+  screen.setAttribute("aria-busy", "true");
+  if (dialog.open) paintUpdates();
+  try {
+    const nextPack = await catalogue(locale);
+    if (thisRequest !== request) return;
+    activePack = nextPack;
+    if (next.tab !== "people") {
+      screen.innerHTML = '<section class="placeholder"><h1>' + escapeHtml(m[next.tab]) +
+        '</h1><p>' + escapeHtml(m.future) + '</p></section>';
+    } else if (next.id) {
+      const person = activePack.people.find(p => p.id === next.id);
+      screen.innerHTML = person ? profile(activePack, m, person) : missing(m);
+    } else if (next.school) {
+      const school = activePack.schools.find(s => s.id === next.school);
+      screen.innerHTML = school ? roster(activePack, m, school) : missing(m);
+    } else {
+      screen.innerHTML = cover(activePack, m);
+      const input = document.getElementById("school-search");
+      input.addEventListener("input", () => search(activePack, messages[locale], input.value));
+      search(activePack, m, "");
+    }
+    window.scrollTo(0, restoreScroll === null ? 0 : restoreScroll);
+    restoreTopicIds = [];
+    restoreScroll = null;
+  } catch (failure) {
+    if (thisRequest !== request) return;
+    screen.innerHTML = '<p class="empty">' + escapeHtml(m.loadError) +
+      '</p><button type="button" class="action" id="retry">' + escapeHtml(m.retry) + '</button>';
+    document.getElementById("retry").addEventListener("click", render);
+  } finally {
+    if (thisRequest === request) screen.setAttribute("aria-busy", "false");
+  }
+}
+
+function paintUpdates() {
+  const m = messages[locale];
+  const u = updateState;
+  const busy = u.state === "checking" || u.state === "downloading";
+  document.getElementById("update-dot").hidden = !["available", "ready"].includes(u.state);
+  if (!dialog.open) return;
+  dialog.innerHTML = '<div class="dialog-head"><h2 id="release-title">' + escapeHtml(m.update) +
+    '</h2><button type="button" class="close" data-update="close" aria-label="' + escapeHtml(m.close) + '">×</button></div>' +
+    (u.current ? '<p class="meta">' + escapeHtml(m.version + " " + u.current) + '</p>' : "") +
+    (u.available ? '<p class="meta">' + escapeHtml(m.available + " " + u.available) + '</p>' : "") +
+    '<p class="status-text" role="status">' + escapeHtml(m.status[u.state] || m.status.idle) + '</p>' +
+    (u.state === "ready" ? '<p class="meta">' + escapeHtml(m.installHelp) + '</p>' : "") +
+    (u.configured ? '<div class="dialog-actions"><button type="button" class="action secondary" data-update="check"' +
+      (busy ? " disabled" : "") + '>' + escapeHtml(m.check) + '</button>' +
+      (u.state === "available" ? '<button type="button" class="action" data-update="download">' + escapeHtml(m.download) + '</button>' : "") +
+      (u.state === "ready" ? '<button type="button" class="action" data-update="install">' + escapeHtml(m.install) + '</button>' : "") +
+      (!u.notifications ? '<button type="button" class="action secondary" data-update="notify">' + escapeHtml(m.notify) + '</button>' : "") +
+      '</div>' : "");
+}
+
+window.atlasUpdateChanged = () => {
+  if (!bridge) return;
+  try { updateState = JSON.parse(bridge.getUpdateState()); } catch (_) { updateState = {state:"error", configured:true}; }
+  paintUpdates();
+};
+
+window.atlasBack = () => {
+  if (dialog.open) { dialog.close(); return true; }
+  if (!currentRoute) return false;
+  if (currentRoute.id && activePack) {
+    const school = activePack.schools.find(s => s.people.includes(currentRoute.id));
+    location.replace(school ? "#/school/" + school.id : "#/people");
+    return true;
+  }
+  if (currentRoute.school || currentRoute.tab !== "people") {
+    location.replace("#/people");
+    return true;
+  }
+  return false;
+};
+
+screen.addEventListener("click", event => {
+  const control = event.target.closest("[data-jump]");
+  if (control) document.getElementById(control.dataset.jump).scrollIntoView({block:"start"});
+});
+dialog.addEventListener("click", event => {
+  const button = event.target.closest("[data-update]");
+  if (!button) return;
+  const action = button.dataset.update;
+  if (action === "close") { dialog.close(); return; }
+  if (!bridge) return;
+  if (action === "check") bridge.checkUpdate();
+  if (action === "download") bridge.downloadUpdate();
+  if (action === "install") bridge.installUpdate();
+  if (action === "notify") bridge.enableNotifications();
+});
+document.getElementById("update-button").addEventListener("click", () => {
+  dialog.showModal();
+  if (bridge) window.atlasUpdateChanged();
+  else paintUpdates();
+});
+document.getElementById("language").addEventListener("click", () => {
+  restoreTopicIds = Array.from(screen.querySelectorAll("details[data-topic][open]"), element => element.dataset.topic);
+  restoreScroll = window.scrollY;
+  locale = locale === "vi" ? "ru" : "vi";
+  try { localStorage.setItem(localeKey, locale); } catch (_) { /* private WebView storage */ }
+  if (bridge) bridge.setLanguage(locale);
+  render();
+});
+window.addEventListener("hashchange", render);
+render();
+window.atlasUpdateChanged();

@@ -1,0 +1,82 @@
+plugins {
+    id 'com.android.application'
+}
+
+def applicationPackage = 'app.tamlyhoc.atlas'
+def releaseVersion = new Properties()
+rootProject.file('version.properties').withInputStream { releaseVersion.load(it) }
+def code = Integer.parseInt(releaseVersion.getProperty('VERSION_CODE'))
+def releaseName = releaseVersion.getProperty('VERSION_NAME')
+if (code <= 0 || !(releaseName ==~ /[0-9]+\.[0-9]+\.[0-9]+/)) {
+    throw new GradleException('Set VERSION_CODE to a positive integer and VERSION_NAME to x.y.z.')
+}
+
+def releaseRepo = providers.gradleProperty('updateRepo')
+    .orElse(providers.environmentVariable('GITHUB_REPOSITORY'))
+    .getOrElse('')
+if (releaseRepo && (!(releaseRepo ==~ /[A-Za-z0-9-]+\/[A-Za-z0-9._-]+/) || releaseRepo.contains('..'))) {
+    throw new GradleException('updateRepo must have the form owner/repository.')
+}
+
+def storePath = System.getenv('ATLAS_STORE_FILE')
+def storePasswordEnv = System.getenv('ATLAS_STORE_PASSWORD')
+def keyAliasEnv = System.getenv('ATLAS_KEY_ALIAS')
+def keyPasswordEnv = System.getenv('ATLAS_KEY_PASSWORD')
+def hasSigning = storePath && file(storePath).isFile() && storePasswordEnv && keyAliasEnv && keyPasswordEnv
+
+android {
+    namespace = applicationPackage
+    compileSdk = 35
+    buildToolsVersion = '35.0.0'
+    defaultConfig {
+        applicationId = applicationPackage
+        minSdk = 26
+        targetSdk = 35
+        versionCode = code
+        versionName = releaseName
+        buildConfigField 'String', 'UPDATE_REPOSITORY', '"' + releaseRepo + '"'
+    }
+    buildFeatures {
+        buildConfig = true
+    }
+    signingConfigs {
+        release {
+            if (hasSigning) {
+                storeFile = file(storePath)
+                storeType = 'PKCS12'
+                storePassword = storePasswordEnv
+                keyAlias = keyAliasEnv
+                keyPassword = keyPasswordEnv
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix = '.debug'
+            versionNameSuffix = '-debug'
+            buildConfigField 'String', 'UPDATE_REPOSITORY', '""'
+        }
+        release {
+            if (hasSigning) signingConfig = signingConfigs.release
+            minifyEnabled = false
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+tasks.configureEach {
+    if (name == 'preReleaseBuild') {
+        doFirst {
+            if (!hasSigning) throw new GradleException('Release signing requires the four ATLAS_* inputs.')
+            if (!releaseRepo) throw new GradleException('Release requires an update repository. Set -PupdateRepo=owner/repository.')
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+}

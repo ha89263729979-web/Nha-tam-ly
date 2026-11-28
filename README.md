@@ -1,1 +1,73 @@
-# Nha-tam-ly
+# Tâm lý học · Психология
+
+Ứng dụng Android học lịch sử tâm lý học bằng tiếng Việt và tiếng Nga. Bản 1.0.0 có 14 trường phái hoặc hướng nghiên cứu, 25 hồ sơ, 110 mục lý thuyết và các nghiên cứu minh họa. Vào **Nhà tâm lý học**, chọn trường phái rồi chạm vào chân dung để đọc hồ sơ. Nút **VI / RU** chuyển ngôn ngữ ngay tại trang đang đọc. Hai mục **Chẩn đoán tâm lý** và **Can thiệp tâm lý** có màn hình chờ để bổ sung nội dung trong các bản sau.
+
+Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
+
+## Tạo APK đã ký trên trang web GitHub
+
+1. Tạo một kho **Public** trên tài khoản GitHub. Giải nén ZIP rồi kéo nội dung bên trong thư mục dự án vào **uploading an existing file** hoặc **Code → Add file → Upload files**. Đưa **app/**, **gradle/**, **.github/**, **.gitignore**, **version.properties** và các tệp còn lại vào thư mục gốc của kho. Commit vào nhánh mặc định, thường tên **main**.
+2. Dùng lại khóa ký đã có cho ứng dụng. Với ứng dụng mới, vào **Code → Codespaces → Create codespace** trên nhánh mặc định. Trong trình soạn thảo mở trong trình duyệt, chọn **Terminal → New Terminal** và chạy lệnh dưới đây. Nhập cùng một mật khẩu hai lần khi được hỏi. Tệp khóa và bản Base64 nằm trong **signing/**. Tải tệp **atlas-release.p12** bằng menu **Download** trong Explorer để giữ bản sao riêng tư cùng mật khẩu.
+
+   ~~~bash
+   bash scripts/create-signing-key.sh
+   ~~~
+
+3. Trong kho GitHub, mở **Settings → Secrets and variables → Actions → New repository secret**, rồi tạo bốn secrets.
+
+   | Secret | Giá trị |
+   |---|---|
+   | ATLAS_KEYSTORE_B64 | Nội dung tệp **signing/atlas-release.p12.b64**, hoặc Base64 của kho PKCS12 mà bạn dùng. |
+   | ATLAS_STORE_PASSWORD | Mật khẩu kho khóa. |
+   | ATLAS_KEY_ALIAS | Bí danh của khóa, mặc định từ script là **atlas-release**. |
+   | ATLAS_KEY_PASSWORD | Mật khẩu khóa. Với kho PKCS12 tạo bằng script, dùng cùng mật khẩu kho. |
+
+4. Mở **Actions → Signed Android release → Run workflow**, chọn nhánh mặc định rồi bấm **Run workflow** lần nữa. Workflow đọc **VERSION_NAME** trong **version.properties**, biên dịch APK, rồi tạo thẻ **v1.0.0** cho bản đầu. Workflow cũng nhận thẻ **v*** được đẩy từ Git.
+5. Khi lượt chạy hiện **Success**, vào **Releases → Atlas v1.0.0 → Assets**. Tải **TamLyHoc.apk** để cài lần đầu. Tệp **update.json** được dùng để kiểm tra bản nâng cấp.
+
+Workflow kiểm tra dữ liệu song ngữ, dựng APK, xác minh chữ ký và tạo SHA-256 từ đúng APK được phát hành. Địa chỉ kho cập nhật được đưa vào bản release từ tên kho GitHub. Kho công khai chỉ cần cho việc tải bản phát hành trên điện thoại. Các secrets ký chỉ được workflow dùng lúc dựng APK.
+
+## Sửa nội dung và phát hành bản tiếp theo
+
+| Việc cần làm | Nơi sửa |
+|---|---|
+| Sửa nội dung tiếng Việt | **app/src/main/assets/data/vi.json** |
+| Sửa nội dung tiếng Nga | **app/src/main/assets/data/ru.json** |
+| Thêm hoặc đổi ảnh | **app/src/main/assets/media/** |
+| Sửa nhãn giao diện, màn hình hoặc bố cục | **app/src/main/assets/atlas.js**, **atlas.css**, **index.html** |
+| Bổ sung Chẩn đoán hoặc Can thiệp | Các tuyến **diagnosis** và **interventions** trong **atlas.js** |
+| Đổi phiên bản | **version.properties** |
+
+Mỗi hồ sơ có một **id** ổn định, ví dụ **jung**. Để thêm người, chép cấu trúc của một hồ sơ có sẵn vào mảng **people** trong cả hai tệp ngôn ngữ, đổi id và bổ sung id đó vào mảng **people** của trường phái tương ứng trong **schools**. Hai tệp dùng cùng danh sách id, thứ tự mục và cấu trúc bảng. Nguồn dùng cặp **[tên hiển thị, URL HTTPS]**. Các thẻ định dạng trong văn bản gồm **b**, **i**, **em**, **strong** và **br**.
+
+~~~bash
+python3 scripts/validate_catalog.py
+~~~
+
+Tăng **VERSION_CODE** sau mỗi bản phát hành. Chẳng hạn bản **1.1.0** sau **1.0.0** có mã **2** và thẻ **v1.1.0**. Lưu nội dung và **version.properties** vào nhánh mặc định, sau đó bấm **Run workflow**. Workflow so sánh với bản Release trước để kiểm tra mã phiên bản, tên gói và chứng chỉ ký. Dùng cùng kho GitHub và khóa ký cho các bản nâng cấp.
+
+## Cập nhật trên điện thoại
+
+Ứng dụng kiểm tra khi mở và định kỳ khoảng 12 giờ khi có mạng, theo lịch nền của Android. Với Wi-Fi hoặc Ethernet không tính lưu lượng, APK mới được tải tự động. Nút cập nhật cũng cho phép kiểm tra hoặc tải thủ công. Bật thông báo trong hộp cập nhật nếu bạn muốn được báo khi có bản mới.
+
+Trước khi mở trình cài đặt, ứng dụng kiểm tra kích thước, SHA-256, tên gói, mã phiên bản và chứng chỉ của APK so với bản đang cài. Android có thể yêu cầu cấp quyền cài từ nguồn này trong Cài đặt. Sau đó người dùng xác nhận cài đặt trong trình cài đặt hệ thống. Thư viện vẫn đọc được khi mạng hoặc máy chủ phát hành gián đoạn.
+
+- [Cách Android ký và cập nhật ứng dụng](https://developer.android.com/studio/publish/app-signing)
+- [Quyền cài từ một nguồn trên Android](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls())
+- [Địa chỉ tài nguyên của GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)
+
+## Kiểm tra trước khi đẩy lên GitHub
+
+Dùng JDK 17, Android SDK 35 và Build Tools 35.0.0. Từ thư mục gốc, cấu hình **ANDROID_HOME** tới SDK rồi chạy các lệnh dưới đây. Bản debug dùng mã gói riêng để kiểm tra giao diện và thư viện.
+
+~~~bash
+bash ./gradlew --no-daemon :app:lintDebug :app:assembleDebug
+~~~
+
+Có thể xem giao diện học liệu ở trình duyệt qua máy chủ cục bộ.
+
+~~~bash
+python3 -m http.server 8080 --bind 127.0.0.1 --directory app/src/main/assets
+~~~
+
+Mở [http://127.0.0.1:8080](http://127.0.0.1:8080). Nguồn ảnh, giấy phép được ghi trong hồ sơ và [MEDIA_CREDITS.md](MEDIA_CREDITS.md).

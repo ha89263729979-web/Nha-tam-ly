@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f6ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="atlas.css">
+  <script src="atlas.js" defer></script>
+  <title>Tâm lý học</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/people">
+        <span class="brand-mark" aria-hidden="true"><span class="icon book"></span></span>
+        <span id="brand-text">Tâm lý học</span>
+      </a>
+      <div class="tools">
+        <button class="icon-button" id="update-button" type="button" aria-label="Cập nhật">
+          <span class="icon upgrade" aria-hidden="true"></span>
+          <span class="status-dot" id="update-dot" hidden></span>
+        </button>
+        <button class="lang" id="language" type="button" aria-label="Chuyển sang tiếng Nga">
+          <span class="lang-part active" data-lang="vi">VI</span><span class="lang-part" data-lang="ru">RU</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="content" id="screen" tabindex="-1" aria-busy="true">
+    <p class="loading">Đang mở tài liệu…</p>
+  </main>
+  <nav class="tabbar" id="tabs" aria-label="Các mục học tập"></nav>
+  <dialog id="release-dialog" aria-labelledby="release-title"></dialog>
+  <noscript>Ứng dụng cần JavaScript để mở hồ sơ học tập.</noscript>
+</body>
+</html>
