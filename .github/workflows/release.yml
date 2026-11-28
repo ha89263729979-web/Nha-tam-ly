@@ -34,8 +34,21 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Prepare Android SDK 35
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:?ANDROID_HOME is not set on the runner}"
+          platform="$sdk/platforms/android-35/android.jar"
+          build_tools="$sdk/build-tools/35.0.0"
+
+          if [[ ! -r "$platform" || ! -x "$build_tools/aapt" || ! -x "$build_tools/apksigner" ]]; then
+            "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" 'platforms;android-35' 'build-tools;35.0.0'
+          fi
+          if [[ ! -r "$platform" || ! -x "$build_tools/aapt" || ! -x "$build_tools/apksigner" ]]; then
+            printf 'Android SDK 35 or Build Tools 35.0.0 are missing in %s\n' "$sdk" >&2
+            exit 1
+          fi
+          printf 'Android SDK 35 and Build Tools 35.0.0 ready in %s\n' "$sdk"
       - run: python3 scripts/validate_catalog.py
       - name: Assemble with the repository signing key
         env:
