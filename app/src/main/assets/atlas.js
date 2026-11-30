@@ -308,12 +308,14 @@ function profile(pack, m, p) {
   const sections = ["bio", "theories", "study", "influence"];
   const portrait = staticImage(p.portrait);
   const image = portrait ? '<img alt="' + escapeHtml(p.name) + '" src="' + portrait + '">' : "";
+  const portraitLabel = p.portraitCredit && p.portraitCredit.label;
   const studies = p.studies ? p.studies.map((item, i) => profileRecord(item, "study-" + i, i === 0)).join("") :
     singleStudy(p.study, m);
   return backLink(parent.href, parent.title) +
     '<div class="person-top' + (portrait ? '' : ' person-top-text') + '">' + image + '<div>' +
     '<span class="period">' + escapeHtml(p.schoolNote) + '</span><h1>' + escapeHtml(p.name) + '</h1><p class="meta">' +
-    escapeHtml(p.years + " · " + p.country) + '</p></div></div>' +
+    escapeHtml(p.years + " · " + p.country) + '</p>' +
+    (portraitLabel ? '<p class="meta portrait-label">' + escapeHtml(portraitLabel) + '</p>' : '') + '</div></div>' +
     '<nav class="jumpbar" aria-label="' + escapeHtml(m.nav) + '">' + sections.map(s => '<button data-jump="' + s + '" type="button">' + escapeHtml(m[s]) + '</button>').join("") +
     '</nav><article class="reading">' +
     '<section id="bio"><h2>' + escapeHtml(m.bio) + '</h2><p>' + rich(p.bio) + '</p><h3>' + escapeHtml(m.research) + '</h3><p>' +

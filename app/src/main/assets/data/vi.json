@@ -3555,8 +3555,13 @@
       "years": "1873–1933",
       "country": "Budapest",
       "schoolNote": "Phân tâm học cổ điển",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/ferenczi.jpg",
+      "portraitCredit": {
+        "name": "Aladár Székely, thập niên 1910 · Hội Sándor Ferenczi, Budapest · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:FerencziS%C3%A1ndor.jpg",
+        "license": "Phạm vi công cộng",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
       "bio": "Ferenczi sinh tại Miskolc, học y ở Vienna và hành nghề tại Budapest. Ông gặp Freud năm 1908, góp phần thành lập Hội Phân tâm học Hungary năm 1913 và chủ trì một giai đoạn phát triển quan trọng của phân tâm học Budapest. Trục nghiên cứu của ông đi từ nhập nội và chuyển di đến sang chấn liên cá nhân và việc quan hệ trị liệu có thể khơi lại hoặc giúp xử lý trải nghiệm ấy.",
       "research": "Nhập nội, sang chấn và quan hệ giữa nhà phân tích và người bệnh.",
       "theories": [
@@ -3770,8 +3775,14 @@
       "years": "1870–1937",
       "country": "Vienna và Hoa Kỳ",
       "schoolNote": "Tâm lý học cá nhân",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/adler.jpg",
+      "portraitCredit": {
+        "name": "Tác giả khuyết danh · Thư viện ảnh của Đại học Bang Sonoma · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Alfred_Adler.jpg",
+        "label": "Tranh chân dung bằng bút chì",
+        "license": "Phạm vi công cộng",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
       "bio": "Adler học y ở Vienna, tham gia nhóm thảo luận của Freud rồi tách ra năm 1911 để xây dựng tâm lý học cá nhân (individual psychology). Sau Thế chiến thứ nhất, ông đưa cách tiếp cận của mình vào tư vấn trẻ em, gia đình và nhà trường. Ông nghiên cứu cách con người ứng phó với những giới hạn cảm nhận được, hình thành mục đích sống và tạo vị trí trong cộng đồng. Từ «cá nhân» trong tên trường phái nhấn mạnh con người như một chỉnh thể.",
       "research": "Cảm thức tự ti, bù trừ, mục đích sống và hứng thú xã hội.",
       "theories": [
@@ -3975,8 +3986,13 @@
       "years": "1895–1982",
       "country": "Vienna và London",
       "schoolNote": "Tâm lý học cái tôi",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/anna-freud.jpg",
+      "portraitCredit": {
+        "name": "Anefo · Lưu trữ Quốc gia Hà Lan, ảnh số 923-9360 · Thu nhỏ và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Anna_Freud_1957.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
       "bio": "Anna Freud từng dạy học trước khi thực hành phân tâm học trẻ em. Sau khi gia đình đến London năm 1938, bà cùng Dorothy Burlingham tổ chức cơ sở chăm sóc trẻ trong chiến tranh. Bà và Kate Friedlander xây dựng các khóa đào tạo tại Hampstead năm 1947, rồi phát triển phòng khám trẻ em năm 1952. Công trình của bà kết hợp quan sát trực tiếp, tư liệu từ cha mẹ và việc tái dựng kinh nghiệm qua phân tích.",
       "research": "Phòng vệ của cái tôi, phân tâm trẻ em và các tuyến phát triển.",
       "theories": [
@@ -4215,8 +4231,13 @@
       "years": "1902–1994",
       "country": "Đức, Áo và Hoa Kỳ",
       "schoolNote": "Tâm lý học cái tôi",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/erikson.jpg",
+      "portraitCredit": {
+        "name": "Nhiếp ảnh gia khuyết danh · WPClipart · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Erik_Erikson.jpg",
+        "license": "Phạm vi công cộng tại Hoa Kỳ",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Erik_Erikson.jpg#Licensing"
+      },
       "bio": "Erikson được đào tạo phân tâm học tại Vienna, nơi ông làm việc trong môi trường giáo dục của Dorothy Burlingham và được Anna Freud phân tích. Sang Hoa Kỳ năm 1933, ông làm việc tại nhiều cơ sở nghiên cứu trẻ em và giảng dạy, trong đó có Harvard, Yale và Berkeley. Quan tâm trung tâm của ông là vai trò của cái tôi trong việc tạo liên tục cho đời sống cá nhân qua những chuyển tiếp xã hội, từ ấu thơ đến tuổi già.",
       "research": "Bản sắc cái tôi, phát triển tâm lý–xã hội và văn hóa.",
       "theories": [
@@ -4458,8 +4479,13 @@
       "years": "1913–1981",
       "country": "Vienna và Chicago",
       "schoolNote": "Tâm lý học cái tự thể",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/kohut.jpg",
+      "portraitCredit": {
+        "name": "Nhiếp ảnh gia khuyết danh · Bìa áo sách The Analysis of the Self, 1971 · Cắt khung, chuyển xám và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Heinz_Kohut_dust_jacket_author_photo_(1971).jpg",
+        "license": "Phạm vi công cộng tại Hoa Kỳ",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Heinz_Kohut_dust_jacket_author_photo_(1971).jpg#Licensing"
+      },
       "bio": "Kohut học y ở Vienna và xây dựng sự nghiệp thần kinh học, tâm thần học và phân tâm học tại Chicago. Từ đào tạo phân tâm cổ điển, ông chuyển dần sang nghiên cứu sự gắn kết của cảm thức về mình, lòng tự trọng và kinh nghiệm mong đợi một người khác giúp duy trì các chức năng ấy. Tâm lý học bản thể ở đây là self psychology, còn được dịch là tâm lý học cái tự thể. Vấn đề trọng tâm là sự tổ chức của kinh nghiệm về mình theo thời gian.",
       "research": "Cái tự thể, đồng cảm và chuyển di đối tượng tự thể.",
       "theories": [
@@ -4676,8 +4702,14 @@
       "years": "1907–1990",
       "country": "London",
       "schoolNote": "Gắn bó và tâm trí hóa",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/bowlby.jpg",
+      "portraitCredit": {
+        "name": "Everett Waters · Chi tiết từ kỷ niệm chương Bowlby–Ainsworth · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Bowlby-Ainsworth_Award.jpg",
+        "label": "Chân dung khắc trên kỷ niệm chương",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
       "bio": "Bowlby được đào tạo y khoa, tâm thần học và phân tâm trẻ em ở Anh. Kinh nghiệm ở phòng khám hướng dẫn trẻ em và tại Tavistock đưa ông đến câu hỏi về tác động của sự chia xa, mất mát và tính liên tục của chăm sóc. Ông kết hợp phân tâm học với tập tính học, quan sát phát triển và lý thuyết hệ thống điều khiển. Bộ Attachment and Loss gồm các tập về gắn bó (1969), chia xa (1973) và mất mát (1980).",
       "research": "Gắn bó, căn cứ an toàn, chia xa và mất mát.",
       "theories": [
@@ -4894,8 +4926,13 @@
       "years": "Sinh năm 1952",
       "country": "Budapest và London",
       "schoolNote": "Gắn bó và tâm trí hóa",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/fonagy.jpg",
+      "portraitCredit": {
+        "name": "Cfonagy, 2008 · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Fonagy_in_2008.jpg",
+        "license": "Phạm vi công cộng",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
       "bio": "Fonagy được đào tạo tâm lý học thực nghiệm tại University College London và đào tạo phân tâm học trẻ em và người trưởng thành. Ông làm việc với Miriam Steele, Howard Steele, Mary Target, Anthony Bateman và nhiều cộng sự trong các chương trình nghiên cứu phát triển và can thiệp. Công trình tập trung vào việc hiểu hành vi qua trạng thái tâm trí và quan hệ giữa năng lực ấy với gắn bó, điều hòa cảm xúc và thay đổi trong trị liệu.",
       "research": "Tâm trí hóa, chức năng phản tư và điều hòa cảm xúc.",
       "theories": [
@@ -5128,8 +5165,13 @@
       "years": "1885–1952",
       "country": "Berlin, Chicago và New York",
       "schoolNote": "Các hướng phân tâm học xã hội và liên cá nhân",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/horney.jpg",
+      "portraitCredit": {
+        "name": "Fredy Crevanna, 1938 · Bộ sưu tập Renate Horney Patterson · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Karen_Horney_1938.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
       "bio": "Horney học y ở Đức, được đào tạo phân tâm tại Berlin và chuyển sang Hoa Kỳ năm 1932. Sau thời gian làm việc ở Chicago và New York, bà tham gia thành lập American Institute for Psychoanalysis năm 1941. Các công trình trải từ phê bình giả định về giới trong lý thuyết Freud đến nghiên cứu ảnh hưởng của văn hóa, bất an trong quan hệ và sự xa rời cái tôi thực.",
       "research": "Lo âu cơ bản, xung đột liên cá nhân và các yếu tố văn hóa.",
       "theories": [
@@ -5341,8 +5383,13 @@
       "years": "1900–1980",
       "country": "Frankfurt, Hoa Kỳ và Mexico",
       "schoolNote": "Các hướng phân tâm học xã hội và liên cá nhân",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/fromm.jpg",
+      "portraitCredit": {
+        "name": "Müller-May, 1974 · Rainer Funk, Viện Erich Fromm · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Erich_Fromm_1974_(cropped)2.jpg",
+        "license": "CC BY-SA 3.0 DE",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+      },
       "bio": "Fromm được đào tạo xã hội học tại Heidelberg và đào tạo phân tâm học ở Đức. Ông tham gia Viện Nghiên cứu Xã hội Frankfurt, di cư sang Hoa Kỳ trong thập niên 1930 rồi phát triển chương trình đào tạo và nghiên cứu tại Mexico. Ông đặt câu hỏi các thiết chế kinh tế, gia đình và văn hóa hình thành khuynh hướng sống ra sao, và vì sao cá nhân có thể tìm thấy sự thỏa mãn ngay trong những lối hành động xã hội đòi hỏi.",
       "research": "Tính cách xã hội, tự do và các điều kiện phát triển nhân cách.",
       "theories": [
@@ -5536,8 +5583,12 @@
       "years": "1892–1949",
       "country": "Maryland và Washington",
       "schoolNote": "Các hướng phân tâm học xã hội và liên cá nhân",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/sullivan.jpg",
+      "portraitCredit": {
+        "name": "Minh họa tạo cho bản 1.2.4 · Liên kết dẫn đến ảnh tư liệu để đối chiếu · Cắt khung và nén JPEG",
+        "url": "https://www.academia.edu/figures/41600851/figure-2-harry-stack-sullivan-md-photo-graphed-by-margaret",
+        "label": "Chân dung minh họa tạo bằng AI"
+      },
       "bio": "Sullivan là bác sĩ tâm thần Hoa Kỳ. Kinh nghiệm làm việc tại St. Elizabeths và điều trị người có chẩn đoán tâm thần phân liệt tại Sheppard–Pratt đưa ông đến nghiên cứu tương tác trong bệnh viện, lo âu và các mối quan hệ phát triển. Các bài giảng được biên tập thành The Interpersonal Theory of Psychiatry (1953) và The Psychiatric Interview (1954) sau khi ông mất.",
       "research": "Tình huống liên cá nhân, lo âu và phát triển tình bạn.",
       "theories": [
@@ -5752,8 +5803,13 @@
       "years": "1882–1960",
       "country": "Vienna, Berlin và London",
       "schoolNote": "Quan hệ đối tượng",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/klein.jpg",
+      "portraitCredit": {
+        "name": "Douglas Glass, 1952 · Wellcome Collection, L0018518 · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Melanie_Klein_1952.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
       "bio": "Klein sinh ở Vienna, tiếp cận phân tâm học tại Budapest qua Sándor Ferenczi rồi làm việc trong môi trường chịu ảnh hưởng của Karl Abraham ở Berlin. Bà chuyển đến London năm 1926 và phát triển kỹ thuật phân tâm trẻ em bằng trò chơi. Câu hỏi xuyên suốt là trẻ và người lớn tổ chức tình yêu, giận dữ, nỗi sợ mất mát và những hình ảnh về người quan trọng ra sao.",
       "research": "Quan hệ đối tượng sớm, huyễn tưởng vô thức và trò chơi.",
       "theories": [
@@ -5954,8 +6010,13 @@
       "years": "1896–1971",
       "country": "London",
       "schoolNote": "Quan hệ đối tượng",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/winnicott.jpg",
+      "portraitCredit": {
+        "name": "Wellcome Collection, L0016246 · Chân dung cắt từ ảnh chụp nhóm năm 1952 · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Donald_Woods_Winnicott.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
       "bio": "Donald Woods Winnicott thực hành nhi khoa tại Paddington Green Children’s Hospital và đào tạo phân tâm học. Ông làm việc với trẻ, gia đình và các cơ sở chăm sóc trẻ sơ tán trong chiến tranh, trong đó có cộng tác với Clare Britton. Sự kết hợp giữa nhi khoa và phân tâm dẫn ông đến khảo sát vai trò của môi trường chăm sóc đối với sự liên tục của cái tôi, khả năng chơi và tự cảm thấy mình đang sống.",
       "research": "Môi trường chăm sóc, cái tôi thật, đối tượng chuyển tiếp và khả năng chơi.",
       "theories": [
@@ -6153,8 +6214,13 @@
       "years": "1897–1979",
       "country": "Anh và Hoa Kỳ",
       "schoolNote": "Quan hệ đối tượng",
-      "portrait": null,
-      "portraitCredit": null,
+      "portrait": "media/bion.jpg",
+      "portraitCredit": {
+        "name": "Nhiếp ảnh gia khuyết danh, 1916 · Tư liệu Journal of the American Psychoanalytic Association · Cắt khung và nén JPEG",
+        "url": "https://commons.wikimedia.org/wiki/File:Wilfred_Bion_1916.jpg",
+        "license": "Phạm vi công cộng tại Hoa Kỳ",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Wilfred_Bion_1916.jpg#Licensing"
+      },
       "bio": "Wilfred Ruprecht Bion sinh ở Muttra, nay là Mathura thuộc Ấn Độ. Ông học ở Anh, từng tham chiến trong Thế chiến thứ nhất rồi học y và làm việc tại Tavistock. Trong Thế chiến thứ hai, ông cùng John Rickman làm việc tại bệnh viện quân đội. Sau chiến tranh, Bion được Melanie Klein phân tích và phát triển hai mạch nghiên cứu, động lực nhóm và sự hình thành khả năng suy nghĩ từ kinh nghiệm cảm xúc.",
       "research": "Động lực nhóm, chứa đựng và sự hình thành khả năng suy nghĩ.",
       "theories": [

@@ -1,14 +1,16 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.2.3** cập nhật 46 hồ sơ trong ba nhóm **Cảm xúc, tự đánh giá và kiểm soát**, **Động cơ, giá trị và hướng nghiệp** và **Giao tiếp, xung đột và tập thể**. Mỗi hồ sơ có bảy mục, bài luyện, mẫu ghi và nguồn tra cứu. Phần chấm điểm dẫn về bản gốc khi nguồn chỉ mô tả công cụ ở mức danh mục.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.2.4** bổ sung chân dung cho 13 nhà tâm lý học được thêm trong bản 1.2.3. Ảnh xuất hiện ở danh sách và trang hồ sơ của cả hai ngôn ngữ. Nguồn ảnh và quyền sử dụng được ghi trong hồ sơ và [MEDIA_CREDITS.md](MEDIA_CREDITS.md).
 
-Trong **Nhà tâm lý học → Phân tâm học**, chọn một trong tám nhánh trên trục thời gian rồi mở hồ sơ. Mốc trên thẻ là năm của công trình hoặc sự kiện tiêu biểu dùng để sắp thứ tự. Bản này cập nhật 14 hồ sơ với 66 chủ đề lý thuyết và 41 mục nghiên cứu, quan sát hoặc ca lâm sàng. Nút **VI / RU** chuyển ngôn ngữ ngay tại nhánh hoặc hồ sơ đang đọc. Bản tiếng Việt dùng tên tác giả theo cách viết tiếng Anh hoặc phiên âm Latin.
+Phần **Chẩn đoán tâm lý** có 46 hồ sơ cập nhật từ bản 1.2.3 trong ba nhóm **Cảm xúc, tự đánh giá và kiểm soát**, **Động cơ, giá trị và hướng nghiệp** và **Giao tiếp, xung đột và tập thể**. Mỗi hồ sơ có bảy mục, bài luyện, mẫu ghi và nguồn tra cứu. Phần chấm điểm dẫn về bản gốc khi nguồn chỉ mô tả công cụ ở mức danh mục.
+
+Trong **Nhà tâm lý học → Phân tâm học**, chọn một trong tám nhánh trên trục thời gian rồi mở hồ sơ. Mốc trên thẻ là năm của công trình hoặc sự kiện tiêu biểu dùng để sắp thứ tự. Các hồ sơ cập nhật từ bản 1.2.3 có 66 chủ đề lý thuyết và 41 mục nghiên cứu, quan sát hoặc ca lâm sàng. Nút **VI / RU** chuyển ngôn ngữ ngay tại nhánh hoặc hồ sơ đang đọc. Bản tiếng Việt dùng tên tác giả theo cách viết tiếng Anh hoặc phiên âm Latin.
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.2.3
+## Biên dịch bản nâng cấp 1.2.4
 
-Giải nén gói mã nguồn. Với kho đã có bản 1.2.2, tải `app/`, `scripts/`, `version.properties` và `README.md` lên thư mục gốc của nhánh mặc định. Bản này dùng mã phiên bản **6**. Mở **Actions → Signed Android release → Run workflow**. Dùng lại khóa ký và các secrets của bản đang phát hành để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.2.3**.
+Giải nén gói mã nguồn. Với kho đã có bản 1.2.3, tải `app/`, `version.properties`, `README.md` và `MEDIA_CREDITS.md` lên thư mục gốc của nhánh mặc định. Bản này dùng mã phiên bản **7**. Mở **Actions → Signed Android release → Run workflow**. Dùng lại khóa ký và các secrets của bản đang phát hành để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.2.4**.
 
 ## Tạo APK đã ký trên trang web GitHub
 
