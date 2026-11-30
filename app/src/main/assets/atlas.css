@@ -148,6 +148,7 @@ h3 { line-height: 1.35; }
 .person-top h1 { font-size: clamp(1.48rem, 6vw, 3.05rem); margin: 0 0 8px; overflow-wrap: anywhere; }
 .person-top .period { display: block; font-size: .73rem; margin: 0 0 5px; }
 .person-top .meta { line-height: 1.45; font-size: .83rem; margin: 0; }
+.person-top.person-top-text { display: block; padding: clamp(16px, 4vw, 26px); }
 .jumpbar {
   display: flex; gap: 6px; flex-wrap: wrap; margin: 13px 0 0;
 }
@@ -174,6 +175,23 @@ h3 { line-height: 1.35; }
 .theory summary span:first-child { color: var(--clay); font-weight: 700; font-size: .85rem; }
 .theory summary span:nth-child(2) { font-weight: 700; }
 .theory-body { padding: 12px 13px; }
+.profile-record { scroll-margin-top: 75px; }
+.branch-timeline {
+  list-style: none; margin: 0 0 0 5px; padding: 0 0 0 16px;
+  border-left: 2px solid var(--line);
+}
+.branch-timeline > li { position: relative; min-width: 0; }
+.branch-timeline > li::before {
+  content: ""; position: absolute; top: 25px; left: -22px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+}
+.branch-milestone {
+  display: block; margin-top: 4px; color: var(--muted); font-size: .84rem;
+}
+.profile-record summary { grid-template-columns: minmax(0, 1fr) auto; }
+.profile-record summary span:first-child { color: inherit; font-size: inherit; }
+.profile-record table { overflow-wrap: anywhere; }
+.table-note { color: var(--muted); font-size: .88rem; }
 .works { color: var(--muted); font-size: .86rem; margin: 0 0 9px; }
 .table-wrap { overflow-x: auto; margin: 9px 0 10px; }
 table { width: 100%; min-width: 355px; border-collapse: collapse; text-align: left; font-size: .85rem; line-height: 1.45; }
@@ -248,6 +266,7 @@ dialog::backdrop { background: #1e2d28a0; }
   background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
 }
 .diagnosis-detail p:last-child { margin-bottom: 0; }
+.diagnosis-detail p { overflow-wrap: anywhere; }
 .diagnosis-slot { color: var(--muted); }
 .diagnosis-classifications { margin: 0 0 18px; padding-left: 21px; }
 .diagnosis-classifications li { padding-left: 4px; }

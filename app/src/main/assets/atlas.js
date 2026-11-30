@@ -4,7 +4,7 @@ const messages = {
   vi: {
     app: "Tâm lý học", nav: "Các mục học tập", people: "Nhà tâm lý học",
     diagnosis: "Chẩn đoán tâm lý", interventions: "Can thiệp tâm lý",
-    hero: "Các trường phái tâm lý học", schools: "Trường phái & hướng nghiên cứu",
+    hero: "Các trường phái tâm lý học", schools: "Trường phái & hướng nghiên cứu", branches: "Các nhánh theo thời gian",
     search: "Tìm nhà tâm lý học hoặc trường phái", results: "Kết quả tìm kiếm",
     none: "Không tìm thấy kết quả.", loading: "Đang mở tài liệu…",
     loadError: "Chưa mở được dữ liệu học tập.", retry: "Thử lại",
@@ -35,7 +35,7 @@ const messages = {
   ru: {
     app: "Психология", nav: "Учебные разделы", people: "Психологи",
     diagnosis: "Психологическая диагностика", interventions: "Психологические интервенции",
-    hero: "Школы психологии", schools: "Школы и направления",
+    hero: "Школы психологии", schools: "Школы и направления", branches: "Направления в хронологическом порядке",
     search: "Поиск психологов и направлений", results: "Результаты поиска",
     none: "Ничего не найдено.", loading: "Открываем учебник…",
     loadError: "Не удалось открыть учебные материалы.", retry: "Повторить",
@@ -78,7 +78,7 @@ let locale = getStoredLocale();
 let updateState = { state: bridge ? "idle" : "preview", configured: Boolean(bridge) };
 let restoreTopicIds = [];
 let restoreScroll = null;
-let restoreDiagnosis = null;
+let restoreReading = null;
 
 function getStoredLocale() {
   let saved;
@@ -119,10 +119,14 @@ function staticImage(value) {
 
 function route() {
   const path = location.hash.slice(1).split("/").filter(Boolean);
-  if (path[0] === "diagnosis") return { tab: "diagnosis", parts: path.slice(1) };
-  if (path[0] === "interventions") return { tab: "interventions" };
-  if (path[0] === "school" && /^[a-z0-9-]+$/.test(path[1] || "")) return { tab: "people", school: path[1], id: "" };
-  if (path[0] === "person" && /^[a-z0-9-]+$/.test(path[1] || "")) return { tab: "people", id: path[1] };
+  const [kind, id, branch] = path;
+  if (kind === "diagnosis") return { tab: "diagnosis", parts: path.slice(1) };
+  if (kind === "interventions") return { tab: "interventions" };
+  const slug = /^[a-z0-9-]+$/;
+  if (kind === "school" && slug.test(id || "") && (branch === undefined || slug.test(branch))) {
+    return { tab: "people", school: id, branch };
+  }
+  if (kind === "person" && slug.test(id || "")) return { tab: "people", id };
   return { tab: "people", id: "" };
 }
 
@@ -160,17 +164,30 @@ function header(m, r) {
     '<span>' + escapeHtml(m[kind]) + '</span></a>').join("");
 }
 
+function schoolPath(school, branch) {
+  return "#/school/" + school.id + (branch ? "/" + branch.id : "");
+}
+
+function categoryCard(href, category, image = "") {
+  const count = personCount(category.people.length);
+  const detail = category.period ? category.period + " · " + count : count;
+  const milestone = category.milestone ? '<span class="branch-milestone">' + escapeHtml(category.milestone) + '</span>' : "";
+  return '<a class="card" href="' + href + '">' + image +
+    '<span class="card-body"><strong class="card-title">' + escapeHtml(category.title) + '</strong>' +
+    '<span class="meta">' + escapeHtml(detail) + '</span>' + milestone + '</span><span class="chevron" aria-hidden="true"></span></a>';
+}
+
 function schoolCard(school, people) {
   const first = people.find(p => p.id === school.people[0]);
-  const image = first ? '<img alt="" src="' + staticImage(first.portrait) + '" loading="lazy">' : "";
-  return '<a class="card" href="#/school/' + school.id + '">' + image +
-    '<span class="card-body"><strong class="card-title">' + escapeHtml(school.title) + '</strong>' +
-    '<span class="meta">' + escapeHtml(school.period + " · " + personCount(school.people.length)) + '</span></span><span class="chevron" aria-hidden="true"></span></a>';
+  const portrait = first && staticImage(first.portrait);
+  const image = portrait ? '<img alt="" src="' + portrait + '" loading="lazy">' : "";
+  return categoryCard(schoolPath(school), school, image);
 }
 
 function personCard(p) {
-  return '<a class="card" href="#/person/' + p.id + '">' +
-    '<img alt="" src="' + staticImage(p.portrait) + '" loading="lazy">' +
+  const portrait = staticImage(p.portrait);
+  const image = portrait ? '<img alt="" src="' + portrait + '" loading="lazy">' : "";
+  return '<a class="card" href="#/person/' + p.id + '">' + image +
     '<span class="card-body"><strong class="card-title">' + escapeHtml(p.name) + '</strong>' +
     '<span class="meta">' + escapeHtml(p.years + " · " + p.country) + '</span></span><span class="chevron" aria-hidden="true"></span></a>';
 }
@@ -189,7 +206,9 @@ function search(pack, m, query) {
   }
   const persons = pack.people.filter(p => [p.name, p.shortName, p.country].some(t => filterValue(t).includes(term)));
   const schools = pack.schools.filter(s => filterValue(s.title).includes(term));
-  target.innerHTML = persons.map(personCard).concat(schools.map(s => schoolCard(s, pack.people))).join("") ||
+  const branches = pack.schools.flatMap(s => (s.branches || [])
+    .filter(b => filterValue(b.title).includes(term)).map(b => categoryCard(schoolPath(s, b), b)));
+  target.innerHTML = persons.map(personCard).concat(schools.map(s => schoolCard(s, pack.people)), branches).join("") ||
     '<p class="empty">' + escapeHtml(m.none) + '</p>';
 }
 
@@ -215,12 +234,19 @@ function backLink(href, title) {
   return '<a class="back" href="' + href + '"><i aria-hidden="true">←</i><span>' + escapeHtml(title) + '</span></a>';
 }
 
-function roster(pack, m, school) {
-  return backLink("#/people", m.schools) +
-    '<section class="school-header"><div class="period">' + escapeHtml(school.period) + '</div><h1>' + escapeHtml(school.title) + '</h1><p>' +
-    rich(school.description) + '</p></section><div class="section-heading"><h2>' + escapeHtml(m.people) + '</h2>' +
-    '<small>' + escapeHtml(personCount(school.people.length)) + '</small></div>' +
-    '<div class="stack">' + school.people.map(id => personCard(pack.people.find(p => p.id === id))).join("") + '</div>';
+function roster(pack, m, school, branch) {
+  const category = branch || school;
+  const branches = branch ? null : school.branches;
+  const cards = branches ?
+    '<ol class="stack branch-timeline">' + branches.map(b =>
+      '<li>' + categoryCard(schoolPath(school, b), b) + '</li>').join("") + '</ol>' :
+    '<div class="stack">' + category.people.map(id =>
+      personCard(pack.people.find(p => p.id === id))).join("") + '</div>';
+  return (branch ? backLink(schoolPath(school), school.title) : backLink("#/people", m.schools)) +
+    '<section class="school-header"><div class="period">' + escapeHtml(category.period) + '</div><h1>' + escapeHtml(category.title) + '</h1><p>' +
+    rich(category.description) + '</p></section><div class="section-heading"><h2>' + escapeHtml(branches ? m.branches : m.people) + '</h2>' +
+    '<small>' + escapeHtml(personCount(category.people.length)) + '</small></div>' +
+    cards;
 }
 
 function renderTable(rows, label, stackOnMobile = false) {
@@ -245,31 +271,56 @@ function theoryCard(t, i, m) {
     escapeHtml(t.evidence_label) + '</h3><p>' + rich(t.evidence) + '</p>' + sourceList(t.sources) + '</div></details>';
 }
 
+function profileRecord(record, id, first = false) {
+  const open = restoreTopicIds.includes(id) || (restoreScroll === null && first);
+  const content = record.blocks.map(block => block.table ?
+    renderTable(block.table, record.title, block.table[0].length < 4) : '<p>' + rich(block.text) + '</p>').join("");
+  return '<details class="theory profile-record" id="' + id + '" data-topic="' + id + '"' + (open ? " open" : "") +
+    '><summary><span>' + escapeHtml(record.title) + '</span></summary><div class="theory-body">' +
+    content + sourceList(record.sources) + '</div></details>';
+}
+
 function credit(label, item) {
   if (!item) return "";
   return '<p class="photo-credit">' + external(label, item.url) + ' · ' + escapeHtml(item.name) +
     (item.license ? ' · ' + external(item.license, item.licenseUrl) : '') + '</p>';
 }
 
-function profile(pack, m, p) {
-  const school = pack.schools.find(s => s.people.includes(p.id));
-  const sections = ["bio", "theories", "study", "influence"];
-  const figure = p.study.figure;
+function singleStudy(study, m) {
+  const figure = study.figure;
   const figureMarkup = figure ?
     '<figure><img alt="' + escapeHtml(figure.caption) + '" src="' + staticImage(figure.image) + '" loading="lazy"><figcaption><b>' +
     escapeHtml(figure.kind) + '</b> · ' + escapeHtml(figure.caption) + '</figcaption>' + credit(m.figure, figure.credit) + '</figure>' : "";
-  return backLink("#/school/" + school.id, school.title) +
-    '<div class="person-top"><img alt="' + escapeHtml(p.name) + '" src="' + staticImage(p.portrait) + '"><div>' +
+  return '<div class="spread"><h3 class="mini">' + escapeHtml(study.title) +
+    '</h3><h3>' + escapeHtml(m.method) + '</h3><p>' + rich(study.method) + '</p><h3>' + escapeHtml(m.result) + '</h3><p>' +
+    rich(study.result) + '</p>' + figureMarkup + '</div>';
+}
+
+function parentCategory(pack, personId) {
+  const school = pack.schools.find(s => s.people.includes(personId));
+  if (!school) return {href: "#/people", title: messages[locale].schools};
+  const branch = (school.branches || []).find(b => b.people.includes(personId));
+  return {href: schoolPath(school, branch), title: branch ? branch.title : school.title};
+}
+
+function profile(pack, m, p) {
+  const parent = parentCategory(pack, p.id);
+  const sections = ["bio", "theories", "study", "influence"];
+  const portrait = staticImage(p.portrait);
+  const image = portrait ? '<img alt="' + escapeHtml(p.name) + '" src="' + portrait + '">' : "";
+  const studies = p.studies ? p.studies.map((item, i) => profileRecord(item, "study-" + i, i === 0)).join("") :
+    singleStudy(p.study, m);
+  return backLink(parent.href, parent.title) +
+    '<div class="person-top' + (portrait ? '' : ' person-top-text') + '">' + image + '<div>' +
     '<span class="period">' + escapeHtml(p.schoolNote) + '</span><h1>' + escapeHtml(p.name) + '</h1><p class="meta">' +
     escapeHtml(p.years + " · " + p.country) + '</p></div></div>' +
     '<nav class="jumpbar" aria-label="' + escapeHtml(m.nav) + '">' + sections.map(s => '<button data-jump="' + s + '" type="button">' + escapeHtml(m[s]) + '</button>').join("") +
     '</nav><article class="reading">' +
     '<section id="bio"><h2>' + escapeHtml(m.bio) + '</h2><p>' + rich(p.bio) + '</p><h3>' + escapeHtml(m.research) + '</h3><p>' +
     rich(p.research) + '</p>' + credit(m.portrait, p.portraitCredit) + '</section>' +
-    '<section id="theories"><h2>' + escapeHtml(m.theories) + '</h2>' + p.theories.map((t,i) => theoryCard(t,i,m)).join("") + '</section>' +
-    '<section id="study"><h2>' + escapeHtml(m.study) + '</h2><div class="spread"><h3 class="mini">' + escapeHtml(p.study.title) +
-    '</h3><h3>' + escapeHtml(m.method) + '</h3><p>' + rich(p.study.method) + '</p><h3>' + escapeHtml(m.result) + '</h3><p>' +
-    rich(p.study.result) + '</p>' + figureMarkup + '</div></section>' +
+    '<section id="theories"><h2>' + escapeHtml(m.theories) + '</h2>' + p.theories.map((t,i) =>
+      t.blocks ? profileRecord(t, "theory-" + i, i === 0) : theoryCard(t, i, m)).join("") + '</section>' +
+    '<section id="study"><h2>' + escapeHtml(m.study) + '</h2>' + studies + '</section>' +
     '<section id="influence"><h2>' + escapeHtml(m.influence) + '</h2><div class="spread"><h3 class="mini">' + escapeHtml(m.from) +
     '</h3><p>' + rich(p.influences.from) + '</p><h3>' + escapeHtml(m.later) + '</h3><p>' + rich(p.influences.later) +
     '</p></div><h3>' + escapeHtml(m.sources) + '</h3>' + sourceList(p.sources) + '</section></article>';
@@ -302,19 +353,20 @@ async function render() {
       screen.innerHTML = person ? profile(activePack, m, person) : missing(m);
     } else if (next.school) {
       const school = activePack.schools.find(s => s.id === next.school);
-      screen.innerHTML = school ? roster(activePack, m, school) : missing(m);
+      const branch = school && next.branch && (school.branches || []).find(b => b.id === next.branch);
+      screen.innerHTML = school && (!next.branch || branch) ? roster(activePack, m, school, branch) : missing(m);
     } else {
       screen.innerHTML = cover(activePack, m);
       const input = document.getElementById("school-search");
       input.addEventListener("input", () => search(activePack, messages[locale], input.value));
       search(activePack, m, "");
     }
-    const section = restoreDiagnosis && restoreDiagnosis.hash === location.hash && document.getElementById(restoreDiagnosis.id);
+    const section = restoreReading && restoreReading.hash === location.hash && document.getElementById(restoreReading.id);
     if (section) section.scrollIntoView({block:"start"});
     else window.scrollTo(0, restoreScroll === null ? 0 : restoreScroll);
     restoreTopicIds = [];
     restoreScroll = null;
-    restoreDiagnosis = null;
+    restoreReading = null;
   } catch (failure) {
     if (thisRequest !== request) return;
     screen.innerHTML = '<p class="empty">' + escapeHtml(m.loadError) +
@@ -359,8 +411,12 @@ window.atlasBack = () => {
     return true;
   }
   if (currentRoute.id && activePack) {
-    const school = activePack.schools.find(s => s.people.includes(currentRoute.id));
-    location.replace(school ? "#/school/" + school.id : "#/people");
+    location.replace(parentCategory(activePack, currentRoute.id).href);
+    return true;
+  }
+  if (currentRoute.branch && activePack) {
+    const school = activePack.schools.find(s => s.id === currentRoute.school);
+    location.replace(school ? schoolPath(school) : "#/people");
     return true;
   }
   if (currentRoute.school || currentRoute.tab !== "people") {
@@ -391,12 +447,15 @@ document.getElementById("update-button").addEventListener("click", () => {
   else paintUpdates();
 });
 document.getElementById("language").addEventListener("click", () => {
-  restoreTopicIds = Array.from(screen.querySelectorAll("details[data-topic][open]"), element => element.dataset.topic);
-  restoreScroll = window.scrollY;
-  const readingTop = document.querySelector(".topbar").getBoundingClientRect().bottom + 16;
-  for (const section of screen.querySelectorAll(".diagnosis-detail[id]")) {
-    if (section.getBoundingClientRect().top > readingTop) break;
-    restoreDiagnosis = {id:section.id, hash:location.hash};
+  if (screen.getAttribute("aria-busy") !== "true") {
+    restoreTopicIds = Array.from(screen.querySelectorAll("details[data-topic][open]"), element => element.dataset.topic);
+    restoreScroll = window.scrollY;
+    restoreReading = null;
+    const readingTop = document.querySelector(".topbar").getBoundingClientRect().bottom + 16;
+    for (const section of screen.querySelectorAll(".reading > section[id], .profile-record[open][id]")) {
+      if (section.getBoundingClientRect().top > readingTop) break;
+      restoreReading = {id:section.id, hash:location.hash};
+    }
   }
   locale = locale === "vi" ? "ru" : "vi";
   try { localStorage.setItem(localeKey, locale); } catch (_) { /* private WebView storage */ }

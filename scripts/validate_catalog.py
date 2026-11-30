@@ -55,6 +55,34 @@ def check_credit(credit):
         check_url(credit["licenseUrl"])
 
 
+def table_shape(rows):
+    require(len(rows) >= 2 and len(rows[0]) >= 2, "Incomplete table")
+    width = len(rows[0])
+    for row in rows:
+        require(len(row) == width and all(isinstance(cell, str) and cell.strip() for cell in row),
+                "Malformed table")
+    return len(rows), width
+
+
+def check_record(record, person_id):
+    nonempty(("title",), record, person_id)
+    check_sources(record["sources"], allow_print_references=True)
+    require(isinstance(record["blocks"], list) and record["blocks"], f"No content for {person_id}")
+    for block in record["blocks"]:
+        if set(block) == {"table"}:
+            table_shape(block["table"])
+        else:
+            require(set(block) == {"text"}, f"Invalid content block for {person_id}")
+            nonempty(("text",), block, person_id)
+
+
+def record_shape(record):
+    if "blocks" in record:
+        return tuple(table_shape(block["table"]) if "table" in block else "text"
+                     for block in record["blocks"])
+    return tuple(map(len, record["table"]))
+
+
 def validate(locale):
     book = json.loads((root / "data" / f"{locale}.json").read_text(encoding="utf-8"))
     require(book["schema"] == 1 and book["locale"] == locale, f"Wrong schema or locale {locale}")
@@ -65,40 +93,49 @@ def validate(locale):
         nonempty(("period", "title", "description"), school, key)
         require(bool(school["people"]), f"Empty school {key}")
         members.extend(school["people"])
+        if "branches" in school:
+            branches = indexed(school["branches"])
+            branch_members = []
+            start_years = []
+            for branch_id, branch in branches.items():
+                nonempty(("title", "description", "period", "milestone"), branch, branch_id)
+                require(re.fullmatch(r"\d{4}(?:–\d{4})?", branch["period"]), f"Invalid period for {branch_id}")
+                start_years.append(int(branch["period"][:4]))
+                require(bool(branch["people"]), f"Empty branch {branch_id}")
+                branch_members.extend(branch["people"])
+            require(start_years == sorted(start_years), f"Branch dates must be chronological for {key}")
+            require(branch_members == school["people"], f"Branches must partition the school roster in order for {key}")
     require(len(members) == len(set(members)) and set(members) == set(people), "Every person must belong to one school")
     check_sources(book["timelineSources"])
     for key, person in people.items():
         nonempty(("name", "shortName", "years", "country", "schoolNote", "bio", "research"), person, key)
-        check_asset(person["portrait"])
+        if person["portrait"] is not None:
+            check_asset(person["portrait"])
         check_credit(person["portraitCredit"])
-        check_sources(person["sources"])
+        check_sources(person["sources"], allow_print_references=True)
         nonempty(("from", "later"), person["influences"], key)
-        study = person["study"]
-        nonempty(("title", "method", "result"), study, key)
-        if study.get("figure"):
-            figure = study["figure"]
-            nonempty(("kind", "caption", "image"), figure, key)
-            check_asset(figure["image"])
-            check_credit(figure.get("credit"))
+        if "studies" in person:
+            require(person["studies"] and "study" not in person, f"Invalid study list for {key}")
+            for study in person["studies"]:
+                check_record(study, key)
+        else:
+            study = person["study"]
+            nonempty(("title", "method", "result"), study, key)
+            if study.get("figure"):
+                figure = study["figure"]
+                nonempty(("kind", "caption", "image"), figure, key)
+                check_asset(figure["image"])
+                check_credit(figure.get("credit"))
         require(bool(person["theories"]), f"No theory entries for {key}")
         for topic in person["theories"]:
-            nonempty(("title", "works", "explanation", "evidence_label", "evidence"), topic, key)
-            check_sources(topic["sources"])
-            table = topic.get("table", [])
-            if table:
-                require(len(table) >= 2 and len(table[0]) >= 2, f"Malformed table in {key}")
-                for row in table:
-                    require(len(row) == len(table[0]) and all(isinstance(cell, str) and cell.strip() for cell in row), f"Malformed table in {key}")
+            if "blocks" in topic:
+                check_record(topic, key)
+            else:
+                nonempty(("title", "works", "explanation", "evidence_label", "evidence"), topic, key)
+                check_sources(topic["sources"])
+                if topic["table"]:
+                    table_shape(topic["table"])
     return schools, people
-
-
-def diagnosis_table_shape(rows):
-    require(len(rows) >= 2 and len(rows[0]) >= 2, "Incomplete diagnosis table")
-    width = len(rows[0])
-    for row in rows:
-        require(len(row) == width and all(isinstance(cell, str) and cell.strip() for cell in row),
-                "Malformed diagnosis table")
-    return len(rows), width
 
 
 def validate_diagnosis(locale):
@@ -113,7 +150,7 @@ def validate_diagnosis(locale):
         nonempty(("title", "description"), section, sid)
         if "table" in section:
             require("groups" not in section, f"Unexpected groups for {sid}")
-            shape.append((sid, diagnosis_table_shape(section["table"]), len(section.get("items", []))))
+            shape.append((sid, table_shape(section["table"]), len(section.get("items", []))))
             continue
         groups = indexed(section["groups"])
         require(groups, f"Empty branch {sid}")
@@ -123,12 +160,13 @@ def validate_diagnosis(locale):
             tools = indexed(group["tools"])
             require(tools, f"Empty group {gid}")
             tool_count += len(tools)
-            branch.append((gid, list(tools)))
+            group_shape = []
             for tid, tool in tools.items():
                 nonempty(("title",), tool, tid)
                 profile = tool["profile"]
                 require(isinstance(profile, dict) and set(profile) <= fields, f"Invalid profile {tid}")
-                for field in profile.values():
+                profile_shape = {}
+                for field_id, field in profile.items():
                     require(isinstance(field, dict) and field and
                             set(field) <= {"text", "examples", "figures", "tables"}, f"Invalid field in {tid}")
                     for key, items in field.items():
@@ -138,12 +176,20 @@ def validate_diagnosis(locale):
                                 f"Invalid {key} in {tid}")
                     for table in field.get("tables", []):
                         nonempty(("title",), table, tid)
-                        diagnosis_table_shape(table["rows"])
+                        if "caption" in table:
+                            nonempty(("caption",), table, tid)
+                        table_shape(table["rows"])
                     for figure in field.get("figures", []):
                         nonempty(("alt", "caption", "image"), figure, tid)
                         check_asset(figure["image"])
+                    profile_shape[field_id] = {
+                        key: [table_shape(t["rows"]) for t in items] if key == "tables" else len(items)
+                        for key, items in field.items()
+                    }
                 if "sources" in tool:
                     check_sources(tool["sources"], allow_print_references=True)
+                group_shape.append((tid, profile_shape))
+            branch.append((gid, group_shape))
         shape.append((sid, branch))
     return shape, tool_count
 
@@ -154,12 +200,17 @@ require(list(vi_schools) == list(ru_schools), "School IDs/order differ by langua
 require(list(vi_people) == list(ru_people), "People IDs/order differ by language")
 for key in vi_schools:
     require(vi_schools[key]["people"] == ru_schools[key]["people"], f"School membership differs: {key}")
+    vi_branches = [(b["id"], b["period"], b["people"]) for b in vi_schools[key].get("branches", [])]
+    ru_branches = [(b["id"], b["period"], b["people"]) for b in ru_schools[key].get("branches", [])]
+    require(vi_branches == ru_branches, f"Branch membership differs: {key}")
 for key in vi_people:
     a, b = vi_people[key], ru_people[key]
     require(a["portrait"] == b["portrait"], f"Portraits differ: {key}")
     require(len(a["theories"]) == len(b["theories"]), f"Theory counts differ: {key}")
     for x, y in zip(a["theories"], b["theories"]):
-        require([len(row) for row in x["table"]] == [len(row) for row in y["table"]], f"Table shapes differ: {key}")
+        require(record_shape(x) == record_shape(y), f"Theory content differs in structure: {key}")
+    require([record_shape(s) for s in a.get("studies", [])] ==
+            [record_shape(s) for s in b.get("studies", [])], f"Study content differs in structure: {key}")
 print(f"Validated {len(vi_people)} profiles, {len(vi_schools)} schools, "
       f"{sum(len(p['theories']) for p in vi_people.values())} theory entries, two languages.")
 

@@ -147,8 +147,9 @@ const AtlasDiagnosis = (() => {
       const examples = paragraphs(field.examples || []) + figures(field.figures);
       const content = paragraphs(field.text || []) + (examples ?
         '<div class="diagnosis-exercise"><h3>' + escapeHtml(c.exercise) + '</h3>' + examples + '</div>' : '') +
-        (field.tables || []).map(table =>
-          '<h3>' + escapeHtml(table.title) + '</h3>' + renderTable(table.rows, table.title, table.rows[0].length < 4)).join("");
+        (field.tables || []).map(table => '<h3>' + escapeHtml(table.title) + '</h3>' +
+          renderTable(table.rows, table.title, table.rows[0].length < 4) +
+          (table.caption ? '<p class="table-note">' + rich(table.caption) + '</p>' : '')).join("");
       return '<section class="diagnosis-detail" id="diagnosis-' + id + '"><h2>' + escapeHtml(c[id]) + '</h2>' +
         (content || '<p class="diagnosis-slot">' + escapeHtml(c.template[id]) + '</p>') + '</section>';
     }).join("");
