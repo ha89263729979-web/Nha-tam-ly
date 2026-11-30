@@ -1,12 +1,12 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Trong **Nhà tâm lý học**, chọn trường phái rồi chạm vào chân dung để đọc hồ sơ. Bản **1.1.0** thêm bảng tra cứu, danh mục 149 công cụ và khung bảy mục cho mỗi hồ sơ trong **Chẩn đoán tâm lý**. Nội dung chuyên sâu của các hồ sơ sẽ được nhập sau. Nút **VI / RU** chuyển ngôn ngữ ngay tại trang đang đọc.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Trong **Nhà tâm lý học**, chọn trường phái rồi chạm vào chân dung để đọc hồ sơ. Bản **1.2.0** điền nội dung cho 29 hồ sơ trong **Chẩn đoán tâm lý → Công cụ khách quan**, theo khung bảy mục của bản 1.1.0. Mỗi hồ sơ có bản tiếng Việt và tiếng Nga. Bản tiếng Việt dùng tên tác giả theo cách viết tiếng Anh hoặc phiên âm Latin. Nút **VI / RU** chuyển ngôn ngữ ngay tại trang đang đọc.
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.1.0
+## Biên dịch bản nâng cấp 1.2.0
 
-Giải nén gói mã nguồn và đưa các tệp vào thư mục gốc của kho GitHub hiện có. Bản này dùng mã phiên bản **2**. Mở **Actions → Signed Android release → Run workflow** trên nhánh mặc định. Dùng lại các secrets và khóa ký của bản đã cài để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.1.0**.
+Giải nén gói mã nguồn và đưa các tệp vào thư mục gốc của kho GitHub hiện có. Bản này dùng mã phiên bản **3**. Mở **Actions → Signed Android release → Run workflow** trên nhánh mặc định. Dùng lại các secrets và khóa ký của bản đã cài để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.2.0**.
 
 ## Tạo APK đã ký trên trang web GitHub
 
@@ -44,7 +44,7 @@ Workflow kiểm tra dữ liệu song ngữ, dựng APK, xác minh chữ ký và 
 
 Mỗi hồ sơ có một **id** ổn định, ví dụ **jung**. Để thêm người, chép cấu trúc của một hồ sơ có sẵn vào mảng **people** trong cả hai tệp ngôn ngữ, đổi id và bổ sung id đó vào mảng **people** của trường phái tương ứng trong **schools**. Hai tệp dùng cùng danh sách id, thứ tự mục và cấu trúc bảng. Nguồn dùng cặp **[tên hiển thị, URL HTTPS]**. Các thẻ định dạng trong văn bản gồm **b**, **i**, **em**, **strong** và **br**.
 
-Trong danh mục Chẩn đoán tâm lý, giữ cùng `id` của mục, nhóm và công cụ trong hai tệp ngôn ngữ. Thêm nội dung vào `profile` của công cụ theo các mục `information`, `procedure`, `materials`, `protocol`, `scoring`, `norms` và `report`. Mỗi mục nhận `text` và `examples` dưới dạng danh sách đoạn văn. Có thể thêm `tables` với `title` và `rows` hoặc `figures` với `image`, `alt` và `caption`. Hàng đầu của `rows` là tiêu đề cột. Ghi nguồn của công cụ trong `sources` theo định dạng trên.
+Trong danh mục Chẩn đoán tâm lý, giữ cùng `id` của mục, nhóm và công cụ trong hai tệp ngôn ngữ. Thêm nội dung vào `profile` của công cụ theo các mục `information`, `procedure`, `materials`, `protocol`, `scoring`, `norms` và `report`. Mỗi mục nhận `text` và `examples` dưới dạng danh sách đoạn văn. Có thể thêm `tables` với `title` và `rows` hoặc `figures` với `image`, `alt` và `caption`. Hàng đầu của `rows` là tiêu đề cột. Ghi nguồn trong `sources` với URL HTTPS hoặc dùng `null` cho tài liệu in.
 
 ~~~bash
 python3 scripts/validate_catalog.py

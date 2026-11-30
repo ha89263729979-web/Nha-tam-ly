@@ -268,4 +268,5 @@ dialog::backdrop { background: #1e2d28a0; }
   .diagnosis-table th[scope="row"], .diagnosis-table td { padding: 9px 12px; border: 0; }
   .diagnosis-table td + td { padding-top: 0; color: var(--muted); }
   .diagnosis-table td + td::before { content: attr(data-label) " · "; font-weight: 700; }
+  .diagnosis-detail .diagnosis-table td:nth-child(2):not(:last-child)::before { content: attr(data-label) " · "; font-weight: 700; }
 }

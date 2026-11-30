@@ -148,7 +148,7 @@ const AtlasDiagnosis = (() => {
       const content = paragraphs(field.text || []) + (examples ?
         '<div class="diagnosis-exercise"><h3>' + escapeHtml(c.exercise) + '</h3>' + examples + '</div>' : '') +
         (field.tables || []).map(table =>
-          '<h3>' + escapeHtml(table.title) + '</h3>' + renderTable(table.rows, table.title)).join("");
+          '<h3>' + escapeHtml(table.title) + '</h3>' + renderTable(table.rows, table.title, table.rows[0].length < 4)).join("");
       return '<section class="diagnosis-detail" id="diagnosis-' + id + '"><h2>' + escapeHtml(c[id]) + '</h2>' +
         (content || '<p class="diagnosis-slot">' + escapeHtml(c.template[id]) + '</p>') + '</section>';
     }).join("");
@@ -157,7 +157,7 @@ const AtlasDiagnosis = (() => {
       '<nav class="jumpbar diagnosis-jump" aria-label="' + escapeHtml(c.toc) + '">' +
       fields.map(id => '<button type="button" data-jump="diagnosis-' + id + '">' + escapeHtml(c[id]) + '</button>').join("") +
       '</nav><article class="reading diagnosis-reading">' + steps + (references ?
-        '<section class="diagnosis-detail"><h2>' + escapeHtml(m.sources) + '</h2>' + references + '</section>' : '') + '</article>';
+        '<section class="diagnosis-detail" id="diagnosis-sources"><h2>' + escapeHtml(m.sources) + '</h2>' + references + '</section>' : '') + '</article>';
   }
 
   function page(pack, m, parts) {

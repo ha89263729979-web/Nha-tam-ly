@@ -19,11 +19,12 @@ def check_url(url):
     require(parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password, url)
 
 
-def check_sources(refs):
+def check_sources(refs, allow_print_references=False):
     require(bool(refs), "Missing references")
     for label, url in refs:
         require(isinstance(label, str) and bool(label.strip()), f"Missing source label for {url}")
-        check_url(url)
+        if not (allow_print_references and url is None):
+            check_url(url)
 
 
 def check_asset(path):
@@ -142,7 +143,7 @@ def validate_diagnosis(locale):
                         nonempty(("alt", "caption", "image"), figure, tid)
                         check_asset(figure["image"])
                 if "sources" in tool:
-                    check_sources(tool["sources"])
+                    check_sources(tool["sources"], allow_print_references=True)
         shape.append((sid, branch))
     return shape, tool_count
 

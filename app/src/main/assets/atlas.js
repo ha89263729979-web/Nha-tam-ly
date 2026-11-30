@@ -78,6 +78,7 @@ let locale = getStoredLocale();
 let updateState = { state: bridge ? "idle" : "preview", configured: Boolean(bridge) };
 let restoreTopicIds = [];
 let restoreScroll = null;
+let restoreDiagnosis = null;
 
 function getStoredLocale() {
   let saved;
@@ -308,9 +309,12 @@ async function render() {
       input.addEventListener("input", () => search(activePack, messages[locale], input.value));
       search(activePack, m, "");
     }
-    window.scrollTo(0, restoreScroll === null ? 0 : restoreScroll);
+    const section = restoreDiagnosis && restoreDiagnosis.hash === location.hash && document.getElementById(restoreDiagnosis.id);
+    if (section) section.scrollIntoView({block:"start"});
+    else window.scrollTo(0, restoreScroll === null ? 0 : restoreScroll);
     restoreTopicIds = [];
     restoreScroll = null;
+    restoreDiagnosis = null;
   } catch (failure) {
     if (thisRequest !== request) return;
     screen.innerHTML = '<p class="empty">' + escapeHtml(m.loadError) +
@@ -389,6 +393,11 @@ document.getElementById("update-button").addEventListener("click", () => {
 document.getElementById("language").addEventListener("click", () => {
   restoreTopicIds = Array.from(screen.querySelectorAll("details[data-topic][open]"), element => element.dataset.topic);
   restoreScroll = window.scrollY;
+  const readingTop = document.querySelector(".topbar").getBoundingClientRect().bottom + 16;
+  for (const section of screen.querySelectorAll(".diagnosis-detail[id]")) {
+    if (section.getBoundingClientRect().top > readingTop) break;
+    restoreDiagnosis = {id:section.id, hash:location.hash};
+  }
   locale = locale === "vi" ? "ru" : "vi";
   try { localStorage.setItem(localeKey, locale); } catch (_) { /* private WebView storage */ }
   if (bridge) bridge.setLanguage(locale);
