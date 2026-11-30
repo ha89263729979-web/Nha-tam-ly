@@ -11344,92 +11344,1893 @@
             {
               "id": "thomas",
               "title": "Bảng hỏi phong cách xử lý xung đột của Thomas",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Khảo sát cách xử lý bất đồng dựa trên mức độ bảo vệ lợi ích của mình và mức độ quan tâm đến lợi ích của bên kia. Năm cách ứng xử là cạnh tranh, hợp tác, thỏa hiệp, né tránh và nhượng bộ."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "Kenneth W. Thomas và Ralph H. Kilmann (TKI). Giáo trình ghi bảng hỏi của K. Thomas (MDSV)."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41, 130–131"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Xác định bối cảnh trả lời, chẳng hạn bất đồng khi làm việc nhóm. Với TKI chính thức, người trả lời chọn trong mỗi cặp A/B phương án gần hơn với cách mình thường hành động.",
+                    "Ghi rõ bản ngôn ngữ và hình thức đã dùng. Kiểm tra đủ 30 lựa chọn ở TKI trước khi tra khóa chấm của phiên bản đó."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Bộ cặp phát biểu, phiếu chọn A/B và khóa chấm đi kèm đúng phiên bản."
+                  ],
+                  "examples": [
+                    "Hai nhóm cần cùng một phòng họp. Một người đề nghị tìm khung giờ đáp ứng yêu cầu của cả hai nhóm, người kia đề nghị chia đôi thời gian. Hãy giải thích phương án nào minh họa hợp tác và phương án nào minh họa thỏa hiệp."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mã",
+                          "Bối cảnh",
+                          "Ghi nhận"
+                        ],
+                        [
+                          "T01",
+                          "Bất đồng về nguồn lực",
+                          "Bản TKI, 30/30 cặp"
+                        ],
+                        [
+                          "Cặp minh họa",
+                          "Chọn một cách ứng xử",
+                          "A hoặc B"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Trong TKI, mỗi lựa chọn cộng một điểm vào cách ứng xử tương ứng theo khóa. Mỗi thang có thể đạt 0–12 và tổng năm điểm thô bằng 30 khi phiếu đầy đủ. Bảng dưới là hồ sơ giả định."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Bảng tra cứu cách đọc điểm",
+                      "rows": [
+                        [
+                          "Cách ứng xử",
+                          "Điểm thô minh họa"
+                        ],
+                        [
+                          "Cạnh tranh",
+                          "4"
+                        ],
+                        [
+                          "Hợp tác",
+                          "9"
+                        ],
+                        [
+                          "Thỏa hiệp",
+                          "7"
+                        ],
+                        [
+                          "Né tránh",
+                          "5"
+                        ],
+                        [
+                          "Nhượng bộ",
+                          "5"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Đối chiếu phân vị với nhóm chuẩn của đúng bản TKI và bản ngôn ngữ. Ghi tên nhóm chuẩn khi trình bày phân vị. Đọc điểm thô như tần suất lựa chọn tương đối trong bộ cặp."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Trong ví dụ, hợp tác được chọn nhiều nhất. Có thể thảo luận khi nào cách này phù hợp, chẳng hạn khi hai bên có thời gian tìm phương án chung. Khi diễn giải, gắn xu hướng với tình huống trả lời và mức độ linh hoạt giữa năm cách."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41, 130–131.",
+                  null
+                ],
+                [
+                  "R. H. Kilmann. Giải thích thiết kế 30 cặp của TKI.",
+                  "https://kilmanndiagnostics.com/assessments/tki-faqs/"
+                ],
+                [
+                  "The Myers-Briggs Company. Mẫu báo cáo diễn giải TKI, điểm thô và phân vị.",
+                  "https://eu.themyersbriggs.com/-/media/Files/PDFs/Reports-in-English/TKI/TKI-Profile-and-Interpretive-Report-US-English-Pat-Sample.pdf"
+                ]
+              ]
             },
             {
               "id": "leary-icl",
               "title": "Công cụ chẩn đoán quan hệ liên cá nhân (ICL)",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Bảng kiểm mô tả phong cách quan hệ liên cá nhân. Mô hình vòng tròn đặt các kiểu tương tác quanh hai trục chi phối–phục tùng và thân thiện–đối nghịch."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "Timothy Leary (mô hình). Rolfe LaForge và Robert F. Suczek (công bố ICL, 1955)."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41, 131"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Nêu rõ đối tượng được mô tả, chẳng hạn bản thân trong một nhóm làm việc. Nếu thu nhiều góc nhìn, dùng phiếu riêng cho tự mô tả và cho từng người đánh giá.",
+                    "Ghi bản bảng kiểm và ngôn ngữ. Giữ nguyên hướng dẫn đánh dấu và thứ tự mục của bản sử dụng."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Bảng kiểm các mô tả hành vi và phiếu ghi đối tượng. Dạng ICL 128 mục có 16 mô tả cho mỗi phần trong tám phần của vòng tròn."
+                  ],
+                  "examples": [
+                    "Trong nhóm giả định, H thường chủ động phân công và cũng thường hỏi ý kiến đồng đội. Hãy mô tả riêng bằng chứng về tính chi phối và bằng chứng về tính thân thiện."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mã phiếu",
+                          "Đối tượng mô tả",
+                          "Người đánh giá"
+                        ],
+                        [
+                          "I01",
+                          "H trong nhóm dự án",
+                          "H tự mô tả"
+                        ],
+                        [
+                          "I02",
+                          "H trong nhóm dự án",
+                          "Đồng đội mã D01"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Ghép những mô tả được đánh dấu vào các nhóm theo khóa ICL của phiên bản. Với bảng kiểm 128 mục, có thể lập hồ sơ số mục được chọn của từng phần, mỗi phần gồm 16 mục. Nếu tính chỉ số trục, dùng các trọng số của đúng hướng dẫn."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Bảng tra cứu cách đọc điểm",
+                      "rows": [
+                        [
+                          "Trục",
+                          "Hai cực"
+                        ],
+                        [
+                          "Hướng tác động",
+                          "Chi phối ↔ Phục tùng"
+                        ],
+                        [
+                          "Mức gần gũi",
+                          "Thân thiện ↔ Đối nghịch"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "So sánh giữa các phần trong cùng hồ sơ và giữa các góc nhìn thu theo cùng cách. Khi quy đổi theo chuẩn, kiểm tra bản dịch, mẫu chuẩn và đơn vị điểm của đúng dạng ICL."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Mô tả một vài kiểu nổi bật bằng hành vi quan sát được. Nếu người tự đánh giá và đồng đội mô tả khác nhau, hãy ghi bối cảnh của từng nguồn và xem khác biệt như một câu hỏi để tìm hiểu thêm."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41, 131.",
+                  null
+                ],
+                [
+                  "R. LaForge và R. F. Suczek. Bảng kiểm quan hệ liên cá nhân, 1955.",
+                  "https://pubmed.ncbi.nlm.nih.gov/13296018/"
+                ],
+                [
+                  "Kho học liệu Đại học Boston. Mô tả vòng tròn và bảng kiểm 128 mục.",
+                  "https://open.bu.edu/server/api/core/bitstreams/7aa0b510-2ecd-43f9-916d-bc4dabd40dd4/content"
+                ]
+              ]
             },
             {
               "id": "communication-organization",
               "title": "Công cụ đánh giá khuynh hướng giao tiếp và tổ chức",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Bảng hỏi KOS dùng tự báo cáo để khảo sát khuynh hướng chủ động thiết lập, duy trì giao tiếp và khuynh hướng chủ động tổ chức hoạt động chung. Các dạng KOS-1 và KOS-2 khác nhau về lời văn."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "V. V. Sinyavsky và B. A. Fedorishin. Giáo trình ở bài 3 ghi biến thể tên V. A. Fedoroshin."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Chọn một dạng phù hợp với đối tượng. Yêu cầu người trả lời hình dung hành vi thường ngày và chọn có hoặc không cho 40 phát biểu của dạng đó.",
+                    "Ghi dạng đã dùng và kiểm tra mục bỏ trống trước khi chấm hai thang riêng."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Bảng hỏi, phiếu có/không và khóa của đúng dạng KOS."
+                  ],
+                  "examples": [
+                    "Một người dễ bắt chuyện với thành viên mới nhưng hiếm khi lập kế hoạch cho nhóm. Hãy chỉ ra hành vi nào thuộc khuynh hướng giao tiếp và hành vi nào thuộc khuynh hướng tổ chức."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mã",
+                          "Dạng",
+                          "Ghi nhận"
+                        ],
+                        [
+                          "K01",
+                          "KOS-1",
+                          "40/40 đáp án"
+                        ],
+                        [
+                          "C và O",
+                          "Hai thang riêng",
+                          "Số khớp khóa từng thang"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Đếm số đáp án trùng khóa riêng cho từng thang 20 mục. Trong dạng được dẫn, hệ số bằng số trùng khóa chia 20. Áp dụng bảng mức riêng cho từng thang của đúng dạng."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Bảng tra cứu cách đọc điểm",
+                      "rows": [
+                        [
+                          "Thang",
+                          "Số khớp khóa",
+                          "Hệ số minh họa"
+                        ],
+                        [
+                          "Giao tiếp",
+                          "14/20",
+                          "0,70"
+                        ],
+                        [
+                          "Tổ chức",
+                          "10/20",
+                          "0,50"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Khi đối chiếu nhóm tham chiếu, xem độ tuổi, bối cảnh hướng nghiệp và dạng bảng hỏi. Hai hệ số cùng đơn vị vẫn cần bảng mức riêng để phân loại."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Trình bày hai kết quả và đối chiếu với ví dụ thực tế. Trong hồ sơ giả định, số đáp án phù hợp khóa giao tiếp nhiều hơn. Hỏi thêm người tham gia đã có những cơ hội nào để tổ chức hoạt động."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "Tài liệu tra cứu KOS. Tác giả và các dạng KOS-1, KOS-2.",
+                  "https://psytests.org/work/kosA.html"
+                ],
+                [
+                  "Tài liệu KOS của Trường Kỹ thuật Troitsk. Cách tính hai hệ số.",
+                  "https://www.ttt.troitsk.su/ttt_documents/innovations/kommunikativnye_i_organizatorskie_sklonnosti.pdf"
+                ]
+              ]
             },
             {
               "id": "sociometry",
               "title": "Trắc lượng xã hội Moreno",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Khảo sát cấu trúc lựa chọn trong một nhóm có ranh giới rõ. Mỗi lựa chọn trả lời một tiêu chí cụ thể, chẳng hạn muốn hợp tác với ai trong một nhiệm vụ."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "Jacob L. Moreno."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41, 131–132, 144"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Xác định thành viên đủ điều kiện, thời điểm, tiêu chí và số lựa chọn được phép. Thu trả lời riêng và dùng mã khi lập ma trận.",
+                    "Với nhiều tiêu chí, lập một ma trận riêng cho mỗi tiêu chí. Ghi vắng mặt và phiếu thiếu để biết số người thực sự trả lời."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Danh sách mã thành viên, phiếu nêu tiêu chí, ma trận người chọn × người được chọn và sơ đồ lựa chọn."
+                  ],
+                  "examples": [
+                    "Bốn thành viên chọn một người làm bạn cùng dự án. A chọn B, B chọn A, C chọn A và D chọn B. Hãy chỉ ra cặp chọn nhau và số lựa chọn A, B nhận được."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Người chọn",
+                          "Người được chọn",
+                          "Tiêu chí"
+                        ],
+                        [
+                          "A",
+                          "B",
+                          "Cùng làm dự án"
+                        ],
+                        [
+                          "B",
+                          "A",
+                          "Cùng làm dự án"
+                        ],
+                        [
+                          "C",
+                          "A",
+                          "Cùng làm dự án"
+                        ],
+                        [
+                          "D",
+                          "B",
+                          "Cùng làm dự án"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Đặt người chọn ở hàng, người được chọn ở cột. Với một tiêu chí, đếm số lượt mỗi người nhận bằng cách cộng theo cột và tìm cặp qua hai ô đối xứng. Trong ví dụ, A và B mỗi người nhận 2 lượt và tạo 1 cặp lựa chọn lẫn nhau."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Diễn giải theo đúng tiêu chí, số thành viên, tỷ lệ trả lời và giới hạn số lựa chọn. Khi so hai lần khảo sát, giữ tiêu chí và quy tắc lựa chọn tương đương."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Báo cáo tiêu chí, số phiếu hợp lệ và cấu trúc lựa chọn. Ví dụ, A–B là cặp chọn nhau trong nhiệm vụ dự án. Chia sẻ thông tin nhóm ở mức tổng hợp và giữ riêng mã có thể nhận diện thành viên."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41, 131–132, 144.",
+                  null
+                ],
+                [
+                  "J. L. Moreno. Ai sẽ sống sót?, ấn bản 1953. Tiêu chí đo xã hội được trích dẫn trong tài liệu lưu tại ERIC.",
+                  "https://files.eric.ed.gov/fulltext/ED119102.pdf"
+                ]
+              ]
             },
             {
               "id": "color-relationships",
               "title": "Trắc nghiệm màu sắc về quan hệ",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Trắc nghiệm màu sắc về quan hệ (TsTO) khảo sát những liên tưởng cảm xúc với người hay tình huống có ý nghĩa. Công cụ được trình bày ở bài 10 của giáo trình."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "A. M. Etkind."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "132–133"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Cùng người tham gia xác định danh sách đối tượng. Dùng bộ kích thích chuẩn và cho người tham gia chọn màu liên tưởng với từng đối tượng ở dạng ngắn.",
+                    "Sau các lựa chọn liên tưởng, ghi thứ tự ưa thích riêng của tám màu. Dạng đầy đủ dùng hai dãy xếp hạng để đối chiếu."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Bộ tám thẻ màu chuẩn, danh sách đối tượng và phiếu ghi lựa chọn liên tưởng, thứ tự ưa thích. Ghi điều kiện ánh sáng khi làm."
+                  ],
+                  "examples": [
+                    "Với hai tình huống giả định, một người gắn màu X cho buổi sinh hoạt nhóm và màu Y cho phần trình bày. Trong thứ tự ưa thích riêng của người đó, X đứng thứ 2 và Y đứng thứ 6. Hãy xác định hai hạng."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Đối tượng",
+                          "Màu liên tưởng",
+                          "Hạng ưa thích"
+                        ],
+                        [
+                          "Sinh hoạt nhóm",
+                          "X",
+                          "2"
+                        ],
+                        [
+                          "Trình bày",
+                          "Y",
+                          "6"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Dạng ngắn gán hạng 1–8 cho màu liên tưởng theo thứ tự ưa thích của chính người tham gia. Dạng đầy đủ có thể dùng tương quan hạng Spearman giữa xếp hạng liên tưởng cho từng đối tượng và xếp hạng ưa thích."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Hệ quy chiếu ở dạng ngắn là thứ tự ưa thích trong từng phiếu. Đối chiếu điều kiện trình bày bộ màu khi so nhiều lần làm."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Báo cáo đối tượng, màu liên tưởng và hạng của màu trong phiếu. Dùng khác biệt giữa hạng 2 và hạng 6 trong ví dụ để mở câu hỏi về trải nghiệm của người tham gia. Giới hạn diễn giải ở liên tưởng trong bối cảnh đã khảo sát."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 132–133.",
+                  null
+                ],
+                [
+                  "A. M. Etkind. Trắc nghiệm màu sắc về quan hệ. Trong sách Chẩn đoán tâm lý đại cương, Đại học Quốc gia Moskva, 1987.",
+                  null
+                ],
+                [
+                  "Thực hành tâm lý học xã hội. Mô tả quy trình xếp hạng ở hai dạng TsTO.",
+                  "https://ronl.org/uchebnyye-posobiya/ostalnye-referaty/825511/"
+                ]
+              ]
             },
             {
               "id": "workplace-conflict",
               "title": "Công cụ chẩn đoán xung đột tại nơi làm việc",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Công cụ được xếp vào nhóm khảo sát quan hệ trong xung đột lao động. Đáp ứng được mô tả trong giáo trình là gán một màu cho đối tượng liên quan đến xung đột."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "S. M. Shurkin."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Khoanh vùng sự việc và mã hóa các đối tượng cần khảo sát, chẳng hạn vai trò hoặc khâu bàn giao.",
+                    "Trong bài luyện, ghi liên tưởng màu cho từng đối tượng và hỏi người tham gia liên tưởng đó gắn với tình tiết nào."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Hướng dẫn và bộ kích thích của bản Shurkin khi áp dụng. Bài luyện sử dụng danh sách đối tượng và các ký hiệu màu giả định."
+                  ],
+                  "examples": [
+                    "Trong một tranh chấp về bàn giao, một người gắn màu X với buổi họp và màu Y với biểu mẫu. Hãy hỏi hai câu trung tính để làm rõ bối cảnh của các lựa chọn."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Đối tượng mã hóa",
+                          "Màu",
+                          "Bối cảnh ghi kèm"
+                        ],
+                        [
+                          "Đ01",
+                          "X",
+                          "Họp bàn giao"
+                        ],
+                        [
+                          "Đ02",
+                          "Y",
+                          "Biểu mẫu bàn giao"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Bảng tra cứu mô tả dạng đáp ứng. Để chấm theo phương pháp Shurkin, cần bộ hướng dẫn gốc. Trong bài luyện, tổng hợp lựa chọn theo từng đối tượng và ghi nguyên văn lời giải thích."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Đối chiếu liên tưởng trong cùng sự việc và điều kiện thu thập. Khoanh phạm vi kết luận theo đúng các đối tượng đã hỏi."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Nêu những điểm người tham gia nhắc đến và đối chiếu với diễn tiến sự việc. Chẳng hạn, nếu nhiều phản hồi cùng nhắc việc thiếu thông tin lúc bàn giao, dùng chúng để xác định câu hỏi phỏng vấn tiếp theo."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ]
+              ]
             },
             {
               "id": "work-in-team",
               "title": "Phiếu hỏi «Công việc của bạn trong tập thể»",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Phiếu hỏi «Công việc của bạn trong tập thể» khảo sát cách người lao động nhìn nhận bầu không khí tâm lý–xã hội trong tập thể mình."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "B. D. Parygin."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Xác định tập thể và thời điểm khảo sát. Dùng cùng mẫu phiếu cho các thành viên và cho phép họ trả lời riêng.",
+                    "Ghi số phiếu phát ra, số phiếu hợp lệ và cách chọn người trả lời trước khi tổng hợp."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Mẫu phiếu của Parygin và biên bản tổng hợp theo phương án trả lời. Mẫu ghi dưới đây dùng cho bài luyện."
+                  ],
+                  "examples": [
+                    "Trong một nhóm giả định, 9 trong 12 phiếu hợp lệ cho biết thành viên dễ tìm được người hỗ trợ khi gặp khó khăn. Hãy ghi tỷ lệ và nêu thời điểm khảo sát cần có trong báo cáo."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Nội dung ghi",
+                          "Số quan sát",
+                          "Bối cảnh"
+                        ],
+                        [
+                          "Có hỗ trợ khi cần",
+                          "9/12",
+                          "Một nhóm, một đợt"
+                        ],
+                        [
+                          "Phiếu hợp lệ",
+                          "12",
+                          "Mẫu số của tỷ lệ"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Để tính các chỉ số của Parygin, đối chiếu đáp án và quy tắc trong bản gốc. Với số liệu bài luyện, 9/12 bằng 75% số phiếu hợp lệ. Ghi riêng dữ liệu thiếu nếu có."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Tỷ lệ mô tả có ý nghĩa trong tập thể và thời điểm khảo sát. Khi theo dõi theo thời gian, dùng cùng nhóm câu hỏi và báo cáo thay đổi thành phần người trả lời."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Trình bày chủ đề được đánh giá tích cực, chủ đề cần tìm hiểu thêm và mức tham gia. Ví dụ, 75% là tỷ lệ phản hồi về hỗ trợ trong nhóm giả định ở một đợt được xác định."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "B. D. Parygin. Bầu không khí tâm lý–xã hội của tập thể. Hướng và phương pháp nghiên cứu, 1981.",
+                  "https://rusneb.ru/catalog/010003_000061_c0034db7e36d9ca53e5b34c8e4066ab1/"
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ]
+              ]
             },
             {
               "id": "workgroup-climate",
               "title": "Công cụ nghiên cứu bầu không khí nhóm lao động cơ sở",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Khảo sát bầu không khí tâm lý của nhóm lao động cơ sở. Một dạng được mô tả trong tài liệu ứng dụng có 13 cặp phát biểu đối cực về các mặt của sinh hoạt tập thể."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "A. N. Lutoshkin."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Xác định một nhóm mà người trả lời trực tiếp tham gia. Với dạng 13 cặp, thành viên đánh giá mức độ biểu hiện của mỗi cặp từ −3 đến +3 theo hướng dẫn.",
+                    "Kiểm tra chiều chấm của các cặp và số đáp án có dữ liệu trước khi tổng hợp."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Bảng phát biểu đối cực, thang trả lời của bản dùng và phiếu tổng hợp theo mã."
+                  ],
+                  "examples": [
+                    "Trong bài luyện, một người đánh dấu +2 về hợp tác, −1 về cách giải quyết bất đồng và +1 về chia sẻ thông tin. Tổng minh họa của ba cặp là bao nhiêu?"
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Cặp minh họa",
+                          "Mức được chọn"
+                        ],
+                        [
+                          "Hợp tác",
+                          "+2"
+                        ],
+                        [
+                          "Xử lý bất đồng",
+                          "−1"
+                        ],
+                        [
+                          "Chia sẻ thông tin",
+                          "+1"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Với dạng 13 cặp được dẫn, cộng các giá trị có dấu. Tổng của phiếu đầy đủ nằm trong khoảng −39 đến +39. Bài luyện ba cặp cho +2, là tổng một phần của ví dụ."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Chỉ dùng khoảng phân loại của đúng bản hướng dẫn. Khi báo cáo nhóm, nêu số phiếu, trung bình và mức phân tán để thấy mức đồng thuận giữa các thành viên."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Nêu cả kết quả chung và các cặp cho đánh giá khác nhau. Trong ví dụ, xử lý bất đồng nhận đánh giá kém thuận lợi hơn hợp tác. Đây là một chủ đề cụ thể để hỏi thêm."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "A. N. Lutoshkin. Bầu không khí tâm lý của tập thể lao động cơ sở. Danh mục của Đại học Tâm lý và Giáo dục Moskva.",
+                  "https://lib.mgppu.ru/opacunicode/index.php?url=%2Fnotices%2Findex%2FIdNotice%3A169798%2FSource%3Adefault"
+                ],
+                [
+                  "Kho học liệu Đại học Quốc gia Togliatti. Ví dụ sử dụng dạng 13 cặp.",
+                  "https://dspace.tltsu.ru/bitstream/123456789/30602/1/%D0%93%D0%BE%D1%80%D0%B1%D0%B5%D0%BD%D0%BA%D0%BE%20%D0%9B.%D0%90._%D0%9F%D0%A1%D0%A5%D0%91%D0%BF-1901%D0%B0.pdf"
+                ]
+              ]
             },
             {
               "id": "group-climate-brief",
               "title": "Công cụ đánh giá nhanh bầu không khí tâm lý–xã hội",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Khảo sát nhanh các thành phần cảm xúc, hành vi và nhận thức trong thái độ của thành viên với tập thể."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "A. Yu. Shalyto và O. S. Mikhalyuk."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "42"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Ghi đơn vị khảo sát và thời điểm. Thu câu trả lời cho cùng một tập thể và áp dụng khóa của phiếu đã chọn để phân loại từng thành phần.",
+                    "Tổng hợp ba thành phần riêng, kèm số người có dữ liệu hợp lệ ở mỗi thành phần."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Bảng hỏi, bảng mã hóa ba thành phần và phiếu đếm đánh giá tích cực, trái chiều hoặc không xác định, và tiêu cực."
+                  ],
+                  "examples": [
+                    "Trong ví dụ cảm xúc có 8 đánh giá tích cực, 2 đánh giá trái chiều và 2 đánh giá tiêu cực. Tính chỉ số của thành phần này với 12 phiếu hợp lệ."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Thành phần",
+                          "Số + / 0 / −",
+                          "Số hợp lệ"
+                        ],
+                        [
+                          "Cảm xúc",
+                          "8 / 2 / 2",
+                          "12"
+                        ],
+                        [
+                          "Hành vi",
+                          "6 / 4 / 2",
+                          "12"
+                        ],
+                        [
+                          "Nhận thức",
+                          "7 / 1 / 4",
+                          "12"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Theo bản mô tả được dẫn, khóa quy ba đáp án của mỗi thành phần thành +1, 0 hoặc −1. Trung bình nhóm là (số tích cực − số tiêu cực) chia số đánh giá hợp lệ, kể cả đánh giá 0. Ví dụ, thành phần cảm xúc đạt (8 − 2) / 12 = 0,50."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Bảng tra cứu cách đọc điểm",
+                      "rows": [
+                        [
+                          "Thành phần",
+                          "Trung bình minh họa"
+                        ],
+                        [
+                          "Cảm xúc",
+                          "0,50"
+                        ],
+                        [
+                          "Hành vi",
+                          "0,33"
+                        ],
+                        [
+                          "Nhận thức",
+                          "0,25"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Chỉ số nhóm nằm trong khoảng −1 đến +1. Phân loại theo khoảng trong hướng dẫn và dùng giá trị chưa làm tròn khi sát ranh giới."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Báo cáo ba giá trị, độ bao phủ của khảo sát và thành phần cần tìm hiểu thêm. Trong ví dụ, cảm xúc có trung bình cao hơn hành vi và nhận thức."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 42.",
+                  null
+                ],
+                [
+                  "Tạp chí Tâm lý học và giáo dục. Ví dụ vận dụng ba thành phần khí hậu nhóm.",
+                  "https://psyjournals.ru/journals/psyedu/archive/2014_n1/68111"
+                ],
+                [
+                  "Học liệu đánh giá tập thể, Trường Lyceum 378. Hướng dẫn mã hóa và tổng hợp, tr. 34–36.",
+                  "https://www.leocdn.ru/uploadsForSiteId/203797/content/12182e85-fb1f-4514-b7c3-d23c5c292315.pdf"
+                ]
+              ]
             },
             {
               "id": "fiedler-atmosphere",
               "title": "Công cụ đánh giá bầu không khí tâm lý nhóm Fiedler",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Thành viên mô tả bầu không khí tâm lý của nhóm qua các cặp từ đối cực. Phương pháp cho một tổng điểm cá nhân và có thể lập hồ sơ trung bình theo từng cặp."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "Fred E. Fiedler. Bản thích nghi tiếng Nga của Yu. L. Khanin."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Yêu cầu mỗi thành viên chọn vị trí giữa hai cực theo cách họ nhìn nhận nhóm hiện tại. Dạng được dẫn có 10 cặp và 8 vị trí mỗi cặp.",
+                    "Giữ hướng hai cực theo bản phiếu và ghi số phiếu có đủ dữ liệu khi lập hồ sơ nhóm."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Phiếu cặp từ đối cực và bảng nhập 10 điểm theo thứ tự. Bài luyện dưới đây dùng các điểm giả định."
+                  ],
+                  "examples": [
+                    "Một phiếu đầy đủ có các điểm 2, 3, 2, 4, 3, 3, 2, 4, 3, 4. Hãy tính tổng và xác định điểm giảm có nghĩa gì theo chiều thang này."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mã",
+                          "Điểm theo thứ tự cặp",
+                          "Tổng"
+                        ],
+                        [
+                          "F01",
+                          "2, 3, 2, 4, 3, 3, 2, 4, 3, 4",
+                          "30"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Trong bản thích nghi được dẫn, gán 1 cho cực thuận lợi và 8 cho cực bất lợi. Cộng điểm của 10 cặp để được tổng 10–80. Điểm thấp hơn tương ứng đánh giá thuận lợi hơn. Có thể lấy trung bình theo từng cặp để lập hồ sơ nhóm."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Dùng vùng điểm 10–80 để đọc chiều và phạm vi của thang. So sánh nhóm hoặc thời điểm khi hình thức hỏi, thành phần người tham gia và chiều chấm tương đương."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Nêu tổng, chiều điểm và các cặp có đánh giá khác nhau trong nhóm. Ví dụ, F01 đạt tổng 30 trên thang 10–80, với điểm thấp biểu thị bầu không khí thuận lợi hơn."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "Hướng dẫn khảo sát bầu không khí tập thể. Phương pháp Fiedler, bản thích nghi Khanin.",
+                  "https://www.consultant.ru/document/cons_doc_LAW_347071/3f24b51260dd4de20e6aef5c8187ad6b65cbab32/"
+                ],
+                [
+                  "Học liệu Đại học Kinh tế Đô thị Kharkiv. Mô tả cách tính tổng 10–80.",
+                  "https://eprints.kname.edu.ua/25488/1/%D0%A3%D0%9F-2010-39-%D0%9D-%D0%BF%D0%B5%D1%87.pdf"
+                ]
+              ]
             },
             {
               "id": "team-development",
               "title": "Công cụ đánh giá mức phát triển tâm lý–xã hội của tập thể",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Phương pháp trong danh mục năm 1980 khảo sát mức phát triển tâm lý–xã hội của tập thể. Đơn vị cần mô tả là nhóm đang thực hiện hoạt động chung."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "R. S. Nemov."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Xác định nhóm, hoạt động chung và thời đoạn cần đánh giá. Chọn đúng phiếu của phương pháp xác định mức phát triển trong danh mục.",
+                    "Trong bài luyện, đối chiếu đánh giá của thành viên với các tình huống làm việc cụ thể ở cùng thời đoạn."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Phiếu đánh giá của Nemov cho bản năm 1980 và mẫu ghi minh chứng về hoạt động nhóm."
+                  ],
+                  "examples": [
+                    "Hai nhóm mới thành lập cùng báo cáo rằng họ phối hợp tốt. Một nhóm có lịch phân vai và biên bản bàn giao, nhóm kia mới họp một lần. Hãy ghi bằng chứng cần hỏi thêm để so hai đánh giá."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Nội dung luyện tập",
+                          "Minh chứng ghi",
+                          "Thời đoạn"
+                        ],
+                        [
+                          "Phân công",
+                          "Lịch phân vai",
+                          "Hai tuần qua"
+                        ],
+                        [
+                          "Phối hợp",
+                          "Biên bản bàn giao",
+                          "Hai tuần qua"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Chấm theo phiếu và khóa của phương pháp năm 1980. Bài luyện tổng hợp minh chứng theo nội dung, nguồn và thời đoạn."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Căn cứ để đối chiếu là tiêu chí và đối tượng của đúng bản áp dụng. Ghi giai đoạn hình thành nhóm và loại nhiệm vụ vì chúng ảnh hưởng cơ hội quan sát."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Mô tả các mặt phát triển có bằng chứng, các mặt cần khảo sát thêm và thời đoạn. Chẳng hạn, tách nhận định về phân vai khỏi nhận định về phối hợp khi chỉ một mặt có hồ sơ hoạt động."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ],
+                [
+                  "R. S. Nemov. Phân tích tâm lý–xã hội về hoạt động hiệu quả của tập thể, 1984. Tài liệu bối cảnh.",
+                  "https://libsmr.ru/card/num/642775"
+                ]
+              ]
             },
             {
               "id": "team-self-assessment",
               "title": "Phiếu tự đánh giá tâm lý–xã hội của tập thể",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Phiếu tự đánh giá tâm lý–xã hội của tập thể (SPSK) thu nhận xét của thành viên về các mặt quan hệ trong nhóm. Dạng được dẫn có 75 phát biểu, trong đó 5 phát biểu kiểm tra và 70 phát biểu cho bảy thang."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "R. S. Nemov."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Yêu cầu thành viên đánh giá cùng một tập thể dựa trên các tình huống họ đã trải qua. Mỗi người điền phiếu riêng theo thang của bản sử dụng.",
+                    "Kiểm tra mục kiểm tra và dữ liệu thiếu theo hướng dẫn trước khi tổng hợp theo thang."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Phiếu 75 phát biểu, khóa chỉ vị trí các mục kiểm tra và bảng phân mục vào bảy thang của bản được dẫn."
+                  ],
+                  "examples": [
+                    "Giả sử phần trách nhiệm được đánh giá cao hơn phần thông tin. Hãy đề xuất một câu hỏi kiểm tra xem thông tin nào chưa đến được những người cần dùng."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mã phiếu",
+                          "Quan hệ được đánh giá",
+                          "Ghi nhận"
+                        ],
+                        [
+                          "N01",
+                          "Trách nhiệm",
+                          "Bàn giao đúng hạn"
+                        ],
+                        [
+                          "N01",
+                          "Thông tin",
+                          "Thông báo chậm đến một ca"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Theo dạng 75 phát biểu, dùng 5 mục kiểm tra theo hướng dẫn. Tổng hợp 70 mục còn lại thành 7 nhóm, mỗi nhóm 10 mục. Báo cáo điểm từng thang và điểm chung theo quy tắc của phiên bản."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Bảng tra cứu cách đọc điểm",
+                      "rows": [
+                        [
+                          "Thang",
+                          "Nội dung"
+                        ],
+                        [
+                          "Trách nhiệm",
+                          "Thực hiện mục tiêu và phần việc chung"
+                        ],
+                        [
+                          "Tinh thần tập thể",
+                          "Giải quyết việc chung và duy trì nhóm"
+                        ],
+                        [
+                          "Gắn kết",
+                          "Đồng thuận và phối hợp"
+                        ],
+                        [
+                          "Tiếp xúc",
+                          "Quan hệ trực tiếp giữa thành viên"
+                        ],
+                        [
+                          "Cởi mở",
+                          "Quan hệ với người mới và nhóm khác"
+                        ],
+                        [
+                          "Tổ chức",
+                          "Sắp xếp quan hệ công việc"
+                        ],
+                        [
+                          "Thông tin",
+                          "Tiếp cận thông tin chung"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "So các mặt trong cùng hồ sơ nhóm khi có cách chấm tương đương. Với so sánh giữa nhóm hoặc thời điểm, giữ cùng bản phiếu và ghi phạm vi thành viên trả lời."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Trình bày hồ sơ bảy mặt và gắn các khác biệt với bằng chứng từ hoạt động chung. Trong ví dụ, cần xem cách chuyển thông báo giữa các ca và hỏi thêm về khả năng tiếp cận thông tin."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ],
+                [
+                  "A. S. Kuritsin. Ví dụ sử dụng SPSK, tr. 31–32, mô tả 75 phát biểu và bảy thang.",
+                  "https://c2320.c.3072.ru/pluginfile.php/33726/mod_page/content/1/%D0%9A%D1%83%D1%80%D0%B8%D1%86%D0%B8%D0%BD%20%D0%90.%D0%A1..pdf"
+                ]
+              ]
             },
             {
               "id": "group-member-satisfaction",
               "title": "Công cụ đánh giá hài lòng khi làm thành viên nhóm",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Phương pháp khảo sát mức độ hài lòng của người trả lời với tư cách thành viên của một nhóm cụ thể."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "R. L. Krichevsky và M. M. Smiryanova."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Chỉ rõ nhóm được đánh giá và thời đoạn tham chiếu. Dùng đúng phiếu của Krichevsky và Smiryanova, thu trả lời riêng từng người.",
+                    "Trong bài luyện, ghi trường hợp người tham gia thuộc nhiều nhóm để làm rõ đối tượng họ đang nói đến."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Phiếu gốc và mẫu tổng hợp theo mã thành viên, tên nhóm và thời điểm. Dữ liệu luyện tập có thể dùng mã thay tên nhóm."
+                  ],
+                  "examples": [
+                    "Một người rất hài lòng khi là thành viên nhóm tình nguyện nhưng có đánh giá khác với nhóm dự án. Hãy lập hai dòng ghi nhận phù hợp cho cùng thời đoạn."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mã người",
+                          "Nhóm được hỏi",
+                          "Nhận xét luyện tập"
+                        ],
+                        [
+                          "H01",
+                          "Nhóm tình nguyện",
+                          "Rất hài lòng"
+                        ],
+                        [
+                          "H01",
+                          "Nhóm dự án",
+                          "Hài lòng một phần"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Dùng khóa đúng phiên bản để quy đổi các đáp án và xác định cách xử lý phiếu thiếu. Trong bài luyện, phân nhóm trả lời theo đúng tập thể trước khi đếm tỷ lệ."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Căn cứ so sánh là cùng phiên bản, cách lấy mẫu và thời đoạn. Ghi rõ mẫu số nếu báo cáo tỷ lệ hài lòng."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Nêu nhóm được đánh giá, phân bố phản hồi và điều kiện tham gia nhóm. Trong ví dụ, mỗi nhận xét chỉ mô tả mức hài lòng khi là thành viên của nhóm được hỏi."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ]
+              ]
             },
             {
               "id": "group-belonging-satisfaction",
               "title": "Công cụ đánh giá hài lòng về sự thuộc về nhóm",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Phương pháp trong danh mục năm 1980 khảo sát mức độ hài lòng với việc thuộc về một nhóm. Câu hỏi chẩn đoán tập trung vào trải nghiệm là người của tập thể."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "A. Ya. Golovanovsky."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Ghi rõ nhóm và thời điểm, dùng bản của Golovanovsky để thu câu trả lời. Trong bài luyện, hỏi thêm một tình huống giúp hiểu trải nghiệm thuộc về nhóm.",
+                    "Ghi thời gian đã tham gia nhóm nếu dùng thông tin này để giải thích chênh lệch về cơ hội làm quen."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Phiếu gốc, hướng dẫn và biểu ghi theo mã. Có thể ghi một tình huống minh họa ở cột riêng trong buổi học."
+                  ],
+                  "examples": [
+                    "Một thành viên mới thấy thuận lợi khi được mời dự họp nhưng vẫn băn khoăn liệu ý kiến của mình có được lắng nghe. Hãy ghi hai chi tiết mà người này muốn giải thích thêm."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mã",
+                          "Nhóm",
+                          "Chi tiết được nêu"
+                        ],
+                        [
+                          "G01",
+                          "Nhóm B",
+                          "Được mời họp"
+                        ],
+                        [
+                          "G01",
+                          "Nhóm B",
+                          "Muốn có cơ hội phát biểu"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Xác định đúng bản và khóa của Golovanovsky trước khi chấm. Trong bài luyện, tóm tắt các chi tiết theo từng mã và giữ nguyên ý người trả lời."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Đối chiếu trong phạm vi nhóm và thời điểm được hỏi. Dùng tiêu chí của bản gốc khi cần xác định mức điểm."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Ghi nhận cả điều kiện hỗ trợ sự thuộc về và điều kiện còn cần tìm hiểu. Trong ví dụ, việc được mời họp và cơ hội phát biểu là hai khía cạnh được thành viên nhắc đến."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ]
+              ]
             },
             {
               "id": "work-attractiveness",
               "title": "Bảng hỏi sức hấp dẫn của công việc",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Bảng hỏi sức hấp dẫn của công việc (PTR) khảo sát mức phù hợp giữa điều kiện làm việc được cảm nhận và các nhu cầu, kỳ vọng của người lao động. Dạng PTR-1 được dẫn có 12 yếu tố."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "V. M. Snetkov."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Xác định nơi làm việc cần đánh giá. Nếu phiếu yêu cầu đánh giá điều kiện hiện tại và điều kiện mong muốn, thu hai phần theo hướng dẫn của cùng phiên bản.",
+                    "Ghi mã yếu tố cho cả hai phần để ghép đúng trước khi tổng hợp."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Bảng hỏi PTR của đúng dạng, hướng dẫn tính chỉ số và phiếu ghi hai đánh giá cho mỗi yếu tố."
+                  ],
+                  "examples": [
+                    "Trên thang minh họa, cơ hội học hỏi hiện tại được đánh giá 2 và mong muốn được đánh giá 4. Hãy nêu chiều của khoảng cách và câu hỏi để hiểu thêm."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Yếu tố minh họa",
+                          "Hiện tại",
+                          "Mong muốn"
+                        ],
+                        [
+                          "Cơ hội học hỏi",
+                          "2",
+                          "4"
+                        ],
+                        [
+                          "Trang thiết bị",
+                          "4",
+                          "4"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Ghép các đánh giá thuộc cùng yếu tố, rồi áp dụng khóa và chiều tính chênh lệch của dạng dùng. Trong bài luyện, lấy hiện tại trừ mong muốn để minh họa, được −2 cho cơ hội học hỏi và 0 cho trang thiết bị."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Dùng cùng dạng bảng hỏi và cùng chiều điểm cho những nhóm cần đối chiếu. Với hồ sơ riêng, xem mức thực tế cùng mức mong muốn của từng yếu tố."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Trình bày yếu tố có khoảng cách và tình huống làm việc đi kèm. Ví dụ, cơ hội học hỏi được đánh giá thấp hơn mức mong muốn. Có thể hỏi loại cơ hội học hỏi người trả lời muốn tiếp cận."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "Tài liệu tra cứu PTR-1. Mô tả dạng 12 yếu tố và dẫn Sổ tay thực hành của A. A. Krylov, 1990.",
+                  "https://psytests.org/work/ptrud.html"
+                ],
+                [
+                  "Tài liệu lưu tại Đại học Bách khoa Tomsk. Ví dụ sử dụng PTR trong nghiên cứu người lao động.",
+                  "https://www.earchive.tpu.ru/bitstream/11683/48090/1/TPU552667.pdf"
+                ]
+              ]
             },
             {
               "id": "work-satisfaction",
               "title": "Bảng hỏi hài lòng với công việc",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Bảng hỏi khảo sát mức độ hài lòng với công việc. Trong dạng 14 mục được tài liệu ứng dụng mô tả, mỗi mục có 5 mức trả lời."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "V. P. Zakharov. Tài liệu ứng dụng dẫn V. P. Zakharov (1982) và A. A. Kuzmin (2005)."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Yêu cầu người trả lời đánh giá công việc hiện tại. Ghi phiên bản, nhóm công việc và thời điểm, rồi kiểm tra số mục đã trả lời.",
+                    "Áp dụng chiều thang của đúng bản sử dụng. Trong dạng được dẫn, 1 là rất hài lòng và 5 là rất không hài lòng."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Phiếu khảo sát, thang năm mức và bảng ghi số lần chọn từng mức cho dạng 14 mục."
+                  ],
+                  "examples": [
+                    "Một phiếu giả định có bốn mức 1, ba mức 2 và bảy mức 3. Hãy tính tổng có trọng số và giải thích nếu tổng giảm ở lần sau."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Mức trả lời",
+                          "Số mục",
+                          "Điểm cộng"
+                        ],
+                        [
+                          "1",
+                          "4",
+                          "4"
+                        ],
+                        [
+                          "2",
+                          "3",
+                          "6"
+                        ],
+                        [
+                          "3",
+                          "7",
+                          "21"
+                        ],
+                        [
+                          "4 hoặc 5",
+                          "0",
+                          "0"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Cộng 14 điểm mục của dạng được dẫn. Phạm vi tổng là 14–70 với phiếu đầy đủ và điểm thấp hơn biểu thị hài lòng hơn. Ví dụ, tổng bằng 4 + 6 + 21 = 31."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Dùng bảng diễn giải của đúng bản nếu cần báo cáo mức. So sánh mô tả khi cùng chiều điểm, loại công việc và thời điểm tham chiếu tương đương."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Nêu tổng, chiều thang và những mặt công việc được đánh giá khác nhau. Trong ví dụ, tổng 31 nằm trong phạm vi 14–70. Hỏi thêm về bối cảnh của các mục có điểm cao."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ],
+                [
+                  "Yu. N. Cheshkova. Nghiên cứu hài lòng với công việc tại vùng Bắc Cực. Mô tả dạng 14 mục và chiều chấm.",
+                  "https://earchive.tpu.ru/bitstream/11683/45596/1/conference_tpu-2017-C66_p282-283.pdf"
+                ]
+              ]
             },
             {
               "id": "group-value-unity",
               "title": "Đánh giá sự thống nhất về định hướng giá trị",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Đánh giá sự thống nhất về định hướng giá trị (TsOE) đo mức tương đồng trong cách thành viên chọn hoặc xếp hạng các phẩm chất có ý nghĩa với hoạt động của nhóm."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "A. V. Petrovsky."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "41, 133"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Chốt hoạt động và tiêu chí, chẳng hạn phẩm chất cần có để điều phối một dự án. Các thành viên dùng chung danh sách phẩm chất.",
+                    "Trong dạng chọn năm phẩm chất được dẫn, mỗi thành viên chọn năm mục quan trọng nhất. Đếm số lượt của mọi mục trong danh sách, kể cả mục có 0 lượt."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Danh sách phẩm chất, phiếu lựa chọn và bảng tần suất. Ghi rõ dùng dạng chọn năm hay một quy trình xếp hạng khác."
+                  ],
+                  "examples": [
+                    "Có 10 phiếu hợp lệ, mỗi phiếu chọn 5 phẩm chất. Tổng lượt của năm phẩm chất được chọn nhiều nhất là 31, tổng lượt của năm phẩm chất ít được chọn nhất là 4. Tính chỉ số cho dạng này."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Đại lượng",
+                          "Giá trị",
+                          "Ghi nhận"
+                        ],
+                        [
+                          "Lượt của năm mục đứng đầu",
+                          "31",
+                          "n"
+                        ],
+                        [
+                          "Lượt của năm mục đứng cuối",
+                          "4",
+                          "m"
+                        ],
+                        [
+                          "Tổng lượt hợp lệ",
+                          "50",
+                          "N"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Với dạng chọn năm được dẫn, chỉ số bằng (n − m) / N × 100%. Trong ví dụ, (31 − 4) / 50 × 100% = 54%."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Chỉ số phụ thuộc tiêu chí, danh sách phẩm chất, số lượt được chọn mỗi phiếu và nhóm tham gia. Giữ các điều kiện này tương đương khi so sánh."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Ghi giá trị chỉ số và những phẩm chất được ưu tiên trong hoạt động đang xét. Kết quả giả định 54% tóm tắt mức tập trung lựa chọn theo danh sách, giúp nhóm thảo luận về các ưu tiên."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 41, 133.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ],
+                [
+                  "M. S. Kutishcheva. Tài liệu môn Tâm lý học, Đại học Mới Nga. Bài tính chỉ số TsOE, tr. 47.",
+                  "https://rosnou.ru/uploads/file/8/0/d/80d592fb06d9e34943ef3195dba6899b.pdf"
+                ]
+              ]
             },
             {
               "id": "management-ability",
               "title": "Trắc nghiệm năng lực quản lý chung",
-              "profile": {}
+              "profile": {
+                "information": {
+                  "text": [
+                    "Trắc nghiệm trong danh mục khảo sát năng lực chung đối với hoạt động quản lý (OSUD). Hồ sơ tham chiếu đặt công cụ trong bối cảnh công việc của người quản lý."
+                  ],
+                  "tables": [
+                    {
+                      "title": "Tác giả và trang tra cứu",
+                      "rows": [
+                        [
+                          "Thông tin",
+                          "Nội dung"
+                        ],
+                        [
+                          "Tác giả hoặc bản thích nghi",
+                          "L. D. Kudryashova."
+                        ],
+                        [
+                          "Trang PDF của giáo trình",
+                          "42"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "procedure": {
+                  "text": [
+                    "Xác định mục đích đánh giá và yêu cầu của vai trò. Tra đúng bản OSUD cùng hướng dẫn trước khi áp dụng.",
+                    "Trong bài luyện, quan sát cách phân bổ việc, đặt ưu tiên và kiểm tra tiến độ trong một tình huống giả định."
+                  ]
+                },
+                "materials": {
+                  "text": [
+                    "Tài liệu gốc của OSUD và phiếu ghi minh chứng. Tình huống dưới đây dùng để luyện mô tả hành vi quản lý."
+                  ],
+                  "examples": [
+                    "Một nhóm có hai nhiệm vụ chung hạn và thiếu một người. Hãy đề xuất cách phân công mới và cách kiểm tra tiến độ. Ghi lại lý do ưu tiên."
+                  ]
+                },
+                "protocol": {
+                  "tables": [
+                    {
+                      "title": "Mẫu ghi cho bài luyện",
+                      "rows": [
+                        [
+                          "Nội dung luyện tập",
+                          "Minh chứng cần ghi"
+                        ],
+                        [
+                          "Ưu tiên",
+                          "Lý do chọn việc cần làm trước"
+                        ],
+                        [
+                          "Điều phối",
+                          "Cách phân công theo nguồn lực"
+                        ],
+                        [
+                          "Theo dõi",
+                          "Mốc kiểm tra sau khi giao việc"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "scoring": {
+                  "text": [
+                    "Tính điểm OSUD theo hướng dẫn của bản gốc. Trong bài luyện, ghi minh chứng theo ba nội dung trong bảng để thảo luận cách xử lý tình huống."
+                  ]
+                },
+                "norms": {
+                  "text": [
+                    "Khi so với tiêu chí của vai trò, ghi loại công việc, trách nhiệm và mức kinh nghiệm. Dùng chuẩn của OSUD khi có tài liệu về phiên bản và mẫu tham chiếu phù hợp."
+                  ]
+                },
+                "report": {
+                  "text": [
+                    "Kết nối kết quả với bằng chứng hành vi và giới hạn diễn giải theo tình huống. Ví dụ, nhận xét có thể nêu lý do sắp xếp ưu tiên, nguồn lực đã sử dụng và mốc theo dõi."
+                  ]
+                }
+              },
+              "sources": [
+                [
+                  "V. N. Batishchev (biên soạn). Bài giảng Chẩn đoán tâm lý, 2024, bản PDF, tr. 42.",
+                  null
+                ],
+                [
+                  "T. N. Kozlovskaya và G. A. Yepanchintseva. Thực hành chẩn đoán tâm lý, Đại học Quốc gia Orenburg, mục các công cụ đánh giá giao tiếp và quan hệ nhóm.",
+                  "https://elib.osu.ru/bitstream/123456789/11962/1/94442_20190522.pdf"
+                ],
+                [
+                  "L. D. Kudryashova. Tâm lý học hoạt động quản lý, Lenizdat, 1986. Hồ sơ thư mục.",
+                  "https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=IBIS&LNG=&P21DBN=IBIS&S21ALL=%28%3C.%3ER%3D15.81.35%24%3C.%3E%29&S21CNR=20&S21FMT=infow_wh&S21REF=10&S21SRD=&S21STN=1&Z21ID="
+                ]
+              ]
             }
           ]
         },

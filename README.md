@@ -1,12 +1,12 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Trong **Nhà tâm lý học**, chọn trường phái rồi chạm vào chân dung để đọc hồ sơ. Bản **1.2.1** bổ sung 22 hồ sơ trong **Chẩn đoán tâm lý → Công cụ tự báo cáo và khảo sát nhóm → Nhân cách, khí chất và thích nghi**. Mỗi hồ sơ có bảy mục bằng tiếng Việt và tiếng Nga. Bản tiếng Việt dùng tên tác giả theo cách viết tiếng Anh hoặc phiên âm Latin. Nút **VI / RU** chuyển ngôn ngữ ngay tại trang đang đọc.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Trong **Nhà tâm lý học**, chọn trường phái rồi chạm vào chân dung để đọc hồ sơ. Bản **1.2.2** bổ sung 18 hồ sơ trong **Chẩn đoán tâm lý → Công cụ tự báo cáo và khảo sát nhóm → Giao tiếp, xung đột và tập thể**. Mỗi hồ sơ có bảy mục, bài luyện, mẫu ghi và nguồn tra cứu. Phần chấm điểm dẫn về bản gốc khi nguồn chỉ mô tả công cụ ở mức danh mục. Bản tiếng Việt dùng tên tác giả theo cách viết tiếng Anh hoặc phiên âm Latin. Nút **VI / RU** chuyển ngôn ngữ ngay tại trang đang đọc.
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.2.1
+## Biên dịch bản nâng cấp 1.2.2
 
-Giải nén gói mã nguồn. Với kho đã có bản 1.2.0, tải `app/`, `version.properties` và `README.md` lên thư mục gốc của nhánh mặc định. Bản này dùng mã phiên bản **4**. Mở **Actions → Signed Android release → Run workflow**. Dùng lại các secrets và khóa ký của bản đã cài để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.2.1**.
+Giải nén gói mã nguồn. Với kho đã có bản 1.2.1, tải `app/`, `version.properties` và `README.md` lên thư mục gốc của nhánh mặc định. Bản này dùng mã phiên bản **5**. Mở **Actions → Signed Android release → Run workflow**. Dùng lại khóa ký và các secrets của bản đang phát hành để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.2.2**.
 
 ## Tạo APK đã ký trên trang web GitHub
 
