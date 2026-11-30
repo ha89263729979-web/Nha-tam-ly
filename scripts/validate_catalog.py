@@ -91,6 +91,62 @@ def validate(locale):
     return schools, people
 
 
+def diagnosis_table_shape(rows):
+    require(len(rows) >= 2 and len(rows[0]) >= 2, "Incomplete diagnosis table")
+    width = len(rows[0])
+    for row in rows:
+        require(len(row) == width and all(isinstance(cell, str) and cell.strip() for cell in row),
+                "Malformed diagnosis table")
+    return len(rows), width
+
+
+def validate_diagnosis(locale):
+    fields = {"information", "procedure", "materials", "protocol", "scoring", "norms", "report"}
+    pack = json.loads((root / "data" / f"diagnosis-{locale}.json").read_text(encoding="utf-8"))
+    require(pack["schema"] == 1 and pack["locale"] == locale, f"Wrong diagnosis schema or locale {locale}")
+    nonempty(("reference",), pack, locale)
+    require(pack["intro"] and all(isinstance(item, str) and item.strip() for item in pack["intro"]), "Missing diagnosis intro")
+    shape = []
+    tool_count = 0
+    for sid, section in indexed(pack["sections"]).items():
+        nonempty(("title", "description"), section, sid)
+        if "table" in section:
+            require("groups" not in section, f"Unexpected groups for {sid}")
+            shape.append((sid, diagnosis_table_shape(section["table"]), len(section.get("items", []))))
+            continue
+        groups = indexed(section["groups"])
+        require(groups, f"Empty branch {sid}")
+        branch = []
+        for gid, group in groups.items():
+            nonempty(("title",), group, gid)
+            tools = indexed(group["tools"])
+            require(tools, f"Empty group {gid}")
+            tool_count += len(tools)
+            branch.append((gid, list(tools)))
+            for tid, tool in tools.items():
+                nonempty(("title",), tool, tid)
+                profile = tool["profile"]
+                require(isinstance(profile, dict) and set(profile) <= fields, f"Invalid profile {tid}")
+                for field in profile.values():
+                    require(isinstance(field, dict) and field and
+                            set(field) <= {"text", "examples", "figures", "tables"}, f"Invalid field in {tid}")
+                    for key, items in field.items():
+                        require(isinstance(items, list) and items, f"Empty {key} in {tid}")
+                    for key in ("text", "examples"):
+                        require(all(isinstance(item, str) and item.strip() for item in field.get(key, [])),
+                                f"Invalid {key} in {tid}")
+                    for table in field.get("tables", []):
+                        nonempty(("title",), table, tid)
+                        diagnosis_table_shape(table["rows"])
+                    for figure in field.get("figures", []):
+                        nonempty(("alt", "caption", "image"), figure, tid)
+                        check_asset(figure["image"])
+                if "sources" in tool:
+                    check_sources(tool["sources"])
+        shape.append((sid, branch))
+    return shape, tool_count
+
+
 vi_schools, vi_people = validate("vi")
 ru_schools, ru_people = validate("ru")
 require(list(vi_schools) == list(ru_schools), "School IDs/order differ by language")
@@ -105,3 +161,8 @@ for key in vi_people:
         require([len(row) for row in x["table"]] == [len(row) for row in y["table"]], f"Table shapes differ: {key}")
 print(f"Validated {len(vi_people)} profiles, {len(vi_schools)} schools, "
       f"{sum(len(p['theories']) for p in vi_people.values())} theory entries, two languages.")
+
+vi_diagnosis, diagnosis_count = validate_diagnosis("vi")
+ru_diagnosis, _ = validate_diagnosis("ru")
+require(vi_diagnosis == ru_diagnosis, "Diagnosis tables or route IDs/order differ by language")
+print(f"Validated {len(vi_diagnosis)} diagnosis sections and {diagnosis_count} tools, two languages.")

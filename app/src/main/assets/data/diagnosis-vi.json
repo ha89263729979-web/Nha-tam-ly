@@ -1,0 +1,1082 @@
+{
+  "schema": 1,
+  "locale": "vi",
+  "intro": [
+    "Tra cứu các phương pháp thu thập dữ liệu, cách phân loại và danh mục 149 công cụ."
+  ],
+  "reference": "V. N. Batishchev (biên soạn), Bài giảng Chẩn đoán tâm lý, Đại học Bộ Nội vụ Nga tại Moskva mang tên V. Ya. Kikot, 2024. Số trang theo bản PDF của giáo trình.",
+  "sections": [
+    {
+      "id": "collection",
+      "title": "Các phương pháp thu thập dữ liệu",
+      "description": "Quan sát, phỏng vấn, trắc nghiệm và các nguồn dữ liệu khác",
+      "tableTitle": "Phương pháp, dữ liệu và trang giáo trình",
+      "table": [
+        [
+          "Phương pháp",
+          "Dữ liệu và cách thu thập",
+          "Trang PDF"
+        ],
+        [
+          "Quan sát và tự quan sát",
+          "Theo dõi hành vi, lời nói và cách làm nhiệm vụ. Có thể quan sát có cấu trúc, tự do, tham dự hoặc không tham dự.",
+          "32–34, 177, 187"
+        ],
+        [
+          "Trao đổi và phỏng vấn",
+          "Làm rõ lời kể và bối cảnh qua phỏng vấn có cấu trúc, bán cấu trúc hoặc tự do.",
+          "33, 42, 187, 279–280"
+        ],
+        [
+          "Khảo sát và phiếu hỏi",
+          "Thu thập thông tin về sự việc, ý kiến, thái độ hoặc tự đánh giá qua câu hỏi nói hay viết.",
+          "33, 42, 133, 188"
+        ],
+        [
+          "Trắc nghiệm tâm lý",
+          "Đánh giá một đặc điểm bằng nhiệm vụ hoặc câu hỏi có hướng dẫn và cách chấm. Có thể đối chiếu với chuẩn nhóm hoặc tiêu chí xác định trước.",
+          "29, 33, 35–39, 46"
+        ],
+        [
+          "Thực nghiệm và mô phỏng",
+          "Tạo điều kiện có kiểm soát để ghi nhận cách hành động, ví dụ qua nhiệm vụ thực hành hoặc trò chơi chẩn đoán.",
+          "32–38, 236, 250–252"
+        ],
+        [
+          "Phương pháp tiểu sử",
+          "Tìm hiểu diễn biến cuộc đời và công tác qua phỏng vấn, phiếu tiểu sử và hồ sơ.",
+          "33, 42, 279"
+        ],
+        [
+          "Phân tích hồ sơ và sản phẩm hoạt động",
+          "Dùng hồ sơ, báo cáo và sản phẩm đã tạo ra để bổ sung dữ liệu về hoạt động thực tế.",
+          "32–34, 187, 279"
+        ],
+        [
+          "Phân tích nội dung",
+          "Xác định đơn vị ý nghĩa trong văn bản, phỏng vấn hoặc bản ghi rồi mã hóa và tổng hợp.",
+          "36, 188, 263"
+        ],
+        [
+          "Đánh giá chuyên gia",
+          "Thu thập nhận định của chuyên gia theo câu hỏi, tiêu chí và cách xử lý thống nhất.",
+          "46, 246–248, 263"
+        ],
+        [
+          "Phương pháp phóng chiếu",
+          "Ghi nhận cách người tham gia tạo nghĩa, kể chuyện, lựa chọn hoặc vẽ khi vật liệu gợi nhiều cách đáp ứng.",
+          "42–45, 197–200"
+        ],
+        [
+          "Trắc lượng xã hội và khảo sát nhóm tham chiếu",
+          "Trắc lượng xã hội ghi nhận lựa chọn giữa thành viên. Khảo sát nhóm tham chiếu xác định ai có ý kiến hoặc đánh giá quan trọng với từng người.",
+          "131–133"
+        ],
+        [
+          "Khảo sát tâm sinh lý có thiết bị",
+          "Ghi phản ứng vận động, thời gian phản ứng và chỉ số tâm sinh lý theo nhiệm vụ. Bài 11 minh họa bằng hệ thống Đa trắc nghiệm tâm lý.",
+          "36, 143–145, 238"
+        ]
+      ]
+    },
+    {
+      "id": "classifications",
+      "title": "Các cách phân loại",
+      "description": "Bốn cách phân loại và bảng ba nhóm công cụ",
+      "tableTitle": "Ba nhóm công cụ theo bài 3",
+      "table": [
+        [
+          "Ba nhóm công cụ ở bài 3",
+          "Dữ liệu chính",
+          "Ví dụ"
+        ],
+        [
+          "Khách quan",
+          "Kết quả và cách hoàn thành nhiệm vụ. Gồm bài năng lực, thành tích, tình huống hoặc theo tiêu chí.",
+          "Raven, Amthauer, Wechsler"
+        ],
+        [
+          "Chủ quan",
+          "Tự báo cáo, bảng hỏi, phỏng vấn, tiểu sử và mô tả hành vi. Bài 3 xếp cả vài kỹ thuật diễn giải trong nhóm này.",
+          "Bảng hỏi 16 yếu tố, MMPI, thang Sức khỏe–Hoạt động–Tâm trạng"
+        ],
+        [
+          "Phóng chiếu",
+          "Đáp ứng với kích thích có nhiều cách hiểu. Bài 15 phân nhóm tiếp theo dạng đáp ứng.",
+          "Rorschach, trắc nghiệm TAT, Rosenzweig"
+        ]
+      ],
+      "items": [
+        {
+          "title": "S. L. Rubinstein",
+          "text": "Quan sát và thực nghiệm là hai phương pháp nền tảng. Giáo trình còn nêu phân tích sản phẩm, trao đổi, khảo sát, trắc nghiệm và phương pháp phát triển (tr. 32)."
+        },
+        {
+          "title": "B. G. Ananiev",
+          "text": "Bốn nhóm là tổ chức nghiên cứu, thu thập dữ liệu thực nghiệm, xử lý kết quả và diễn giải. Quan sát, thực nghiệm, chẩn đoán tâm lý và phân tích hoạt động thuộc nhóm thu thập (tr. 32–33)."
+        },
+        {
+          "title": "R. S. Nemov",
+          "text": "Sáu nhóm là quan sát, khảo sát, trắc nghiệm, thực nghiệm, mô hình hóa và xử lý dữ liệu (tr. 33–34)."
+        },
+        {
+          "title": "V. N. Druzhinin",
+          "text": "Phân loại theo mức khách quan–chủ quan và mức tương tác giữa người đánh giá với người tham gia (tr. 34–35)."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Tiêu chí xếp nhóm",
+          "text": [
+            "Phương pháp là cách thu thập hoặc phân tích dữ liệu. Công cụ là một bài trắc nghiệm, bảng hỏi hay quy trình cụ thể.",
+            "Một công cụ có thể xuất hiện ở nhiều nhóm. Ví dụ, vi sai ngữ nghĩa vừa là kỹ thuật thang đo vừa thuộc nhóm ngữ nghĩa (tr. 35–37, 42–45, 197–200, 221–222)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projective-techniques",
+      "title": "Chín nhóm kỹ thuật phóng chiếu",
+      "description": "Nhiệm vụ, dữ liệu và ví dụ của từng nhóm",
+      "tableTitle": "Chín nhóm theo dạng đáp ứng",
+      "table": [
+        [
+          "Nhóm kỹ thuật",
+          "Nhiệm vụ hoặc dữ liệu",
+          "Ví dụ"
+        ],
+        [
+          "Tạo cấu trúc",
+          "Tạo cấu trúc và gán nghĩa cho vật liệu mơ hồ.",
+          "Vết mực Rorschach"
+        ],
+        [
+          "Lắp dựng",
+          "Ghép các phần đã định hình thành một tổng thể có nghĩa.",
+          "Trắc nghiệm Thế giới"
+        ],
+        [
+          "Diễn giải",
+          "Diễn giải cảnh, sự kiện hoặc tình huống.",
+          "Trắc nghiệm TAT"
+        ],
+        [
+          "Thanh lọc qua nhập vai",
+          "Nhập vai và diễn lại tình huống trong điều kiện tổ chức.",
+          "Kịch tâm lý"
+        ],
+        [
+          "Biểu đạt",
+          "Thể hiện qua hình vẽ hoặc một sản phẩm biểu đạt.",
+          "Nhà–cây–người"
+        ],
+        [
+          "Lựa chọn kích thích",
+          "Chọn hoặc xếp hạng kích thích theo mức ưa thích.",
+          "Trắc nghiệm Szondi"
+        ],
+        [
+          "Hoàn tất",
+          "Hoàn tất câu, câu chuyện hoặc tình huống còn dở.",
+          "Câu chưa hoàn tất"
+        ],
+        [
+          "Biến đổi biểu đạt",
+          "Quan sát biến đổi về nét vẽ, lời nói hoặc hành vi.",
+          "Chẩn đoán tâm lý qua vận động cơ"
+        ],
+        [
+          "Ngữ nghĩa",
+          "Khảo sát ý nghĩa chủ quan và liên tưởng cá nhân.",
+          "Vi sai ngữ nghĩa"
+        ]
+      ]
+    },
+    {
+      "id": "objective",
+      "title": "Công cụ khách quan",
+      "description": "Trí tuệ, chú ý, trí nhớ, vận động và bài tập tình huống",
+      "groups": [
+        {
+          "id": "reasoning",
+          "title": "Trí tuệ và tư duy",
+          "tools": [
+            {
+              "id": "raven",
+              "title": "Ma trận tiến triển Raven",
+              "profile": {}
+            },
+            {
+              "id": "amthauer",
+              "title": "Trắc nghiệm cấu trúc trí tuệ Amthauer (I-S-T)",
+              "profile": {}
+            },
+            {
+              "id": "wais",
+              "title": "Thang trí tuệ Wechsler dành cho người trưởng thành (WAIS)",
+              "profile": {}
+            },
+            {
+              "id": "stanford-binet",
+              "title": "Thang phát triển trí tuệ Stanford–Binet",
+              "profile": {}
+            },
+            {
+              "id": "cfit",
+              "title": "Trắc nghiệm trí tuệ phi ngôn ngữ Cattell (CFIT)",
+              "profile": {}
+            },
+            {
+              "id": "rossolimo",
+              "title": "Hồ sơ tâm lý Rossolimo",
+              "profile": {}
+            },
+            {
+              "id": "increasing-difficulty",
+              "title": "Trắc nghiệm độ khó tăng dần",
+              "profile": {}
+            },
+            {
+              "id": "shtur",
+              "title": "Trắc nghiệm phát triển trí tuệ học đường",
+              "profile": {}
+            },
+            {
+              "id": "vygotsky-sakharov",
+              "title": "Trắc nghiệm Vygotsky–Sakharov",
+              "profile": {}
+            },
+            {
+              "id": "witkin",
+              "title": "Quy trình đánh giá phụ thuộc và độc lập trường tri giác",
+              "profile": {}
+            },
+            {
+              "id": "luchins",
+              "title": "Trắc nghiệm tính cứng nhắc trong giải bài Luchins",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "cognitive-motor",
+          "title": "Chú ý, trí nhớ, tri giác và vận động",
+          "tools": [
+            {
+              "id": "bourdon",
+              "title": "Bài dò ký hiệu Bourdon",
+              "profile": {}
+            },
+            {
+              "id": "wms",
+              "title": "Thang trí nhớ Wechsler (WMS)",
+              "profile": {}
+            },
+            {
+              "id": "benton",
+              "title": "Trắc nghiệm ghi nhớ thị giác Benton",
+              "profile": {}
+            },
+            {
+              "id": "meili",
+              "title": "Trắc nghiệm trí nhớ Meili",
+              "profile": {}
+            },
+            {
+              "id": "bender",
+              "title": "Trắc nghiệm Gestalt thị giác–vận động Bender",
+              "profile": {}
+            },
+            {
+              "id": "ozeretsky",
+              "title": "Thang đánh giá vận động Ozeretsky",
+              "profile": {}
+            },
+            {
+              "id": "stromberg",
+              "title": "Trắc nghiệm khéo léo tay Stromberg",
+              "profile": {}
+            },
+            {
+              "id": "crawford",
+              "title": "Trắc nghiệm thao tác vật nhỏ Crawford",
+              "profile": {}
+            },
+            {
+              "id": "snellen",
+              "title": "Bảng thị lực Snellen",
+              "profile": {}
+            },
+            {
+              "id": "seashore",
+              "title": "Trắc nghiệm năng khiếu âm nhạc Seashore",
+              "profile": {}
+            },
+            {
+              "id": "bennett",
+              "title": "Trắc nghiệm hiểu biết cơ học Bennett",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "situational",
+          "title": "Bài tập tình huống và công cụ theo tiêu chí",
+          "tools": [
+            {
+              "id": "test-rhythm",
+              "title": "Trò chơi tình huống chẩn đoán «Trắc nghiệm» và «Nhịp điệu»",
+              "profile": {}
+            },
+            {
+              "id": "dynamic-assessment",
+              "title": "Phương pháp đánh giá động theo giai đoạn",
+              "profile": {}
+            },
+            {
+              "id": "choice-dilemma",
+              "title": "Công cụ «Tiến thoái lưỡng nan khi lựa chọn»",
+              "profile": {}
+            },
+            {
+              "id": "learning-ability",
+              "title": "Trắc nghiệm xác định khả năng học (OSO)",
+              "profile": {}
+            },
+            {
+              "id": "object-characteristics",
+              "title": "Trắc nghiệm nhận diện đúng đặc điểm đối tượng",
+              "profile": {}
+            },
+            {
+              "id": "zhilnikov-abilities",
+              "title": "Bộ trắc nghiệm năng lực trí tuệ Zhilnikov",
+              "profile": {}
+            },
+            {
+              "id": "activity-semantics",
+              "title": "Quy trình phân tích ngữ nghĩa hoạt động",
+              "profile": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-report",
+      "title": "Công cụ tự báo cáo và khảo sát nhóm",
+      "description": "Nhân cách, cảm xúc, động cơ, quan hệ nhóm và tiểu sử",
+      "groups": [
+        {
+          "id": "personality",
+          "title": "Nhân cách, khí chất và thích nghi",
+          "tools": [
+            {
+              "id": "16pf",
+              "title": "Bảng hỏi nhân cách 16 yếu tố (16PF)",
+              "profile": {}
+            },
+            {
+              "id": "8pf",
+              "title": "Bảng hỏi Cattell rút gọn (8PF)",
+              "profile": {}
+            },
+            {
+              "id": "mpi",
+              "title": "Bảng hỏi nhân cách Maudsley (MPI)",
+              "profile": {}
+            },
+            {
+              "id": "eysenck",
+              "title": "Bảng hỏi nhân cách Eysenck (EPI và EPQ)",
+              "profile": {}
+            },
+            {
+              "id": "mmpi",
+              "title": "Bảng hỏi nhân cách đa diện Minnesota (MMPI)",
+              "profile": {}
+            },
+            {
+              "id": "mmil",
+              "title": "Công cụ nghiên cứu nhân cách đa diện Berezin",
+              "profile": {}
+            },
+            {
+              "id": "smil",
+              "title": "Công cụ nghiên cứu nhân cách đa yếu tố chuẩn hóa Sobchik",
+              "profile": {}
+            },
+            {
+              "id": "mini-mult",
+              "title": "Bảng hỏi Mini-Mult",
+              "profile": {}
+            },
+            {
+              "id": "adaptability",
+              "title": "Bảng hỏi nhân cách đa tầng «Khả năng thích nghi»",
+              "profile": {}
+            },
+            {
+              "id": "leonhard-schmieschek",
+              "title": "Bảng hỏi Leonhard–Schmieschek",
+              "profile": {}
+            },
+            {
+              "id": "pdo",
+              "title": "Bảng hỏi chẩn đoán đặc điểm tính cách Lichko",
+              "profile": {}
+            },
+            {
+              "id": "prognoz",
+              "title": "Phiếu hỏi «Dự báo»",
+              "profile": {}
+            },
+            {
+              "id": "instability-accentuation",
+              "title": "Bảng hỏi nét tính cách nổi trội và bất ổn thần kinh–tâm lý Polyakov–Glushko",
+              "profile": {}
+            },
+            {
+              "id": "character-instability",
+              "title": "Bảng hỏi nét tính cách nổi trội và bất ổn thần kinh–tâm lý Shpachenko",
+              "profile": {}
+            },
+            {
+              "id": "bekhterev",
+              "title": "Bảng hỏi nhân cách của Viện Bekhterev",
+              "profile": {}
+            },
+            {
+              "id": "mast",
+              "title": "Trắc nghiệm sàng lọc vấn đề do rượu Michigan (MAST)",
+              "profile": {}
+            },
+            {
+              "id": "keirsey",
+              "title": "Bảng hỏi khí chất Keirsey",
+              "profile": {}
+            },
+            {
+              "id": "strelau",
+              "title": "Bảng hỏi khí chất Strelau",
+              "profile": {}
+            },
+            {
+              "id": "jsdq",
+              "title": "Bảng hỏi mức độ bộc lộ bản thân (JSDQ)",
+              "profile": {}
+            },
+            {
+              "id": "pdt",
+              "title": "Trắc nghiệm chẩn đoán tâm lý Melnikov–Yampolsky",
+              "profile": {}
+            },
+            {
+              "id": "humorous-phrases",
+              "title": "Trắc nghiệm câu nói hài hước",
+              "profile": {}
+            },
+            {
+              "id": "fpi",
+              "title": "Bảng hỏi nhân cách Freiburg (FPI)",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "emotion",
+          "title": "Cảm xúc, tự đánh giá và kiểm soát",
+          "tools": [
+            {
+              "id": "stai",
+              "title": "Thang lo âu trạng thái và đặc điểm (STAI)",
+              "profile": {}
+            },
+            {
+              "id": "taylor-mas",
+              "title": "Thang biểu hiện lo âu Taylor (MAS)",
+              "profile": {}
+            },
+            {
+              "id": "san",
+              "title": "Thang sức khỏe, hoạt động và tâm trạng",
+              "profile": {}
+            },
+            {
+              "id": "emotion-self-rating",
+              "title": "Bảng hỏi tự đánh giá trạng thái cảm xúc",
+              "profile": {}
+            },
+            {
+              "id": "volitional-control",
+              "title": "Bảng hỏi tự kiểm soát bằng ý chí",
+              "profile": {}
+            },
+            {
+              "id": "self-attitude",
+              "title": "Bảng hỏi thái độ đối với bản thân (OSO)",
+              "profile": {}
+            },
+            {
+              "id": "rotter-locus",
+              "title": "Thang định vị kiểm soát Rotter",
+              "profile": {}
+            },
+            {
+              "id": "subjective-control",
+              "title": "Bảng hỏi mức độ kiểm soát chủ quan",
+              "profile": {}
+            },
+            {
+              "id": "control-localization",
+              "title": "Bảng hỏi định vị kiểm soát chủ quan",
+              "profile": {}
+            },
+            {
+              "id": "self-confidence",
+              "title": "Thang mức độ tự tin",
+              "profile": {}
+            },
+            {
+              "id": "risk-shubert",
+              "title": "Thang chấp nhận rủi ro Shubert (RSK)",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "motivation",
+          "title": "Động cơ, giá trị và hướng nghiệp",
+          "tools": [
+            {
+              "id": "klimov",
+              "title": "Bảng hỏi định hướng nghề nghiệp Klimov",
+              "profile": {}
+            },
+            {
+              "id": "bass-orientation",
+              "title": "Bảng hỏi định hướng cá nhân Bass",
+              "profile": {}
+            },
+            {
+              "id": "rokeach",
+              "title": "Bảng xếp hạng định hướng giá trị Rokeach",
+              "profile": {}
+            },
+            {
+              "id": "affiliation-rejection",
+              "title": "Bảng hỏi nhu cầu gắn kết và nhạy cảm với sự từ chối",
+              "profile": {}
+            },
+            {
+              "id": "marps",
+              "title": "Thang động cơ thành tựu và ưa thích rủi ro (MARPS)",
+              "profile": {}
+            },
+            {
+              "id": "ram",
+              "title": "Bảng hỏi động cơ thành tựu tổng hợp (RAM)",
+              "profile": {}
+            },
+            {
+              "id": "mim",
+              "title": "Công cụ khơi gợi động cơ (MIM)",
+              "profile": {}
+            },
+            {
+              "id": "failure-avoidance",
+              "title": "Công cụ đánh giá động cơ tránh thất bại Ehlers",
+              "profile": {}
+            },
+            {
+              "id": "goal-motivation",
+              "title": "Thang động cơ đạt mục tiêu Ehlers",
+              "profile": {}
+            },
+            {
+              "id": "kulagin",
+              "title": "Bảng hỏi động cơ cá nhân Kulagin",
+              "profile": {}
+            },
+            {
+              "id": "approval-motivation",
+              "title": "Bảng hỏi động cơ được tán thành",
+              "profile": {}
+            },
+            {
+              "id": "achievement-need",
+              "title": "Bảng hỏi nhu cầu thành tựu Orlov",
+              "profile": {}
+            },
+            {
+              "id": "hermans",
+              "title": "Bảng hỏi động cơ Hermans",
+              "profile": {}
+            },
+            {
+              "id": "ams",
+              "title": "Thang động cơ thành tựu (AMS)",
+              "profile": {}
+            },
+            {
+              "id": "professional-personality",
+              "title": "Bảng hỏi nghề nghiệp và nhân cách",
+              "profile": {}
+            },
+            {
+              "id": "prf",
+              "title": "Phiếu khảo sát nhân cách Jackson (PRF)",
+              "profile": {}
+            },
+            {
+              "id": "epps",
+              "title": "Danh sách sở thích cá nhân Edwards (EPPS)",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "group-relations",
+          "title": "Giao tiếp, xung đột và tập thể",
+          "tools": [
+            {
+              "id": "thomas",
+              "title": "Bảng hỏi phong cách xử lý xung đột của Thomas",
+              "profile": {}
+            },
+            {
+              "id": "leary-icl",
+              "title": "Công cụ chẩn đoán quan hệ liên cá nhân (ICL)",
+              "profile": {}
+            },
+            {
+              "id": "communication-organization",
+              "title": "Công cụ đánh giá khuynh hướng giao tiếp và tổ chức",
+              "profile": {}
+            },
+            {
+              "id": "sociometry",
+              "title": "Trắc lượng xã hội Moreno",
+              "profile": {}
+            },
+            {
+              "id": "color-relationships",
+              "title": "Trắc nghiệm màu sắc về quan hệ",
+              "profile": {}
+            },
+            {
+              "id": "workplace-conflict",
+              "title": "Công cụ chẩn đoán xung đột tại nơi làm việc",
+              "profile": {}
+            },
+            {
+              "id": "work-in-team",
+              "title": "Phiếu hỏi «Công việc của bạn trong tập thể»",
+              "profile": {}
+            },
+            {
+              "id": "workgroup-climate",
+              "title": "Công cụ nghiên cứu bầu không khí nhóm lao động cơ sở",
+              "profile": {}
+            },
+            {
+              "id": "group-climate-brief",
+              "title": "Công cụ đánh giá nhanh bầu không khí tâm lý–xã hội",
+              "profile": {}
+            },
+            {
+              "id": "fiedler-atmosphere",
+              "title": "Công cụ đánh giá bầu không khí tâm lý nhóm Fiedler",
+              "profile": {}
+            },
+            {
+              "id": "team-development",
+              "title": "Công cụ đánh giá mức phát triển tâm lý–xã hội của tập thể",
+              "profile": {}
+            },
+            {
+              "id": "team-self-assessment",
+              "title": "Phiếu tự đánh giá tâm lý–xã hội của tập thể",
+              "profile": {}
+            },
+            {
+              "id": "group-member-satisfaction",
+              "title": "Công cụ đánh giá hài lòng khi làm thành viên nhóm",
+              "profile": {}
+            },
+            {
+              "id": "group-belonging-satisfaction",
+              "title": "Công cụ đánh giá hài lòng về sự thuộc về nhóm",
+              "profile": {}
+            },
+            {
+              "id": "work-attractiveness",
+              "title": "Bảng hỏi sức hấp dẫn của công việc",
+              "profile": {}
+            },
+            {
+              "id": "work-satisfaction",
+              "title": "Bảng hỏi hài lòng với công việc",
+              "profile": {}
+            },
+            {
+              "id": "group-value-unity",
+              "title": "Đánh giá sự thống nhất về định hướng giá trị",
+              "profile": {}
+            },
+            {
+              "id": "management-ability",
+              "title": "Trắc nghiệm năng lực quản lý chung",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "biography",
+          "title": "Tiểu sử và phỏng vấn",
+          "tools": [
+            {
+              "id": "officer-biography",
+              "title": "Phiếu tiểu sử sĩ quan",
+              "profile": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projective",
+      "title": "Công cụ phóng chiếu và tâm lý ngữ nghĩa",
+      "description": "Tạo nghĩa, vẽ, chọn kích thích, hoàn tất và liên tưởng",
+      "groups": [
+        {
+          "id": "structuring",
+          "title": "Tạo nghĩa, lắp ghép và diễn giải",
+          "tools": [
+            {
+              "id": "rorschach",
+              "title": "Trắc nghiệm vết mực Rorschach",
+              "profile": {}
+            },
+            {
+              "id": "word-association",
+              "title": "Trắc nghiệm liên tưởng từ",
+              "profile": {}
+            },
+            {
+              "id": "tomkins-horn",
+              "title": "Trắc nghiệm sắp xếp tranh Tomkins–Horn",
+              "profile": {}
+            },
+            {
+              "id": "wartegg",
+              "title": "Trắc nghiệm vẽ Wartegg",
+              "profile": {}
+            },
+            {
+              "id": "q-sort",
+              "title": "Phân loại Q",
+              "profile": {}
+            },
+            {
+              "id": "world-test",
+              "title": "Trắc nghiệm Thế giới",
+              "profile": {}
+            },
+            {
+              "id": "tat",
+              "title": "Trắc nghiệm kể chuyện theo tranh chủ đề (TAT)",
+              "profile": {}
+            },
+            {
+              "id": "tat-achievement",
+              "title": "Khảo sát động cơ thành tựu qua truyện kể TAT",
+              "profile": {}
+            },
+            {
+              "id": "maps",
+              "title": "Trắc nghiệm ghép tranh và kể chuyện (MAPS)",
+              "profile": {}
+            },
+            {
+              "id": "blacky",
+              "title": "Bộ tranh về nhân vật Blacky",
+              "profile": {}
+            },
+            {
+              "id": "guided-projection",
+              "title": "Kỹ thuật phóng chiếu có hướng dẫn",
+              "profile": {}
+            },
+            {
+              "id": "pickford",
+              "title": "Bộ tranh phóng chiếu Pickford",
+              "profile": {}
+            },
+            {
+              "id": "symbolic-arrangement",
+              "title": "Trắc nghiệm sắp xếp biểu tượng",
+              "profile": {}
+            },
+            {
+              "id": "object-relations",
+              "title": "Kỹ thuật khảo sát quan hệ đối tượng",
+              "profile": {}
+            },
+            {
+              "id": "intuition",
+              "title": "Trắc nghiệm trực giác",
+              "profile": {}
+            },
+            {
+              "id": "three-dimensional-apperception",
+              "title": "Trắc nghiệm tri giác ba chiều",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "expression",
+          "title": "Vẽ và biểu đạt",
+          "tools": [
+            {
+              "id": "machover",
+              "title": "Bài vẽ hình người Machover",
+              "profile": {}
+            },
+            {
+              "id": "goodenough-harris",
+              "title": "Bài vẽ hình người Goodenough–Harris",
+              "profile": {}
+            },
+            {
+              "id": "aronson",
+              "title": "Trắc nghiệm đồ họa Aronson",
+              "profile": {}
+            },
+            {
+              "id": "family-drawing",
+              "title": "Bài vẽ gia đình",
+              "profile": {}
+            },
+            {
+              "id": "htp",
+              "title": "Bài vẽ nhà–cây–người (HTP)",
+              "profile": {}
+            },
+            {
+              "id": "geometric-person",
+              "title": "Bài tạo hình người từ các hình hình học",
+              "profile": {}
+            },
+            {
+              "id": "imaginary-animal",
+              "title": "Bài vẽ động vật tưởng tượng",
+              "profile": {}
+            },
+            {
+              "id": "tree-drawing",
+              "title": "Trắc nghiệm vẽ cây",
+              "profile": {}
+            },
+            {
+              "id": "lowenfeld-mosaic",
+              "title": "Trắc nghiệm ghép mảnh Lowenfeld",
+              "profile": {}
+            },
+            {
+              "id": "myokinetic",
+              "title": "Chẩn đoán tâm lý qua vận động cơ",
+              "profile": {}
+            },
+            {
+              "id": "psychodrama",
+              "title": "Kịch tâm lý",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "choice-completion",
+          "title": "Chọn kích thích và hoàn tất",
+          "tools": [
+            {
+              "id": "szondi",
+              "title": "Trắc nghiệm lựa chọn chân dung Szondi",
+              "profile": {}
+            },
+            {
+              "id": "luscher",
+              "title": "Trắc nghiệm lựa chọn màu Lüscher",
+              "profile": {}
+            },
+            {
+              "id": "psychogeometric",
+              "title": "Trắc nghiệm tâm lý hình học",
+              "profile": {}
+            },
+            {
+              "id": "sargent",
+              "title": "Trắc nghiệm thấu hiểu Sargent",
+              "profile": {}
+            },
+            {
+              "id": "rosenzweig",
+              "title": "Trắc nghiệm phản ứng trước cản trở bằng tranh Rosenzweig (P-F)",
+              "profile": {}
+            },
+            {
+              "id": "formal-frustration",
+              "title": "Trắc nghiệm phản ứng trước thất vọng được hình thức hóa",
+              "profile": {}
+            },
+            {
+              "id": "mddt",
+              "title": "Trắc nghiệm vẽ đa chiều (MDDT)",
+              "profile": {}
+            },
+            {
+              "id": "fast",
+              "title": "Trắc nghiệm hệ thống gia đình (FAST)",
+              "profile": {}
+            },
+            {
+              "id": "sct",
+              "title": "Trắc nghiệm hoàn tất câu (SCT)",
+              "profile": {}
+            },
+            {
+              "id": "emotional-insight",
+              "title": "Trắc nghiệm thấu hiểu cảm xúc",
+              "profile": {}
+            },
+            {
+              "id": "rotter-willerman",
+              "title": "Trắc nghiệm câu chưa hoàn tất Rotter–Willerman",
+              "profile": {}
+            },
+            {
+              "id": "sacks",
+              "title": "Trắc nghiệm hoàn tất câu Sacks (SSCT)",
+              "profile": {}
+            },
+            {
+              "id": "child-attitudes",
+              "title": "Trắc nghiệm thái độ của trẻ em",
+              "profile": {}
+            },
+            {
+              "id": "hand-test",
+              "title": "Trắc nghiệm hình bàn tay",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "semantics",
+          "title": "Ý nghĩa và liên tưởng",
+          "tools": [
+            {
+              "id": "semantic-differential",
+              "title": "Vi sai ngữ nghĩa",
+              "profile": {}
+            },
+            {
+              "id": "nonverbal-differential",
+              "title": "Vi sai ngữ nghĩa phi ngôn ngữ",
+              "profile": {}
+            },
+            {
+              "id": "specific-differentials",
+              "title": "Các vi sai ngữ nghĩa chuyên biệt",
+              "profile": {}
+            },
+            {
+              "id": "revelation-differential",
+              "title": "Vi sai ngữ nghĩa «Mặc khải thần linh»",
+              "profile": {}
+            },
+            {
+              "id": "repertory-grid",
+              "title": "Kỹ thuật lưới cấu trúc cá nhân",
+              "profile": {}
+            },
+            {
+              "id": "semantic-radical",
+              "title": "Phương pháp gốc ngữ nghĩa",
+              "profile": {}
+            },
+            {
+              "id": "semantic-sorting",
+              "title": "Phương pháp phân nhóm ngữ nghĩa",
+              "profile": {}
+            },
+            {
+              "id": "subjective-scaling",
+              "title": "Phương pháp lập thang đo chủ quan",
+              "profile": {}
+            }
+          ]
+        },
+        {
+          "id": "historical",
+          "title": "Kỹ thuật trong lịch sử phân loại",
+          "tools": [
+            {
+              "id": "representational-system",
+              "title": "Đánh giá cấu trúc hệ biểu đạt cá nhân",
+              "profile": {}
+            },
+            {
+              "id": "physiognomy",
+              "title": "Đánh giá nhân cách qua hình thái khuôn mặt",
+              "profile": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "title": "Chọn công cụ theo câu hỏi chẩn đoán",
+      "description": "Đối chiếu mục tiêu và đặc điểm của từng công cụ",
+      "tableTitle": "Các câu hỏi và công cụ cần phân biệt",
+      "table": [
+        [
+          "Câu hỏi",
+          "Công cụ cần phân biệt"
+        ],
+        [
+          "Suy luận hình ảnh hay hồ sơ cấu trúc trí tuệ?",
+          "Raven dùng ma trận hình. Amthauer lập hồ sơ suy luận qua nhiều tiểu nghiệm. WAIS đánh giá trí tuệ ở người lớn. WMS đánh giá trí nhớ."
+        ],
+        [
+          "Trạng thái hiện tại hay khuynh hướng bền hơn?",
+          "Thang Sức khỏe–Hoạt động–Tâm trạng mô tả cảm giác hiện thời. STAI phân biệt lo âu trạng thái và lo âu đặc điểm."
+        ],
+        [
+          "Kiểu ứng xử cá nhân hay quan hệ trong nhóm?",
+          "Thomas khảo sát cách ứng xử khi xung đột. Leary khảo sát kiểu quan hệ liên cá nhân. Moreno dựa vào các lựa chọn theo tiêu chí để mô tả cấu trúc nhóm."
+        ],
+        [
+          "Nét tính cách nổi trội hay khả năng thích nghi?",
+          "Leonhard–Schmieschek và bảng hỏi Lichko khảo sát nét tính cách nổi trội. Maklakov–Chermyanin khảo sát thích nghi. Bảng hỏi Kulagin khảo sát động cơ."
+        ],
+        [
+          "Chữ viết tắt OSO chỉ công cụ nào?",
+          "Ở tr. 39, đó là bài đánh giá khả năng học của Noss. Ở tr. 41, đó là bảng hỏi thái độ với bản thân của Stolin và Pantileev."
+        ]
+      ],
+      "notes": [
+        {
+          "title": "Từ câu hỏi đến kết luận",
+          "text": [
+            "Xác định đặc điểm cần khảo sát, chọn phương pháp và công cụ, rồi nêu chỉ số thu được và căn cứ so sánh. Ví dụ, dùng trắc nghiệm tâm lý với bài dò ký hiệu của Bourdon để xem độ tập trung và độ bền chú ý.",
+            "Trong đánh giá nghề nghiệp, xác định yêu cầu công việc trước khi chọn công cụ. Đối chiếu kết quả với phỏng vấn, quan sát và hồ sơ (tr. 242–248, 263–266, 278–285).",
+            "Đối chiếu độ tin cậy, bằng chứng về độ giá trị và nhóm chuẩn của đúng phiên bản. Chọn chuẩn nhóm, tiêu chí định trước hoặc dữ liệu theo dõi của chính cá nhân tùy câu hỏi. Dùng dữ liệu từ bài vẽ và kỹ thuật phóng chiếu để bổ sung cho các nguồn khác (tr. 61–85, 203, 217–221)."
+          ]
+        }
+      ]
+    }
+  ]
+}

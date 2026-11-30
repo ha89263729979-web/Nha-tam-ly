@@ -1,8 +1,12 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học lịch sử tâm lý học bằng tiếng Việt và tiếng Nga. Bản 1.0.0 có 14 trường phái hoặc hướng nghiên cứu, 25 hồ sơ, 110 mục lý thuyết và các nghiên cứu minh họa. Vào **Nhà tâm lý học**, chọn trường phái rồi chạm vào chân dung để đọc hồ sơ. Nút **VI / RU** chuyển ngôn ngữ ngay tại trang đang đọc. Hai mục **Chẩn đoán tâm lý** và **Can thiệp tâm lý** có màn hình chờ để bổ sung nội dung trong các bản sau.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Trong **Nhà tâm lý học**, chọn trường phái rồi chạm vào chân dung để đọc hồ sơ. Bản **1.1.0** thêm bảng tra cứu, danh mục 149 công cụ và khung bảy mục cho mỗi hồ sơ trong **Chẩn đoán tâm lý**. Nội dung chuyên sâu của các hồ sơ sẽ được nhập sau. Nút **VI / RU** chuyển ngôn ngữ ngay tại trang đang đọc.
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
+
+## Biên dịch bản nâng cấp 1.1.0
+
+Giải nén gói mã nguồn và đưa các tệp vào thư mục gốc của kho GitHub hiện có. Bản này dùng mã phiên bản **2**. Mở **Actions → Signed Android release → Run workflow** trên nhánh mặc định. Dùng lại các secrets và khóa ký của bản đã cài để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.1.0**.
 
 ## Tạo APK đã ký trên trang web GitHub
 
@@ -22,8 +26,8 @@ Thư viện học tập được đóng gói trong APK và đọc được ngo�
    | ATLAS_KEY_ALIAS | Bí danh của khóa, mặc định từ script là **atlas-release**. |
    | ATLAS_KEY_PASSWORD | Mật khẩu khóa. Với kho PKCS12 tạo bằng script, dùng cùng mật khẩu kho. |
 
-4. Mở **Actions → Signed Android release → Run workflow**, chọn nhánh mặc định rồi bấm **Run workflow** lần nữa. Workflow đọc **VERSION_NAME** trong **version.properties**, biên dịch APK, rồi tạo thẻ **v1.0.0** cho bản đầu. Workflow cũng nhận thẻ **v*** được đẩy từ Git.
-5. Khi lượt chạy hiện **Success**, vào **Releases → Atlas v1.0.0 → Assets**. Tải **TamLyHoc.apk** để cài lần đầu. Tệp **update.json** được dùng để kiểm tra bản nâng cấp.
+4. Mở **Actions → Signed Android release → Run workflow**, chọn nhánh mặc định rồi bấm **Run workflow** lần nữa. Workflow đọc **VERSION_NAME** trong **version.properties**, biên dịch APK rồi tạo thẻ phát hành theo phiên bản. Workflow cũng nhận thẻ **v*** được đẩy từ Git.
+5. Khi lượt chạy hiện **Success**, vào **Releases** và tải **TamLyHoc.apk** từ bản mới. Tệp **update.json** được dùng để kiểm tra bản nâng cấp.
 
 Workflow kiểm tra dữ liệu song ngữ, dựng APK, xác minh chữ ký và tạo SHA-256 từ đúng APK được phát hành. Địa chỉ kho cập nhật được đưa vào bản release từ tên kho GitHub. Kho công khai chỉ cần cho việc tải bản phát hành trên điện thoại. Các secrets ký chỉ được workflow dùng lúc dựng APK.
 
@@ -35,10 +39,12 @@ Workflow kiểm tra dữ liệu song ngữ, dựng APK, xác minh chữ ký và 
 | Sửa nội dung tiếng Nga | **app/src/main/assets/data/ru.json** |
 | Thêm hoặc đổi ảnh | **app/src/main/assets/media/** |
 | Sửa nhãn giao diện, màn hình hoặc bố cục | **app/src/main/assets/atlas.js**, **atlas.css**, **index.html** |
-| Bổ sung Chẩn đoán hoặc Can thiệp | Các tuyến **diagnosis** và **interventions** trong **atlas.js** |
+| Nhập nội dung Chẩn đoán tâm lý | **app/src/main/assets/data/diagnosis-vi.json** và **diagnosis-ru.json** |
 | Đổi phiên bản | **version.properties** |
 
 Mỗi hồ sơ có một **id** ổn định, ví dụ **jung**. Để thêm người, chép cấu trúc của một hồ sơ có sẵn vào mảng **people** trong cả hai tệp ngôn ngữ, đổi id và bổ sung id đó vào mảng **people** của trường phái tương ứng trong **schools**. Hai tệp dùng cùng danh sách id, thứ tự mục và cấu trúc bảng. Nguồn dùng cặp **[tên hiển thị, URL HTTPS]**. Các thẻ định dạng trong văn bản gồm **b**, **i**, **em**, **strong** và **br**.
+
+Trong danh mục Chẩn đoán tâm lý, giữ cùng `id` của mục, nhóm và công cụ trong hai tệp ngôn ngữ. Thêm nội dung vào `profile` của công cụ theo các mục `information`, `procedure`, `materials`, `protocol`, `scoring`, `norms` và `report`. Mỗi mục nhận `text` và `examples` dưới dạng danh sách đoạn văn. Có thể thêm `tables` với `title` và `rows` hoặc `figures` với `image`, `alt` và `caption`. Hàng đầu của `rows` là tiêu đề cột. Ghi nguồn của công cụ trong `sources` theo định dạng trên.
 
 ~~~bash
 python3 scripts/validate_catalog.py

@@ -118,19 +118,21 @@ function staticImage(value) {
 
 function route() {
   const path = location.hash.slice(1).split("/").filter(Boolean);
-  if (path[0] === "diagnosis" || path[0] === "interventions") return { tab: path[0], id: "" };
+  if (path[0] === "diagnosis") return { tab: "diagnosis", parts: path.slice(1) };
+  if (path[0] === "interventions") return { tab: "interventions" };
   if (path[0] === "school" && /^[a-z0-9-]+$/.test(path[1] || "")) return { tab: "people", school: path[1], id: "" };
   if (path[0] === "person" && /^[a-z0-9-]+$/.test(path[1] || "")) return { tab: "people", id: path[1] };
   return { tab: "people", id: "" };
 }
 
-async function catalogue(language) {
-  if (packs.has(language)) return packs.get(language);
-  const response = await fetch("data/" + language + ".json");
+async function catalogue(language, section) {
+  const key = section === "diagnosis" ? "diagnosis-" + language : language;
+  if (packs.has(key)) return packs.get(key);
+  const response = await fetch("data/" + key + ".json");
   if (!response.ok) throw new Error("catalogue response " + response.status);
   const pack = await response.json();
   if (pack.schema !== 1 || pack.locale !== language) throw new Error("catalogue format");
-  packs.set(language, pack);
+  packs.set(key, pack);
   return pack;
 }
 
@@ -220,12 +222,18 @@ function roster(pack, m, school) {
     '<div class="stack">' + school.people.map(id => personCard(pack.people.find(p => p.id === id))).join("") + '</div>';
 }
 
-function renderTable(rows, label) {
+function renderTable(rows, label, stackOnMobile = false) {
   if (!rows.length) return "";
-  return '<div class="table-wrap" tabindex="0" aria-label="' + escapeHtml(label) + '"><table>' +
-    '<thead><tr>' + rows[0].map(col => '<th scope="col">' + rich(col) + '</th>').join("") + '</tr></thead>' +
-    '<tbody>' + rows.slice(1).map(row => '<tr>' + row.map((cell, i) =>
-      (i === 0 ? '<th scope="row">' + rich(cell) + '</th>' : '<td>' + rich(cell) + '</td>')).join("") + '</tr>').join("") + '</tbody></table></div>';
+  const role = name => stackOnMobile ? ' role="' + name + '"' : '';
+  const className = stackOnMobile ? "table-wrap diagnosis-table" : "table-wrap";
+  return '<div class="' + className + '" tabindex="0" aria-label="' + escapeHtml(label) + '"><table' + role("table") + '>' +
+    '<thead' + role("rowgroup") + '><tr' + role("row") + '>' + rows[0].map(col =>
+      '<th scope="col"' + role("columnheader") + '>' + rich(col) + '</th>').join("") + '</tr></thead>' +
+    '<tbody' + role("rowgroup") + '>' + rows.slice(1).map(row => '<tr' + role("row") + '>' + row.map((cell, i) => {
+      if (i === 0) return '<th scope="row"' + role("rowheader") + '>' + rich(cell) + '</th>';
+      const data = stackOnMobile ? ' data-label="' + escapeHtml(rows[0][i]) + '"' : '';
+      return '<td' + role("cell") + data + '>' + rich(cell) + '</td>';
+    }).join("") + '</tr>').join("") + '</tbody></table></div>';
 }
 
 function theoryCard(t, i, m) {
@@ -279,10 +287,13 @@ async function render() {
   screen.setAttribute("aria-busy", "true");
   if (dialog.open) paintUpdates();
   try {
-    const nextPack = await catalogue(locale);
+    const nextPack = next.tab === "interventions" ? null : await catalogue(locale, next.tab);
     if (thisRequest !== request) return;
-    activePack = nextPack;
-    if (next.tab !== "people") {
+    if (next.tab === "people") activePack = nextPack;
+    if (next.tab === "diagnosis") {
+      screen.innerHTML = AtlasDiagnosis.page(nextPack, m, next.parts);
+      AtlasDiagnosis.connect(screen, nextPack, m);
+    } else if (next.tab === "interventions") {
       screen.innerHTML = '<section class="placeholder"><h1>' + escapeHtml(m[next.tab]) +
         '</h1><p>' + escapeHtml(m.future) + '</p></section>';
     } else if (next.id) {
@@ -339,6 +350,10 @@ window.atlasUpdateChanged = () => {
 window.atlasBack = () => {
   if (dialog.open) { dialog.close(); return true; }
   if (!currentRoute) return false;
+  if (currentRoute.tab === "diagnosis") {
+    location.replace(AtlasDiagnosis.parent(packs.get("diagnosis-" + locale), currentRoute.parts));
+    return true;
+  }
   if (currentRoute.id && activePack) {
     const school = activePack.schools.find(s => s.people.includes(currentRoute.id));
     location.replace(school ? "#/school/" + school.id : "#/people");
@@ -377,6 +392,7 @@ document.getElementById("language").addEventListener("click", () => {
   locale = locale === "vi" ? "ru" : "vi";
   try { localStorage.setItem(localeKey, locale); } catch (_) { /* private WebView storage */ }
   if (bridge) bridge.setLanguage(locale);
+  screen.innerHTML = '<p class="loading">' + escapeHtml(messages[locale].loading) + '</p>';
   render();
 });
 window.addEventListener("hashchange", render);
