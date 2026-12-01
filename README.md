@@ -1,8 +1,10 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.3.0** mở mục **Can thiệp tâm lý** với 8 hướng, 45 tác giả và 278 mục kỹ thuật, công cụ hoặc quy trình. Nội dung được lấy từ hai tuyển tập ôn thi tiếng Việt và tiếng Nga. Các trang hướng, tác giả và kỹ thuật dùng chung đường dẫn giữa hai ngôn ngữ.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.0** có Trang chủ mới, nút ngôi nhà ở giữa thanh dưới và bốn mục thư viện. Ô **Đọc tiếp** mở lại bài gần nhất. **Cá nhân** gồm Ưa thích, Ghi chú và Tài liệu. Trắc nghiệm, Luyện thi và AI-thân chủ hiển thị trạng thái sắp có.
 
-Vào **Can thiệp tâm lý → Tác giả và các kỹ thuật tâm lý** để chọn hướng, tác giả và thẻ kỹ thuật. **Tra cứu theo tác giả** tìm theo tên viết bằng chữ Latin hoặc chữ Kirin và mở trực tiếp trang thẻ của tác giả. Các mã nguồn như **[29]** dẫn đến mục tương ứng trong **Tài liệu và nguồn đối chiếu**.
+Nút **VI / RU** chuyển ngôn ngữ tại trang đang đọc. Nút **Cập nhật** mở hộp kiểm tra bản phát hành. **Kho kiến thức chung** tập hợp các đường dẫn tới kiến thức nền tảng, bảng thuật ngữ và tài liệu học tập có sẵn.
+
+Bản **1.3.0** bổ sung mục **Can thiệp tâm lý** với 8 hướng, 45 tác giả và 278 mục kỹ thuật, công cụ hoặc quy trình từ hai tuyển tập ôn thi. Vào **Tác giả và các kỹ thuật tâm lý** để chọn hướng, tác giả và thẻ kỹ thuật. **Tra cứu theo tác giả** nhận tên Latin và Kirin. Các mã nguồn như **[29]** mở mục tương ứng trong **Tài liệu và nguồn đối chiếu**.
 
 Bản 1.2.4 bổ sung chân dung cho 13 nhà tâm lý học được thêm trong bản 1.2.3. Nguồn ảnh và quyền sử dụng được ghi trong hồ sơ và [MEDIA_CREDITS.md](MEDIA_CREDITS.md).
 
@@ -12,9 +14,56 @@ Trong **Nhà tâm lý học → Phân tâm học**, chọn một trong tám nhá
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.3.0
+## Biên dịch bản nâng cấp 1.4.0
 
-Giải nén gói mã nguồn. Với kho đã có bản 1.2.4, tải `app/`, `scripts/`, `version.properties` và `README.md` lên thư mục gốc của nhánh mặc định. Bản này dùng mã phiên bản **8**. Mở **Actions → Signed Android release → Run workflow**. Dùng lại khóa ký và các secrets của bản đang phát hành để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.3.0**.
+Giải nén gói mã nguồn. Với kho đã có bản 1.3.0, tải `app/`, `scripts/`, `version.properties` và `README.md` lên thư mục gốc của nhánh mặc định. Bản này dùng mã phiên bản **9**. Mở **Actions → Signed Android release → Run workflow**. Dùng lại khóa ký và các secrets của bản đang phát hành để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.0**.
+
+## Ôn tập, ghi chú và tài liệu
+
+- Bấm **Đánh dấu ưa thích** trên trang học liệu. Mở **Cá nhân → Ưa thích** để lọc bài theo mục.
+- Bấm nút bút tròn ở góc dưới bên phải, viết và lưu ghi chú. Ghi chú hiển thị tại trang đã gắn và trong **Cá nhân → Ghi chú**.
+- Bấm **Thêm tài liệu** hoặc dấu **+**. Chọn PDF qua trình chọn tệp Android hoặc dán địa chỉ HTTPS của nguồn. **Cá nhân → Tài liệu** xếp tài liệu theo trang, hỗ trợ tìm tên tệp và tên trang.
+
+Ghi chú, dấu trang và danh mục tài liệu được lưu trong dữ liệu riêng của ứng dụng trên thiết bị. Với PDF, ứng dụng lưu địa chỉ và quyền đọc tệp qua trình chọn tệp Android. Tệp gốc sử dụng dung lượng của thiết bị hoặc dịch vụ đám mây. Nếu tệp đổi chỗ hoặc bị xóa, hãy gắn lại từ nơi lưu. Khi gỡ mục tài liệu trong ứng dụng, tệp gốc vẫn ở nơi lưu. [Quyền truy cập tài liệu trên Android](https://developer.android.com/training/data-storage/shared/documents-files)
+
+## Kiến thức liên quan
+
+Mở **Kiến thức liên quan** trên trang học liệu để xem từng tác giả và mọi đường dẫn đã đối chiếu trong các mục kia. Đường dẫn mở hồ sơ, công cụ hoặc thẻ kỹ thuật tương ứng. Tên hiển thị theo ngôn ngữ đang chọn.
+
+| Nội dung | Căn cứ liên kết |
+|---|---|
+| Hồ sơ nhà tâm lý và tác giả can thiệp | ID tác giả thống nhất trong hai danh mục và hai ngôn ngữ. Mỗi trang tác giả dẫn tới danh sách và toàn bộ thẻ kỹ thuật của người đó khi có. |
+| Công cụ chẩn đoán | Tên tác giả hoặc người thích nghi trên tiêu đề hoặc mục thông tin công cụ. Bộ dữ liệu hiện có ghi Vygotsky và Sakharov ở Vygotsky–Sakharov, Hans Eysenck ở MPI và EPI/EPQ. |
+| Tác giả được nhắc trong nội dung | Cụm từ đã đối chiếu trong hai bản Việt và Nga. Chẳng hạn hồ sơ Vygotsky ghi Luria và Sakharov, nên các bài của họ có thể dẫn tới hồ sơ này. |
+
+Bộ đối chiếu nằm trong `app/src/main/assets/data/author-attributions.json`. Thêm `tools` bằng đường dẫn mục/nhóm/công cụ và `mentions` bằng đường dẫn trang đầy đủ. Mỗi tác giả trong những mục này có `id` cùng một cụm từ nguyên văn ở bản `vi` và `ru`. Dùng `identities` để khai báo tên song ngữ của người chưa có hồ sơ riêng hoặc trang tác giả can thiệp. Trình kiểm tra xác minh ID, đường dẫn và đoạn đối chiếu trong cả hai bộ dữ liệu.
+
+### Các tác giả có liên kết giữa các mục
+
+| Tác giả | Hồ sơ nhà tâm lý | Công cụ chẩn đoán | Thẻ can thiệp theo tác giả |
+|---|---|---|---|
+| Alfred Adler | Hồ sơ riêng | — | 6 |
+| Albert Bandura | Hồ sơ riêng | — | 3 |
+| Erik H. Erikson | Hồ sơ riêng | — | 3 |
+| Hans Eysenck | — | Bảng hỏi nhân cách Maudsley (MPI), Bảng hỏi nhân cách Eysenck (EPI và EPQ) | 2 |
+| Sigmund Freud | Hồ sơ riêng | — | 6 |
+| Anna Freud | Hồ sơ riêng | — | 3 |
+| Carl Gustav Jung | Hồ sơ riêng | — | 3 |
+| Melanie Klein | Hồ sơ riêng | — | 2 |
+| Heinz Kohut | Hồ sơ riêng | — | 2 |
+| Alexander R. Luria | Trong hồ sơ Vygotsky | — | 3 |
+| Abraham H. Maslow | Hồ sơ riêng | — | 2 |
+| Ivan P. Pavlov | Hồ sơ riêng | — | 3 |
+| Jean Piaget | Hồ sơ riêng | — | 3 |
+| Carl R. Rogers | Hồ sơ riêng | — | 4 |
+| Leonid S. Sakharov | Trong hồ sơ Vygotsky | Trắc nghiệm Vygotsky–Sakharov | — |
+| B. F. Skinner | Hồ sơ riêng | — | 6 |
+| Edward L. Thorndike | Hồ sơ riêng | — | 2 |
+| Lev S. Vygotsky | Hồ sơ riêng | Trắc nghiệm Vygotsky–Sakharov | 3 |
+| John B. Watson | Hồ sơ riêng | — | 2 |
+| Donald W. Winnicott | Hồ sơ riêng | — | 3 |
+
+Ứng dụng cũng liệt kê các trang có tên tác giả trong nội dung đã đối chiếu, như bảng trường phái và phần nghiên cứu hoặc ảnh hưởng trong hồ sơ.
 
 ## Tạo APK đã ký trên trang web GitHub
 
@@ -46,7 +95,9 @@ Workflow kiểm tra dữ liệu song ngữ, dựng APK, xác minh chữ ký và 
 | Sửa nội dung tiếng Việt | **app/src/main/assets/data/vi.json** |
 | Sửa nội dung tiếng Nga | **app/src/main/assets/data/ru.json** |
 | Thêm hoặc đổi ảnh | **app/src/main/assets/media/** |
-| Sửa nhãn giao diện, màn hình hoặc bố cục | **app/src/main/assets/atlas.js**, **atlas.css**, **index.html** |
+| Sửa bố cục Trang chủ hoặc Kho kiến thức chung | **app/src/main/assets/study-shell.js** và **study.css** |
+| Sửa giao diện cá nhân, ghi chú hoặc tài liệu | **app/src/main/assets/personal.js** và **study.css** |
+| Đối chiếu tên tác giả giữa ba mục lớn | **app/src/main/assets/data/author-attributions.json** |
 | Nhập nội dung Chẩn đoán tâm lý | **app/src/main/assets/data/diagnosis-vi.json** và **diagnosis-ru.json** |
 | Nhập nội dung Can thiệp tâm lý | **app/src/main/assets/data/interventions-vi.json** và **interventions-ru.json** |
 | Đổi phiên bản | **version.properties** |
@@ -89,4 +140,4 @@ Có thể xem giao diện học liệu ở trình duyệt qua máy chủ cục b
 python3 -m http.server 8080 --bind 127.0.0.1 --directory app/src/main/assets
 ~~~
 
-Mở [http://127.0.0.1:8080](http://127.0.0.1:8080). Nguồn ảnh, giấy phép được ghi trong hồ sơ và [MEDIA_CREDITS.md](MEDIA_CREDITS.md).
+Mở [http://127.0.0.1:8080](http://127.0.0.1:8080). Bản xem trong trình duyệt hỗ trợ ghi chú, ưa thích và liên kết HTTPS. Chọn hoặc mở PDF qua trình chọn tệp trong APK Android. Nguồn ảnh và giấy phép được ghi trong hồ sơ và [MEDIA_CREDITS.md](MEDIA_CREDITS.md).
