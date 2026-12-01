@@ -194,6 +194,102 @@ def validate_diagnosis(locale):
     return shape, tool_count
 
 
+def validate_interventions(locale):
+    pack = json.loads((root / "data" / f"interventions-{locale}.json").read_text(encoding="utf-8"))
+    require(pack["schema"] == 1 and pack["locale"] == locale, f"Wrong intervention schema or locale {locale}")
+    nonempty(("document",), pack, locale)
+    pages = pack["pages"]
+    require(type(pages) is int and pages > 0, f"Invalid page count for {locale}")
+
+    def check_page(page, where):
+        require(type(page) is int and 1 <= page <= pages, f"Invalid source page for {where}")
+
+    refs = indexed(pack["sources"])
+    require("fedotov" in refs and "quiz" not in refs, "Missing textbook or reserved reference ID")
+    for ref, source in refs.items():
+        require(ref == "fedotov" or re.fullmatch(r"ref-\d{2,}", ref), f"Invalid intervention source ID {ref}")
+        nonempty(("citation",), source, ref)
+        require(isinstance(source["links"], list), f"Invalid source links for {ref}")
+        if source["links"]:
+            check_sources(source["links"])
+    check_page(pack["sourcesPage"], "intervention sources")
+
+    def check_refs(text, where):
+        for number in re.findall(r"\[(\d+)\]", text):
+            require(f"ref-{int(number):02d}" in refs, f"Unknown reference [{number}] in {where}")
+
+    overviews = indexed(pack["overviews"])
+    require(list(overviews) == ["components", "professional-activities", "approaches"], "Missing intervention overview")
+    overview_shape = []
+    for section_id, section in overviews.items():
+        nonempty(("title",), section, section_id)
+        check_page(section["page"], section_id)
+        require(section["blocks"], f"No content in {section_id}")
+        blocks = []
+        for block in section["blocks"]:
+            if set(block) == {"table"}:
+                blocks.append(table_shape(block["table"]))
+                for row in block["table"]:
+                    for cell in row:
+                        check_refs(cell, section_id)
+            else:
+                require(set(block) in ({"text"}, {"heading"}), f"Invalid block in {section_id}")
+                key = next(iter(block))
+                nonempty((key,), block, section_id)
+                check_refs(block[key], section_id)
+                blocks.append(key)
+        overview_shape.append((section_id, blocks))
+
+    direction_shape = []
+    author_ids = set()
+    technique_count = 0
+    for direction_id, direction in indexed(pack["directions"]).items():
+        nonempty(("title", "description"), direction, direction_id)
+        check_page(direction["page"], direction_id)
+        check_refs(direction["description"], direction_id)
+        require(direction["authors"], f"No authors in {direction_id}")
+        authors = []
+        for author_id, author in indexed(direction["authors"]).items():
+            require(author_id not in author_ids, f"Duplicate intervention author {author_id}")
+            author_ids.add(author_id)
+            nonempty(("name", "description", "references"), author, author_id)
+            check_page(author["page"], author_id)
+            check_refs(author["description"] + " " + author["references"], author_id)
+            require(author["groups"], f"No technique groups for {author_id}")
+            groups, technique_ids = [], set()
+            for group_id, group in indexed(author["groups"]).items():
+                if "title" in group:
+                    nonempty(("title",), group, group_id)
+                techniques = indexed(group["techniques"])
+                require(techniques, f"No techniques in {author_id}/{group_id}")
+                for technique_id, technique in techniques.items():
+                    where = f"{author_id}/{technique_id}"
+                    require(technique_id not in technique_ids, f"Duplicate intervention route {where}")
+                    technique_ids.add(technique_id)
+                    nonempty(("title", "application"), technique, where)
+                    check_page(technique["page"], where)
+                    start = technique.get("stepStart", 1)
+                    require(type(start) is int and start >= 1, f"Invalid first step for {where}")
+                    steps = technique["steps"]
+                    require(isinstance(steps, list) and steps and
+                            all(isinstance(step, str) and step.strip() for step in steps), f"Missing steps for {where}")
+                    check_refs(" ".join(steps) + " " + technique["application"], where)
+                groups.append((group_id, list(techniques)))
+            technique_count += len(technique_ids)
+            authors.append((author_id, groups))
+        direction_shape.append((direction_id, authors))
+    require(direction_shape, "Missing intervention directions")
+
+    quiz = pack["quiz"]
+    nonempty(("title",), quiz, "intervention quiz")
+    check_page(quiz["page"], "intervention quiz")
+    questions = indexed(quiz["questions"])
+    for question_id, question in questions.items():
+        nonempty(("title", "prompt", "answer"), question, question_id)
+        check_refs(question["prompt"] + " " + question["answer"], question_id)
+    return (overview_shape, direction_shape, list(refs), list(questions)), len(author_ids), technique_count
+
+
 vi_schools, vi_people = validate("vi")
 ru_schools, ru_people = validate("ru")
 require(list(vi_schools) == list(ru_schools), "School IDs/order differ by language")
@@ -218,3 +314,9 @@ vi_diagnosis, diagnosis_count = validate_diagnosis("vi")
 ru_diagnosis, _ = validate_diagnosis("ru")
 require(vi_diagnosis == ru_diagnosis, "Diagnosis tables or route IDs/order differ by language")
 print(f"Validated {len(vi_diagnosis)} diagnosis sections and {diagnosis_count} tools, two languages.")
+
+vi_interventions, author_count, technique_count = validate_interventions("vi")
+ru_interventions, _, _ = validate_interventions("ru")
+require(vi_interventions == ru_interventions, "Intervention tables or route IDs/order differ by language")
+print(f"Validated {len(vi_interventions[1])} intervention directions, {author_count} authors, "
+      f"{technique_count} techniques and {len(vi_interventions[2])} references, two languages.")

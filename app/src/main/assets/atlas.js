@@ -14,7 +14,6 @@ const messages = {
     influence: "Ảnh hưởng", from: "Tiếp nhận từ", later: "Ảnh hưởng về sau",
     works: "Công trình", sources: "Nguồn đọc thêm", portrait: "Nguồn chân dung",
     figure: "Nguồn hình", timelineSources: "Nguồn trục thời gian",
-    future: "Nội dung sẽ được bổ sung ở các phiên bản sau.",
     flip: "Chuyển sang tiếng Nga", close: "Đóng", update: "Cập nhật",
     version: "Phiên bản", available: "Bản mới", check: "Kiểm tra",
     download: "Tải bản mới", install: "Mở trình cài đặt", notify: "Bật thông báo",
@@ -45,7 +44,6 @@ const messages = {
     influence: "Влияние", from: "Интеллектуальные истоки", later: "Дальнейшее влияние",
     works: "Работы", sources: "Источники", portrait: "Источник портрета",
     figure: "Источник иллюстрации", timelineSources: "Источники хронологии",
-    future: "Материалы появятся в следующих версиях.",
     flip: "Переключить на вьетнамский", close: "Закрыть", update: "Обновления",
     version: "Версия", available: "Новая версия", check: "Проверить",
     download: "Скачать обновление", install: "Открыть установщик", notify: "Включить уведомления",
@@ -121,7 +119,7 @@ function route() {
   const path = location.hash.slice(1).split("/").filter(Boolean);
   const [kind, id, branch] = path;
   if (kind === "diagnosis") return { tab: "diagnosis", parts: path.slice(1) };
-  if (kind === "interventions") return { tab: "interventions" };
+  if (kind === "interventions") return { tab: "interventions", parts: path.slice(1) };
   const slug = /^[a-z0-9-]+$/;
   if (kind === "school" && slug.test(id || "") && (branch === undefined || slug.test(branch))) {
     return { tab: "people", school: id, branch };
@@ -131,7 +129,7 @@ function route() {
 }
 
 async function catalogue(language, section) {
-  const key = section === "diagnosis" ? "diagnosis-" + language : language;
+  const key = section === "people" ? language : section + "-" + language;
   if (packs.has(key)) return packs.get(key);
   const response = await fetch("data/" + key + ".json");
   if (!response.ok) throw new Error("catalogue response " + response.status);
@@ -249,17 +247,17 @@ function roster(pack, m, school, branch) {
     cards;
 }
 
-function renderTable(rows, label, stackOnMobile = false) {
+function renderTable(rows, label, stackOnMobile = false, formatCell = rich) {
   if (!rows.length) return "";
   const role = name => stackOnMobile ? ' role="' + name + '"' : '';
   const className = stackOnMobile ? "table-wrap diagnosis-table" : "table-wrap";
   return '<div class="' + className + '" tabindex="0" aria-label="' + escapeHtml(label) + '"><table' + role("table") + '>' +
     '<thead' + role("rowgroup") + '><tr' + role("row") + '>' + rows[0].map(col =>
-      '<th scope="col"' + role("columnheader") + '>' + rich(col) + '</th>').join("") + '</tr></thead>' +
+      '<th scope="col"' + role("columnheader") + '>' + formatCell(col) + '</th>').join("") + '</tr></thead>' +
     '<tbody' + role("rowgroup") + '>' + rows.slice(1).map(row => '<tr' + role("row") + '>' + row.map((cell, i) => {
-      if (i === 0) return '<th scope="row"' + role("rowheader") + '>' + rich(cell) + '</th>';
+      if (i === 0) return '<th scope="row"' + role("rowheader") + '>' + formatCell(cell) + '</th>';
       const data = stackOnMobile ? ' data-label="' + escapeHtml(rows[0][i]) + '"' : '';
-      return '<td' + role("cell") + data + '>' + rich(cell) + '</td>';
+      return '<td' + role("cell") + data + '>' + formatCell(cell) + '</td>';
     }).join("") + '</tr>').join("") + '</tbody></table></div>';
 }
 
@@ -341,15 +339,15 @@ async function render() {
   screen.setAttribute("aria-busy", "true");
   if (dialog.open) paintUpdates();
   try {
-    const nextPack = next.tab === "interventions" ? null : await catalogue(locale, next.tab);
+    const nextPack = await catalogue(locale, next.tab);
     if (thisRequest !== request) return;
     if (next.tab === "people") activePack = nextPack;
     if (next.tab === "diagnosis") {
       screen.innerHTML = AtlasDiagnosis.page(nextPack, m, next.parts);
       AtlasDiagnosis.connect(screen, nextPack, m);
     } else if (next.tab === "interventions") {
-      screen.innerHTML = '<section class="placeholder"><h1>' + escapeHtml(m[next.tab]) +
-        '</h1><p>' + escapeHtml(m.future) + '</p></section>';
+      screen.innerHTML = AtlasInterventions.page(nextPack, m, next.parts);
+      AtlasInterventions.connect(screen, nextPack, m);
     } else if (next.id) {
       const person = activePack.people.find(p => p.id === next.id);
       screen.innerHTML = person ? profile(activePack, m, person) : missing(m);
@@ -410,6 +408,10 @@ window.atlasBack = () => {
   if (!currentRoute) return false;
   if (currentRoute.tab === "diagnosis") {
     location.replace(AtlasDiagnosis.parent(packs.get("diagnosis-" + locale), currentRoute.parts));
+    return true;
+  }
+  if (currentRoute.tab === "interventions") {
+    location.replace(AtlasInterventions.parent(currentRoute.parts));
     return true;
   }
   if (currentRoute.id && activePack) {
