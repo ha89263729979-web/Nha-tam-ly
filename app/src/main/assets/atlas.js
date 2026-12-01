@@ -2,7 +2,7 @@
 
 const messages = {
   vi: {
-    app: "Tâm lý học", nav: "Các mục học tập", people: "Nhà tâm lý học",
+    app: "Nhà tâm lý học", nav: "Các mục học tập", people: "Nhà tâm lý học",
     diagnosis: "Chẩn đoán tâm lý", interventions: "Can thiệp tâm lý",
     hero: "Các trường phái tâm lý học", schools: "Trường phái & hướng nghiên cứu", branches: "Các nhánh theo thời gian",
     search: "Tìm nhà tâm lý học hoặc trường phái", results: "Kết quả tìm kiếm",
@@ -67,6 +67,8 @@ const screen = document.getElementById("screen");
 const tabs = document.getElementById("tabs");
 const dialog = document.getElementById("release-dialog");
 const packs = new Map();
+const indexes = new Map();
+const noteButton = document.getElementById("quick-note");
 const localeKey = "atlas.locale";
 const bridge = window.AtlasAndroid;
 let request = 0;
@@ -77,6 +79,7 @@ let updateState = { state: bridge ? "idle" : "preview", configured: Boolean(brid
 let restoreTopicIds = [];
 let restoreScroll = null;
 let restoreReading = null;
+let attributionRequest;
 
 function getStoredLocale() {
   let saved;
@@ -118,14 +121,25 @@ function staticImage(value) {
 function route() {
   const path = location.hash.slice(1).split("/").filter(Boolean);
   const [kind, id, branch] = path;
-  if (kind === "diagnosis") return { tab: "diagnosis", parts: path.slice(1) };
-  if (kind === "interventions") return { tab: "interventions", parts: path.slice(1) };
+  const canonical = "#/" + path.join("/");
   const slug = /^[a-z0-9-]+$/;
-  if (kind === "school" && slug.test(id || "") && (branch === undefined || slug.test(branch))) {
-    return { tab: "people", school: id, branch };
+  if ((kind === "diagnosis" || kind === "interventions") && path.every(part => slug.test(part))) {
+    return {tab:kind, path:canonical, parts:path.slice(1)};
   }
-  if (kind === "person" && slug.test(id || "")) return { tab: "people", id };
-  return { tab: "people", id: "" };
+  if (kind === "school" && path.length <= 3 && slug.test(id || "") && (branch === undefined || slug.test(branch))) {
+    return {tab:"people", path:canonical, school:id, branch};
+  }
+  if (kind === "person" && path.length === 2 && slug.test(id || "")) return {tab:"people", path:canonical, id};
+  if (kind === "people" && path.length === 1) return {tab:kind, path:canonical};
+  if (kind === "personal" && path.length <= 2) {
+    return {tab:kind, path:"#/personal", section:["notes", "documents"].includes(id) ? id : "favorites"};
+  }
+  if (kind === "knowledge" && path.length <= 2) {
+    const section = Object.hasOwn(AtlasStudy.paths, id) ? id : "";
+    return {tab:kind, path:section ? canonical : "#/knowledge", section};
+  }
+  if (["quiz", "exam", "ai-client"].includes(kind) && path.length === 1) return {tab:kind, path:canonical};
+  return {tab:"home", path:"#/home"};
 }
 
 async function catalogue(language, section) {
@@ -137,6 +151,37 @@ async function catalogue(language, section) {
   if (pack.schema !== 1 || pack.locale !== language) throw new Error("catalogue format");
   packs.set(key, pack);
   return pack;
+}
+
+function attributions() {
+  if (!attributionRequest) {
+    attributionRequest = fetch("data/author-attributions.json").then(response => {
+      if (!response.ok) throw new Error("attribution response");
+      return response.json();
+    }).then(pack => {
+      if (pack.schema !== 1 || !Array.isArray(pack.tools) ||
+          !Array.isArray(pack.identities) || !Array.isArray(pack.mentions)) throw new Error("attribution format");
+      return pack;
+    }).catch(error => {
+      attributionRequest = null;
+      throw error;
+    });
+  }
+  return attributionRequest;
+}
+
+function pageIndex(language) {
+  if (!indexes.has(language)) {
+    const pending = Promise.all([
+      catalogue(language, "people"), catalogue(language, "diagnosis"), catalogue(language, "interventions"), attributions(),
+    ]).then(([people, diagnosis, interventions, attributionPack]) =>
+      AtlasCatalog.build(people, diagnosis, interventions, attributionPack, language, messages[language]));
+    indexes.set(language, pending.catch(error => {
+      indexes.delete(language);
+      throw error;
+    }));
+  }
+  return indexes.get(language);
 }
 
 function personCount(value) {
@@ -154,12 +199,7 @@ function header(m, r) {
   language.setAttribute("aria-label", m.flip);
   language.querySelectorAll("[data-lang]").forEach(part => part.classList.toggle("active", part.dataset.lang === locale));
   tabs.setAttribute("aria-label", m.nav);
-  tabs.innerHTML = [
-    ["people", "book"], ["diagnosis", "diagnosis"], ["interventions", "help"]
-  ].map(([kind, icon]) =>
-    '<a class="tab" href="#/' + kind + '"' + (r.tab === kind ? ' aria-current="page"' : "") + '>' +
-    '<span class="tab-icon" aria-hidden="true"><span class="icon ' + icon + '"></span></span>' +
-    '<span>' + escapeHtml(m[kind]) + '</span></a>').join("");
+  tabs.innerHTML = AtlasStudy.navigation(r.tab, locale);
 }
 
 function schoolPath(school, branch) {
@@ -337,12 +377,26 @@ async function render() {
   currentRoute = next;
   header(m, next);
   screen.setAttribute("aria-busy", "true");
+  noteButton.disabled = true;
   if (dialog.open) paintUpdates();
   try {
-    const nextPack = await catalogue(locale, next.tab);
+    const index = await pageIndex(locale);
     if (thisRequest !== request) return;
+    const nextPack = packs.get(next.tab === "people" ? locale : next.tab + "-" + locale);
+    const entry = index.pages.get(next.path);
+    const content = entry && index.categories[entry.category] ? entry : null;
+    AtlasPersonal.setPage(content, index, locale, m);
     if (next.tab === "people") activePack = nextPack;
-    if (next.tab === "diagnosis") {
+    if (next.tab === "home") {
+      screen.innerHTML = AtlasStudy.home(locale, m, index.pages.get(AtlasPersonal.recent()));
+    } else if (next.tab === "personal") {
+      screen.innerHTML = AtlasPersonal.personal(next.section);
+    } else if (next.tab === "knowledge") {
+      screen.innerHTML = AtlasStudy.knowledge(next.section, locale, index);
+      AtlasStudy.connectKnowledge(screen, index, m);
+    } else if (["quiz", "exam", "ai-client"].includes(next.tab)) {
+      screen.innerHTML = AtlasStudy.future(next.tab, locale);
+    } else if (next.tab === "diagnosis") {
       screen.innerHTML = AtlasDiagnosis.page(nextPack, m, next.parts);
       AtlasDiagnosis.connect(screen, nextPack, m);
     } else if (next.tab === "interventions") {
@@ -361,6 +415,15 @@ async function render() {
       input.addEventListener("input", () => search(activePack, messages[locale], input.value));
       search(activePack, m, "");
     }
+    if (content) {
+      const groups = index.related(content);
+      const lead = screen.querySelector(".person-top, .school-header, .intervention-heading, .diagnosis-heading, .hero, .study-heading");
+      if (lead) lead.insertAdjacentHTML("afterend", AtlasPersonal.tools(content, groups.length > 0));
+      screen.insertAdjacentHTML("beforeend", AtlasStudy.related(groups, locale, index) + AtlasPersonal.supplements(content));
+      AtlasPersonal.track(content);
+    }
+    AtlasPersonal.connect();
+    noteButton.disabled = false;
     const section = restoreReading && restoreReading.hash === location.hash && document.getElementById(restoreReading.id);
     if (section) section.scrollIntoView({block:"start"});
     else window.scrollTo(0, restoreScroll === null ? 0 : restoreScroll);
@@ -404,6 +467,7 @@ window.atlasUpdateChanged = () => {
 };
 
 window.atlasBack = () => {
+  if (AtlasPersonal.close()) return true;
   if (dialog.open) { dialog.close(); return true; }
   if (!currentRoute) return false;
   if (currentRoute.tab === "diagnosis") {
@@ -423,11 +487,15 @@ window.atlasBack = () => {
     location.replace(school ? schoolPath(school) : "#/people");
     return true;
   }
-  if (currentRoute.school || currentRoute.tab !== "people") {
+  if (currentRoute.school) {
     location.replace("#/people");
     return true;
   }
-  return false;
+  if (currentRoute.tab === "home") return false;
+  if (currentRoute.tab === "knowledge" && currentRoute.section) location.replace("#/knowledge");
+  else if (currentRoute.tab === "personal" && currentRoute.section !== "favorites") location.replace("#/personal");
+  else location.replace("#/home");
+  return true;
 };
 
 screen.addEventListener("click", event => {
@@ -468,5 +536,9 @@ document.getElementById("language").addEventListener("click", () => {
   render();
 });
 window.addEventListener("hashchange", render);
+AtlasPersonal.init({target:screen, rerender:() => {
+  restoreScroll = window.scrollY;
+  render();
+}});
 render();
 window.atlasUpdateChanged();

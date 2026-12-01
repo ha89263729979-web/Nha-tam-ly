@@ -5,10 +5,13 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.UriPermission;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
 import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -28,27 +31,43 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.util.Collections;
+import java.util.concurrent.atomic.AtomicReference;
 
 public final class MainActivity extends Activity {
     static final String SHOW_UPDATE = "app.tamlyhoc.atlas.SHOW_UPDATE";
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + ASSET_HOST + "/assets/index.html";
     private static final int NOTIFICATION_PERMISSION = 19;
+    private static final int PDF_REQUEST = 20;
+    private static final String PDF_TYPE = "application/pdf";
 
     private WebView web;
     private AppUpdater updates;
     private boolean pageReady;
     private boolean showUpdates;
     private boolean waitingForInstallPermission;
+    private String pdfToken;
+    private final AtomicReference<PdfSelection> pdfResult = new AtomicReference<>();
     private final Runnable listener = () -> runOnUiThread(this::publishUpdateState);
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         updates = AppUpdater.get(this);
-        if (state != null) waitingForInstallPermission = state.getBoolean("waitingForInstall");
+        if (state != null) {
+            waitingForInstallPermission = state.getBoolean("waitingForInstall");
+            pdfToken = state.getString("pdfToken");
+            String resultToken = state.getString("pdfResultToken");
+            if (resultToken != null) {
+                pdfResult.set(new PdfSelection(resultToken, state.getString("pdfResultStatus"),
+                        contentUri(state.getString("pdfResultUri"))));
+            }
+        }
         takeIntent(getIntent());
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
@@ -105,6 +124,7 @@ public final class MainActivity extends Activity {
                 pageReady = true;
                 publishUpdateState();
                 openUpdatesIfRequested();
+                publishPdfResult();
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
@@ -159,6 +179,13 @@ public final class MainActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putBoolean("waitingForInstall", waitingForInstallPermission);
+        state.putString("pdfToken", pdfToken);
+        PdfSelection result = pdfResult.get();
+        if (result != null) {
+            state.putString("pdfResultToken", result.token);
+            state.putString("pdfResultStatus", result.status);
+            if (result.uri != null) state.putString("pdfResultUri", result.uri.toString());
+        }
         if (web != null) web.saveState(state);
         super.onSaveInstanceState(state);
     }
@@ -209,6 +236,130 @@ public final class MainActivity extends Activity {
 
     private void localizedToast(String vi, String ru) {
         Toast.makeText(this, "ru".equals(updates.language()) ? ru : vi, Toast.LENGTH_LONG).show();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void pickPdf(String token) {
+        if (token == null || !token.matches("[0-9a-f]{32}") || pdfToken != null) return;
+        Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(PDF_TYPE)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        pdfToken = token;
+        try {
+            startActivityForResult(pick, PDF_REQUEST);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            pdfToken = null;
+            pdfResult.set(new PdfSelection(token, "error", null));
+            publishPdfResult();
+        }
+    }
+
+    @Override @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, Intent result) {
+        super.onActivityResult(requestCode, resultCode, result);
+        if (requestCode != PDF_REQUEST || pdfToken == null) return;
+        String token = pdfToken;
+        pdfToken = null;
+        if (resultCode != RESULT_OK || result == null || result.getData() == null) {
+            pdfResult.set(new PdfSelection(token, "cancel", null));
+        } else {
+            Uri uri = contentUri(result.getData().toString());
+            try {
+                if (uri == null) throw new SecurityException("Invalid document URI");
+                if (!hasPdfPermission(uri)) {
+                    if ((result.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION) == 0) {
+                        throw new SecurityException("Missing read permission");
+                    }
+                    getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                }
+                pdfResult.set(new PdfSelection(token, "ok", uri));
+            } catch (SecurityException | IllegalArgumentException e) {
+                pdfResult.set(new PdfSelection(token, "error", null));
+            }
+        }
+        publishPdfResult();
+    }
+
+    private void publishPdfResult() {
+        if (web != null && pageReady && pdfResult.get() != null && !isFinishing()) {
+            web.evaluateJavascript("window.atlasPdfAvailable && window.atlasPdfAvailable()", null);
+        }
+    }
+
+    private static Uri contentUri(String value) {
+        if (value == null || value.isEmpty()) return null;
+        Uri uri = Uri.parse(value);
+        return "content".equals(uri.getScheme()) && uri.getAuthority() != null ? uri : null;
+    }
+
+    private boolean hasPdfPermission(Uri uri) {
+        for (UriPermission permission : getContentResolver().getPersistedUriPermissions()) {
+            if (permission.isReadPermission() && uri.equals(permission.getUri())) return true;
+        }
+        return false;
+    }
+
+    private String pdfName(Uri uri) {
+        try (Cursor metadata = getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (metadata != null && metadata.moveToFirst()) {
+                String name = metadata.getString(0);
+                if (name != null && !name.trim().isEmpty()) return name;
+            }
+        } catch (RuntimeException ignored) {
+            // Providers can become unavailable between choosing and reading metadata.
+        }
+        return "PDF";
+    }
+
+    private String takePdfResult() {
+        PdfSelection result = pdfResult.getAndSet(null);
+        if (result == null) return "";
+        try {
+            JSONObject payload = new JSONObject().put("token", result.token).put("status", result.status);
+            if (result.uri != null) {
+                payload.put("uri", result.uri.toString()).put("name", pdfName(result.uri));
+            }
+            return payload.toString();
+        } catch (JSONException e) {
+            return "";
+        }
+    }
+
+    private void openPdf(String value) {
+        Uri uri = contentUri(value);
+        if (uri == null || !hasPdfPermission(uri)) {
+            localizedToast("Hãy chọn lại PDF từ nơi lưu.", "Выберите PDF заново по месту хранения.");
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_VIEW).setDataAndType(uri, PDF_TYPE);
+        intent.setClipData(ClipData.newRawUri("PDF", uri));
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        launch(intent, "Chưa mở được ứng dụng đọc PDF.", "Не удалось открыть приложение для чтения PDF.");
+    }
+
+    private void releasePdf(String value) {
+        Uri uri = contentUri(value);
+        if (uri != null && hasPdfPermission(uri)) {
+            try {
+                getContentResolver().releasePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (SecurityException | IllegalArgumentException ignored) {
+                // Access might already have been revoked by the storage provider.
+            }
+        }
+    }
+
+    private static final class PdfSelection {
+        final String token;
+        final String status;
+        final Uri uri;
+
+        PdfSelection(String token, String status, Uri uri) {
+            this.token = token;
+            this.status = status;
+            this.uri = uri;
+        }
     }
 
     private void install() {
@@ -263,5 +414,9 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void downloadUpdate() { updates.manualDownload(); }
         @JavascriptInterface public void installUpdate() { runOnUiThread(MainActivity.this::install); }
         @JavascriptInterface public void enableNotifications() { runOnUiThread(MainActivity.this::enableNotifications); }
+        @JavascriptInterface public void pickPdf(String token) { runOnUiThread(() -> MainActivity.this.pickPdf(token)); }
+        @JavascriptInterface public String takePdfResult() { return MainActivity.this.takePdfResult(); }
+        @JavascriptInterface public void openPdf(String uri) { runOnUiThread(() -> MainActivity.this.openPdf(uri)); }
+        @JavascriptInterface public void releasePdf(String uri) { MainActivity.this.releasePdf(uri); }
     }
 }

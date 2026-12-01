@@ -290,6 +290,65 @@ def validate_interventions(locale):
     return (overview_shape, direction_shape, list(refs), list(questions)), len(author_ids), technique_count
 
 
+def reading_text(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from reading_text(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if key not in {"id", "sources", "references", "portraitCredit", "searchNames"}:
+                yield from reading_text(item)
+
+
+def validate_attributions(people):
+    pack = json.loads((root / "data/author-attributions.json").read_text(encoding="utf-8"))
+    require(pack["schema"] == 1, "Invalid knowledge link schema")
+    identities = indexed(pack["identities"])
+    for key, identity in identities.items():
+        nonempty(("vi", "ru"), identity, key)
+    for locale in ("vi", "ru"):
+        interventions = json.loads((root / "data" / f"interventions-{locale}.json").read_text(encoding="utf-8"))
+        diagnosis = json.loads((root / "data" / f"diagnosis-{locale}.json").read_text(encoding="utf-8"))
+        author_ids = set(people[locale])
+        content = {"#/person/" + key: person for key, person in people[locale].items()}
+        for section in interventions["overviews"]:
+            content["#/interventions/" + section["id"]] = section
+        for direction in interventions["directions"]:
+            direction_path = "#/interventions/authors/" + direction["id"]
+            content[direction_path] = direction["description"]
+            for author in direction["authors"]:
+                author_path = direction_path + "/" + author["id"]
+                author_ids.add(author["id"])
+                content[author_path] = author["description"]
+                for group in author["groups"]:
+                    for technique in group["techniques"]:
+                        content[author_path + "/" + technique["id"]] = technique
+        require(not author_ids.intersection(identities), "An additional identity duplicates a catalogue author")
+        author_ids.update(identities)
+        tools = {}
+        for section in diagnosis["sections"]:
+            for group in section.get("groups", []):
+                for tool in group["tools"]:
+                    path = "/".join((section["id"], group["id"], tool["id"]))
+                    tools[path] = [tool["title"], tool["profile"].get("information", {})]
+        for records, source in ((pack["tools"], tools), (pack["mentions"], content)):
+            seen = set()
+            for record in records:
+                path = record["path"]
+                require(path in source and path not in seen, f"Unknown or duplicate attribution path {path}")
+                seen.add(path)
+                texts = tuple(reading_text(source[path]))
+                linked = indexed(record["authors"])
+                require(linked and linked.keys() <= author_ids, f"Unknown authors for {path}")
+                for author in linked.values():
+                    nonempty(("vi", "ru"), author, path)
+                    require(any(author[locale] in text for text in texts), f"Attribution evidence missing in {locale}: {path}, {author['id']}")
+    named_appearances = sum(len(item["authors"]) for item in pack["mentions"])
+    print(f"Validated {len(pack['tools'])} named diagnosis tools and {named_appearances} reading associations, two languages.")
+
+
 vi_schools, vi_people = validate("vi")
 ru_schools, ru_people = validate("ru")
 require(list(vi_schools) == list(ru_schools), "School IDs/order differ by language")
@@ -320,3 +379,4 @@ ru_interventions, _, _ = validate_interventions("ru")
 require(vi_interventions == ru_interventions, "Intervention tables or route IDs/order differ by language")
 print(f"Validated {len(vi_interventions[1])} intervention directions, {author_count} authors, "
       f"{technique_count} techniques and {len(vi_interventions[2])} references, two languages.")
+validate_attributions({"vi":vi_people, "ru":ru_people})

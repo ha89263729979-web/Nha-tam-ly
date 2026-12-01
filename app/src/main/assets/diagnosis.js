@@ -73,7 +73,7 @@ const AtlasDiagnosis = (() => {
   }
 
   function parent(pack, parts) {
-    if (!parts.length) return "#/people";
+    if (!parts.length) return "#/home";
     const { section, group } = resolve(pack, parts);
     if (group && parts.length > 2) return href(section.id, group.id);
     return section && parts.length > 1 ? href(section.id) : href();

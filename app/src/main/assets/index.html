@@ -6,15 +6,19 @@
   <meta name="theme-color" content="#f9f6ef">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="study.css">
   <script src="diagnosis.js" defer></script>
   <script src="interventions.js" defer></script>
+  <script src="study-shell.js" defer></script>
+  <script src="catalog-index.js" defer></script>
+  <script src="personal.js" defer></script>
   <script src="atlas.js" defer></script>
   <title>Tâm lý học</title>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#/people">
+      <a class="brand" href="#/home">
         <span class="brand-mark" aria-hidden="true"><span class="icon book"></span></span>
         <span id="brand-text">Tâm lý học</span>
       </a>
@@ -33,6 +37,9 @@
     <p class="loading">Đang mở tài liệu…</p>
   </main>
   <nav class="tabbar" id="tabs" aria-label="Các mục học tập"></nav>
+  <button class="quick-note" id="quick-note" type="button" data-personal="new-note" aria-label="Ghi chú nhanh" disabled></button>
+  <p class="personal-status" id="personal-status" role="status" hidden></p>
+  <dialog class="personal-sheet" id="personal-dialog" aria-labelledby="personal-dialog-title"></dialog>
   <dialog id="release-dialog" aria-labelledby="release-title"></dialog>
   <noscript>Ứng dụng cần JavaScript để mở hồ sơ học tập.</noscript>
 </body>

@@ -197,7 +197,7 @@ const AtlasInterventions = (() => {
   }
 
   function sourcePage(pack, source, c) {
-    return backLink(href("sources"), c.sources) + heading(c.reference + " " + sourceCode(source, pack)) +
+    return backLink(href("sources"), c.sources) + heading(sourceTitle(pack, source)) +
       '<article class="reading intervention-reading"><section id="intervention-source">' +
       '<p>' + escapeHtml(source.citation) + '</p>' + sourceList(source.links) + '</section></article>';
   }
@@ -238,12 +238,16 @@ const AtlasInterventions = (() => {
   }
 
   function parent(parts) {
-    if (!parts.length) return "#/people";
+    if (!parts.length) return "#/home";
     if (parts.length > 1 && (parts[0] === "authors" || parts[0] === "sources")) {
       return href(...parts.slice(0, -1));
     }
     return href();
   }
 
-  return {page, connect, parent};
+  function sourceTitle(pack, source) {
+    return copy[pack.locale].reference + " " + sourceCode(source, pack);
+  }
+
+  return {page, connect, parent, labels: language => copy[language], sourceTitle};
 })();

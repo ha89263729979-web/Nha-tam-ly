@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "tools": [
+    {
+      "path": "objective/reasoning/vygotsky-sakharov",
+      "authors": [
+        {
+          "id": "vygotsky",
+          "vi": "Lev S. Vygotsky và Leonid S. Sakharov.",
+          "ru": "Л. С. Выготский и Л. С. Сахаров."
+        },
+        {
+          "id": "sakharov",
+          "vi": "Leonid S. Sakharov.",
+          "ru": "Л. С. Сахаров."
+        }
+      ]
+    },
+    {
+      "path": "self-report/personality/mpi",
+      "authors": [
+        {
+          "id": "eysenck",
+          "vi": "Hans J. Eysenck.",
+          "ru": "Г. Айзенк."
+        }
+      ]
+    },
+    {
+      "path": "self-report/personality/eysenck",
+      "authors": [
+        {
+          "id": "eysenck",
+          "vi": "Hans J. Eysenck và Sybil B. G. Eysenck.",
+          "ru": "Г. Айзенк и С. Айзенк."
+        }
+      ]
+    }
+  ],
+  "identities": [
+    {
+      "id": "sakharov",
+      "vi": "Leonid S. Sakharov",
+      "ru": "Леонид С. Сахаров"
+    }
+  ],
+  "mentions": [
+    {
+      "path": "#/person/titchener",
+      "authors": [
+        {
+          "id": "watson",
+          "vi": "ĩnh hành vi của Watson mở ra các chương",
+          "ru": "лла и программа Уотсона открыли другие на"
+        }
+      ]
+    },
+    {
+      "path": "#/person/freud",
+      "authors": [
+        {
+          "id": "anna-freud",
+          "vi": "Anna Freud",
+          "ru": "Анна Фрейд"
+        },
+        {
+          "id": "klein",
+          "vi": "gười phân tích. Klein mở rộng thao tác",
+          "ru": "кций аналитика. Кляйн распространила ан"
+        }
+      ]
+    },
+    {
+      "path": "#/person/jung",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "ng trao đổi với Freud từ năm 1906 và ph",
+          "ru": "года общался с Фрейдом и развивал аналит"
+        }
+      ]
+    },
+    {
+      "path": "#/person/thorndike",
+      "authors": [
+        {
+          "id": "skinner",
+          "vi": "óa thao tác của Skinner và ảnh hưởng đến",
+          "ru": "обусловливания Скиннера и повлиял на педа"
+        }
+      ]
+    },
+    {
+      "path": "#/person/pavlov",
+      "authors": [
+        {
+          "id": "watson",
+          "vi": "Watson vận dụng nguyên l",
+          "ru": "Уотсон применял принципы"
+        }
+      ]
+    },
+    {
+      "path": "#/person/watson",
+      "authors": [
+        {
+          "id": "pavlov",
+          "vi": "ó điều kiện của Pavlov cung cấp một cách",
+          "ru": "Уотсона. Работы Павлова об условных рефле"
+        },
+        {
+          "id": "skinner",
+          "vi": "uận tại Hoa Kỳ. Skinner sau đó phát triển",
+          "ru": "о бихевиоризма. Скиннер позднее развил пр"
+        }
+      ]
+    },
+    {
+      "path": "#/person/skinner",
+      "authors": [
+        {
+          "id": "thorndike",
+          "vi": "Thorndike đặt nền móng cho",
+          "ru": "Торндайк заложил основы ис"
+        },
+        {
+          "id": "watson",
+          "vi": "trò của hệ quả. Watson củng cố vị thế củ",
+          "ru": "ли последствий. Уотсон укрепил статус об"
+        }
+      ]
+    },
+    {
+      "path": "#/person/vygotsky",
+      "authors": [
+        {
+          "id": "luria",
+          "vi": "Alexander Luria",
+          "ru": "Александром Лурией"
+        },
+        {
+          "id": "sakharov",
+          "vi": "Leonid Sakharov",
+          "ru": "Леонидом Сахаровым"
+        }
+      ]
+    },
+    {
+      "path": "#/person/maslow",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "các ý tưởng của Freud và Adler.",
+          "ru": "ьдштейна и идей Фрейда и Адлера."
+        },
+        {
+          "id": "adler",
+          "vi": "ng của Freud và Adler.",
+          "ru": "и идей Фрейда и Адлера."
+        }
+      ]
+    },
+    {
+      "path": "#/person/ferenczi",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "dapest. Ông gặp Freud năm 1908, góp phầ",
+          "ru": "те. Он встретил Фрейда в 1908 году и уча"
+        }
+      ]
+    },
+    {
+      "path": "#/person/adler",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "m thảo luận của Freud rồi tách ra năm 1",
+          "ru": "ссионной группе Фрейда. В 1911 году он в"
+        }
+      ]
+    },
+    {
+      "path": "#/person/anna-freud",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "Sigmund Freud",
+          "ru": "Зигмунда Фрейда"
+        },
+        {
+          "id": "klein",
+          "vi": "ệt kỹ thuật với Klein, người thường tri",
+          "ru": "орией развития. Кляйн чаще приступала к"
+        },
+        {
+          "id": "erikson",
+          "vi": "eo nhiều tuyến. Erikson tiếp tục xem cái",
+          "ru": "иниям развития. Эриксон продолжил изучени"
+        }
+      ]
+    },
+    {
+      "path": "#/person/erikson",
+      "authors": [
+        {
+          "id": "anna-freud",
+          "vi": "Anna Freud",
+          "ru": "Анны Фрейд"
+        }
+      ]
+    },
+    {
+      "path": "#/person/horney",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "trong lý thuyết Freud đến nghiên cứu ản",
+          "ru": "ритику взглядов Фрейда на гендер, культу"
+        }
+      ]
+    },
+    {
+      "path": "#/person/fromm",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "ại với phân tâm Freud, lý thuyết xã hội",
+          "ru": "с психоанализом Фрейда, социальной теори"
+        }
+      ]
+    },
+    {
+      "path": "#/person/klein",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "vô thức và chuyển di của Freud",
+          "ru": "фрейдовские вопросы о бессознательном и переносе"
+        },
+        {
+          "id": "winnicott",
+          "vi": "óa phóng chiếu. Winnicott quan tâm nhiều hơ",
+          "ru": "идентификации. Винникотт уделил больше вни"
+        }
+      ]
+    },
+    {
+      "path": "#/person/winnicott",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "t đối thoại với Freud, Klein và các nhà",
+          "ru": "рался на работы Фрейда, Кляйн и британск"
+        },
+        {
+          "id": "klein",
+          "vi": "hoại với Freud, Klein và các nhà phân t",
+          "ru": "работы Фрейда, Кляйн и британских анал"
+        }
+      ]
+    },
+    {
+      "path": "#/person/bion",
+      "authors": [
+        {
+          "id": "klein",
+          "vi": "on được Melanie Klein phân tích và phát",
+          "ru": "анализ у Мелани Кляйн и развивал исслед"
+        }
+      ]
+    },
+    {
+      "path": "#/interventions/authors/behavioral/eysenck",
+      "authors": [
+        {
+          "id": "wolpe",
+          "vi": "rò của ông cùng Wolpe. Các thao tác thự",
+          "ru": "ет его вместе с Вольпе. Процедуры ниже о"
+        }
+      ]
+    },
+    {
+      "path": "#/interventions/authors/russian-psychotherapy/karvasarsky",
+      "authors": [
+        {
+          "id": "isurina",
+          "vi": "h của LORP cùng Isurina và Tashlykov. Các",
+          "ru": "также в разделе Исуриной."
+        }
+      ]
+    },
+    {
+      "path": "#/interventions/authors/russian-psychotherapy",
+      "authors": [
+        {
+          "id": "myasishchev",
+          "vi": "học quan hệ của Myasishchev và phát triển bởi",
+          "ru": "логию отношений Мясищева и развита группой"
+        },
+        {
+          "id": "karvasarsky",
+          "vi": "triển bởi nhóm Karvasarsky, Isurina, Tashlyk",
+          "ru": "развита группой Карвасарского, Исуриной и Ташлы"
+        },
+        {
+          "id": "isurina",
+          "vi": "óm Karvasarsky, Isurina, Tashlykov. Ba cơ",
+          "ru": "Карвасарского, Исуриной и Ташлыкова. Три"
+        },
+        {
+          "id": "tashlykov",
+          "vi": "arsky, Isurina, Tashlykov. Ba cơ chế chung",
+          "ru": "ого, Исуриной и Ташлыкова. Три общих механи"
+        }
+      ]
+    },
+    {
+      "path": "#/interventions/authors/developmental",
+      "authors": [
+        {
+          "id": "luria",
+          "vi": "tả đóng góp của Luria cho phục hồi. Kỹ",
+          "ru": "3 описан вклад Лурии в реабилитацию. О"
+        }
+      ]
+    },
+    {
+      "path": "#/interventions/approaches",
+      "authors": [
+        {
+          "id": "freud",
+          "vi": "Freud, Adler, Jung, Kle",
+          "ru": "Фрейд, Адлер, Юнг, Кляй"
+        },
+        {
+          "id": "adler",
+          "vi": "Freud, Adler, Jung, Klein, Koh",
+          "ru": "Фрейд, Адлер, Юнг, Кляйн, Коху"
+        },
+        {
+          "id": "jung",
+          "vi": "Freud, Adler, Jung, Klein, Kohut.",
+          "ru": "Фрейд, Адлер, Юнг, Кляйн, Кохут."
+        },
+        {
+          "id": "klein",
+          "vi": "d, Adler, Jung, Klein, Kohut.",
+          "ru": "йд, Адлер, Юнг, Кляйн, Кохут."
+        },
+        {
+          "id": "kohut",
+          "vi": "r, Jung, Klein, Kohut.",
+          "ru": "ер, Юнг, Кляйн, Кохут."
+        },
+        {
+          "id": "pavlov",
+          "vi": "Pavlov, Watson, Skinner,",
+          "ru": "Павлов, Уотсон, Скиннер,"
+        },
+        {
+          "id": "watson",
+          "vi": "Pavlov, Watson, Skinner, Bandura",
+          "ru": "Павлов, Уотсон, Скиннер, Бандура"
+        },
+        {
+          "id": "skinner",
+          "vi": "Pavlov, Watson, Skinner, Bandura, Wolpe.",
+          "ru": "Павлов, Уотсон, Скиннер, Бандура, Вольпе."
+        },
+        {
+          "id": "bandura",
+          "vi": "atson, Skinner, Bandura, Wolpe.",
+          "ru": "отсон, Скиннер, Бандура, Вольпе."
+        },
+        {
+          "id": "wolpe",
+          "vi": "inner, Bandura, Wolpe.",
+          "ru": "иннер, Бандура, Вольпе."
+        },
+        {
+          "id": "beck",
+          "vi": "Beck, Ellis, Meichenba",
+          "ru": "Бек, Эллис, Мейхенбау"
+        },
+        {
+          "id": "ellis",
+          "vi": "Beck, Ellis, Meichenbaum, Hay",
+          "ru": "Бек, Эллис, Мейхенбаум, Хейс"
+        },
+        {
+          "id": "meichenbaum",
+          "vi": "Beck, Ellis, Meichenbaum, Hayes, Linehan,",
+          "ru": "Бек, Эллис, Мейхенбаум, Хейс, Линехан, Я"
+        },
+        {
+          "id": "hayes",
+          "vi": "s, Meichenbaum, Hayes, Linehan, Young.",
+          "ru": "ис, Мейхенбаум, Хейс, Линехан, Янг."
+        },
+        {
+          "id": "linehan",
+          "vi": "henbaum, Hayes, Linehan, Young.",
+          "ru": "йхенбаум, Хейс, Линехан, Янг."
+        },
+        {
+          "id": "young",
+          "vi": "Hayes, Linehan, Young.",
+          "ru": "Хейс, Линехан, Янг."
+        },
+        {
+          "id": "rogers",
+          "vi": "Rogers, Frankl, May. Ber",
+          "ru": "Роджерс, Франкл и Мэй. Бе"
+        },
+        {
+          "id": "frankl",
+          "vi": "Rogers, Frankl, May. Berne và Pe",
+          "ru": "Роджерс, Франкл и Мэй. Берн и Пер"
+        },
+        {
+          "id": "may",
+          "vi": "Rogers, Frankl, May. Berne và Perls c",
+          "ru": "джерс, Франкл и Мэй. Берн и Перлз рас"
+        },
+        {
+          "id": "berne",
+          "vi": "s, Frankl, May. Berne và Perls có mục r",
+          "ru": ", Франкл и Мэй. Берн и Перлз рассмотре"
+        },
+        {
+          "id": "perls",
+          "vi": ", May. Berne và Perls có mục riêng tron",
+          "ru": "л и Мэй. Берн и Перлз рассмотрены в § 2"
+        },
+        {
+          "id": "linde",
+          "vi": "Linde, Myasishchev, Kar",
+          "ru": "Линде, Мясищев, Карваса"
+        },
+        {
+          "id": "myasishchev",
+          "vi": "Linde, Myasishchev, Karvasarsky, Isu",
+          "ru": "Линде, Мясищев, Карвасарский, Ис"
+        },
+        {
+          "id": "karvasarsky",
+          "vi": "e, Myasishchev, Karvasarsky, Isurina, Tashlyk",
+          "ru": "Линде, Мясищев, Карвасарский, Исурина, Ташлыко"
+        },
+        {
+          "id": "isurina",
+          "vi": "v, Karvasarsky, Isurina, Tashlykov, Rozhn",
+          "ru": ", Карвасарский, Исурина, Ташлыков, Рожнов"
+        },
+        {
+          "id": "tashlykov",
+          "vi": "arsky, Isurina, Tashlykov, Rozhnov, Burno,",
+          "ru": "рский, Исурина, Ташлыков, Рожнов, Бурно, В"
+        },
+        {
+          "id": "rozhnov",
+          "vi": "ina, Tashlykov, Rozhnov, Burno, Vasilyuk.",
+          "ru": "рина, Ташлыков, Рожнов, Бурно, Василюк."
+        },
+        {
+          "id": "burno",
+          "vi": "lykov, Rozhnov, Burno, Vasilyuk.",
+          "ru": "шлыков, Рожнов, Бурно, Василюк."
+        },
+        {
+          "id": "vasilyuk",
+          "vi": "Rozhnov, Burno, Vasilyuk.",
+          "ru": "Рожнов, Бурно, Василюк."
+        },
+        {
+          "id": "vygotsky",
+          "vi": "Vygotsky, Luria, Leontiev,",
+          "ru": "Выготский, Лурия, Леонтьев,"
+        },
+        {
+          "id": "luria",
+          "vi": "Vygotsky, Luria, Leontiev, Elkoni",
+          "ru": "Выготский, Лурия, Леонтьев, Элькон"
+        },
+        {
+          "id": "leontiev",
+          "vi": "ygotsky, Luria, Leontiev, Elkonin, Piaget,",
+          "ru": "готский, Лурия, Леонтьев, Эльконин, Пиаже,"
+        },
+        {
+          "id": "elkonin",
+          "vi": "uria, Leontiev, Elkonin, Piaget, Erikson.",
+          "ru": "урия, Леонтьев, Эльконин, Пиаже, Эриксон."
+        },
+        {
+          "id": "piaget",
+          "vi": "ntiev, Elkonin, Piaget, Erikson.",
+          "ru": "тьев, Эльконин, Пиаже, Эриксон."
+        },
+        {
+          "id": "erikson",
+          "vi": "lkonin, Piaget, Erikson.",
+          "ru": "льконин, Пиаже, Эриксон."
+        }
+      ]
+    }
+  ]
+}
