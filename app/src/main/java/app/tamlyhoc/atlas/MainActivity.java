@@ -49,6 +49,7 @@ public final class MainActivity extends Activity {
 
     private WebView web;
     private AppUpdater updates;
+    private QuizDocuments quizDocuments;
     private boolean pageReady;
     private boolean showUpdates;
     private boolean waitingForInstallPermission;
@@ -59,6 +60,15 @@ public final class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         updates = AppUpdater.get(this);
+        quizDocuments = new QuizDocuments(this, new QuizDocuments.Host() {
+            @Override public void script(String javascript) {
+                if (web != null && pageReady && !isFinishing()) web.evaluateJavascript(javascript, null);
+            }
+
+            @Override public void toast(String vi, String ru) {
+                if (!isFinishing() && !isDestroyed()) localizedToast(vi, ru);
+            }
+        }, state);
         if (state != null) {
             waitingForInstallPermission = state.getBoolean("waitingForInstall");
             pdfToken = state.getString("pdfToken");
@@ -180,6 +190,7 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putBoolean("waitingForInstall", waitingForInstallPermission);
         state.putString("pdfToken", pdfToken);
+        quizDocuments.save(state);
         PdfSelection result = pdfResult.get();
         if (result != null) {
             state.putString("pdfResultToken", result.token);
@@ -191,6 +202,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        quizDocuments.clearStage();
         if (web != null) {
             web.removeJavascriptInterface("AtlasAndroid");
             web.destroy();
@@ -258,6 +270,10 @@ public final class MainActivity extends Activity {
     @Override @SuppressWarnings("deprecation")
     protected void onActivityResult(int requestCode, int resultCode, Intent result) {
         super.onActivityResult(requestCode, resultCode, result);
+        if (requestCode == QuizDocuments.OPEN || requestCode == QuizDocuments.CREATE) {
+            quizDocuments.result(requestCode, resultCode, result);
+            return;
+        }
         if (requestCode != PDF_REQUEST || pdfToken == null) return;
         String token = pdfToken;
         pdfToken = null;
@@ -418,5 +434,9 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public String takePdfResult() { return MainActivity.this.takePdfResult(); }
         @JavascriptInterface public void openPdf(String uri) { runOnUiThread(() -> MainActivity.this.openPdf(uri)); }
         @JavascriptInterface public void releasePdf(String uri) { MainActivity.this.releasePdf(uri); }
+        @JavascriptInterface public void pickQuizBanks(String token) { runOnUiThread(() -> quizDocuments.pick(token)); }
+        @JavascriptInterface public boolean beginQuizExport(String name) { return quizDocuments.begin(name); }
+        @JavascriptInterface public boolean appendQuizExport(String part) { return quizDocuments.append(part); }
+        @JavascriptInterface public void finishQuizExport() { runOnUiThread(quizDocuments::finish); }
     }
 }
