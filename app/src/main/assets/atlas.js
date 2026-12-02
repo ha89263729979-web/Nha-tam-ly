@@ -119,7 +119,7 @@ function staticImage(value) {
 }
 
 function route() {
-  const path = location.hash.slice(1).split("/").filter(Boolean);
+  const path = AtlasStudy.canonicalPath(location.hash).slice(1).split("/").filter(Boolean);
   const [kind, id, branch] = path;
   const canonical = "#/" + path.join("/");
   const slug = /^[a-z0-9-]+$/;
@@ -142,7 +142,8 @@ function route() {
     const section = Object.hasOwn(AtlasStudy.paths, id) ? id : "";
     return {tab:kind, path:section ? canonical : "#/knowledge", section, parts:section ? [section] : []};
   }
-  if (kind === "quiz" && path.length <= 3 && path.every(part => slug.test(part))) {
+  if (kind === "quiz" && path.length <= 4 && path.every(part => slug.test(part)) &&
+      (path.length <= 3 || (id !== "bank" && AtlasQuizData.modes.includes(branch) && path[3] === "questions"))) {
     return {tab:kind, path:canonical, parts:path.slice(1)};
   }
   if (["exam", "ai-client"].includes(kind) && path.length === 1) return {tab:kind, path:canonical};
@@ -323,7 +324,7 @@ function profileRecord(record, id, first = false) {
     renderTable(block.table, record.title, block.table[0].length < 4) : '<p>' + rich(block.text) + '</p>').join("");
   return '<details class="theory profile-record" id="' + id + '" data-topic="' + id + '"' + (open ? " open" : "") +
     '><summary><span>' + escapeHtml(record.title) + '</span></summary><div class="theory-body">' +
-    content + sourceList(record.sources) + '</div></details>';
+    content + studyFigure(record.figure, messages[locale]) + sourceList(record.sources) + '</div></details>';
 }
 
 function credit(label, item) {
@@ -332,14 +333,16 @@ function credit(label, item) {
     (item.license ? ' · ' + external(item.license, item.licenseUrl) : '') + '</p>';
 }
 
-function singleStudy(study, m) {
-  const figure = study.figure;
-  const figureMarkup = figure ?
+function studyFigure(figure, m) {
+  return figure ?
     '<figure><img alt="' + escapeHtml(figure.caption) + '" src="' + staticImage(figure.image) + '" loading="lazy"><figcaption><b>' +
     escapeHtml(figure.kind) + '</b> · ' + escapeHtml(figure.caption) + '</figcaption>' + credit(m.figure, figure.credit) + '</figure>' : "";
+}
+
+function singleStudy(study, m) {
   return '<div class="spread"><h3 class="mini">' + escapeHtml(study.title) +
     '</h3><h3>' + escapeHtml(m.method) + '</h3><p>' + rich(study.method) + '</p><h3>' + escapeHtml(m.result) + '</h3><p>' +
-    rich(study.result) + '</p>' + figureMarkup + '</div>';
+    rich(study.result) + '</p>' + studyFigure(study.figure, m) + '</div>';
 }
 
 function parentCategory(pack, personId) {
@@ -409,11 +412,12 @@ async function render() {
         AtlasStudy.knowledge(next.section, locale, index);
       AtlasStudy.connectKnowledge(screen, index, m);
     } else if (next.tab === "quiz") {
-      AtlasQuiz.mount(quiz, bank => {
+      AtlasQuiz.mount(quiz, (bank,manage) => {
         // A subject keeps the same notes and documents across its study modes.
-        const entry = index.pages.get("#/quiz" + (bank ? "/" + bank.id : "")) || index.pages.get("#/quiz");
+        const entry = index.pages.get("#/quiz" + (manage ? "/bank" : bank ? "/" + bank.id : "")) || index.pages.get("#/quiz");
         AtlasPersonal.setPage(entry, index, locale, m);
-        screen.querySelector(".study-heading").insertAdjacentHTML("afterend", AtlasPersonal.tools(entry, false));
+        const lead = screen.querySelector(".study-heading, .quiz-question-heading");
+        lead?.insertAdjacentHTML("afterend", AtlasPersonal.tools(entry, false));
         screen.insertAdjacentHTML("beforeend", AtlasPersonal.supplements(entry));
         AtlasPersonal.connect();
       });

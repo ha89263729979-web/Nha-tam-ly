@@ -5,12 +5,22 @@ const AtlasQuiz = (() => {
   const root = document.getElementById("screen");
   const dialog = document.getElementById("quiz-dialog");
   const stateKey = "atlas.quiz.progress.v1";
+  const activeKey = "atlas.quiz.active-bank";
   const copy = {
     vi:{
+      bankTitle:"Ngân hàng câu hỏi", bankNote:"Quản lý các bộ đề đã nhập và bộ có sẵn",
+      activeBank:"Bộ câu hỏi đang dùng", builtin:"Bộ có sẵn", importedBanks:"Các bộ đã nhập",
+      noImports:"Chưa có bộ đề đã nhập.", importAction:"Nhập câu hỏi", exportAction:"Xuất JSON",
+      remove:"Xóa bộ đề", removed:"Đã xóa bộ đề.", removeHint:"Xóa bộ đề này cùng tiến độ và đáp án đã sửa?",
+      paste:"Dán bảng Excel hoặc dữ liệu JSON", pasteHint:"Dán nội dung bảng vào đây…", checkImport:"Kiểm tra dữ liệu",
+      chooseQuestion:"Chọn câu hỏi", chooseShort:"Chọn câu", inTopic:"Các câu trong chủ đề", inExam:"Các câu trong đề",
+      current:"Đang làm", savedAnswer:"Đã lưu câu trả lời", numbered:"Câu", continue:"Tiếp tục câu",
+      modesTitle:"Cách làm bài", formatCount:"dạng bài", resetTopic:"Đặt lại câu trả lời theo chủ đề",
+      editModel:"Sửa câu trả lời mẫu", correctFirst:"Đúng ở lượt đầu", correctSecond:"Đúng ở lượt hai",
       title:"Trắc nghiệm", choose:"Chọn môn", questions:"câu hỏi", topics:"chủ đề", completed:"Đã hoàn thành",
-      practice:"Luyện tập", exam:"Thi thử", retry:"Ôn câu sai", all:"Tất cả chủ đề", topic:"Chủ đề", jump:"Đi đến câu",
+      practice:"Luyện tập", exam:"Thi thử", retry:"Ôn câu sai", all:"Tất cả chủ đề", topic:"Chủ đề",
       practiceNote:"Chọn chủ đề và luyện từng câu", examNote:"Làm đề và xem kết quả", retryNote:"Luyện lại các câu đã trả lời sai",
-      import:"Nhập bộ đề", export:"Xuất bộ đề", imported:"Bộ đề đã nhập", importedRu:"Bộ đề có nội dung tiếng Nga",
+      imported:"Bộ đề đã nhập", importedRu:"Bộ đề có nội dung tiếng Nga",
       importedVi:"Bộ đề có nội dung tiếng Việt", importError:"Tệp không đọc được hoặc có câu hỏi sai định dạng.",
       inputFiles:"Chọn tệp", fileTypes:"Chọn tệp JSON, CSV, TSV, TXT hoặc HTML. Mỗi tệp tối đa 8 MB.",
       importPreview:"Bộ đề đã kiểm tra", importConfirm:"Lưu bộ đề", importing:"Đang đọc tệp…", saved:"Đã lưu.",
@@ -38,10 +48,19 @@ const AtlasQuiz = (() => {
       },
     },
     ru:{
+      bankTitle:"Банк вопросов", bankNote:"Управление встроенными и импортированными банками",
+      activeBank:"Текущий банк вопросов", builtin:"Встроенный банк", importedBanks:"Импортированные банки",
+      noImports:"Импортированных банков пока нет.", importAction:"Импорт вопросов", exportAction:"Экспорт JSON",
+      remove:"Удалить банк", removed:"Банк удалён.", removeHint:"Удалить банк, его прогресс и изменения ответов?",
+      paste:"Вставьте таблицу Excel или данные JSON", pasteHint:"Вставьте данные сюда…", checkImport:"Проверить данные",
+      chooseQuestion:"Выбор вопроса", chooseShort:"К вопросам", inTopic:"Вопросы темы", inExam:"Вопросы экзамена",
+      current:"Текущий", savedAnswer:"Ответ сохранён", numbered:"Вопрос", continue:"Продолжить с вопроса",
+      modesTitle:"Режимы работы", formatCount:"типов заданий", resetTopic:"Сбросить ответы по теме",
+      editModel:"Редактировать образец ответа", correctFirst:"Верно с первой попытки", correctSecond:"Верно со второй попытки",
       title:"Тесты", choose:"Выберите предмет", questions:"вопросов", topics:"тем", completed:"Выполнено",
-      practice:"Тренировка", exam:"Пробный экзамен", retry:"Работа над ошибками", all:"Все темы", topic:"Тема", jump:"Перейти к вопросу",
+      practice:"Тренировка", exam:"Пробный экзамен", retry:"Работа над ошибками", all:"Все темы", topic:"Тема",
       practiceNote:"Выберите тему и отвечайте на вопросы", examNote:"Решите вариант и посмотрите результат", retryNote:"Повторите вопросы, в которых были ошибки",
-      import:"Импорт банка", export:"Экспорт банка", imported:"Импортированный банк", importedRu:"Банк доступен на русском языке",
+      imported:"Импортированный банк", importedRu:"Банк доступен на русском языке",
       importedVi:"Банк доступен на вьетнамском языке", importError:"Не удалось прочитать файл или в нём есть вопросы неверного формата.",
       inputFiles:"Выбрать файлы", fileTypes:"Выберите JSON, CSV, TSV, TXT или HTML. До 8 МБ на файл.",
       importPreview:"Проверенные банки", importConfirm:"Сохранить банки", importing:"Чтение файлов…", saved:"Сохранено.",
@@ -71,6 +90,8 @@ const AtlasQuiz = (() => {
   };
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(stateKey) || "{}"); } catch (_) { /* use initial state */ }
+  let activeBankId = "";
+  try { activeBankId = localStorage.getItem(activeKey) || ""; } catch (_) { /* use initial choice */ }
   let view = null;
   let modal = null;
   let onPage;
@@ -79,13 +100,25 @@ const AtlasQuiz = (() => {
 
   const h = value => escapeHtml(value ?? "");
   const path = (bank,mode) => "#/quiz" + (bank ? "/" + bank.id : "") + (mode ? "/" + mode : "");
+  const bankPath = bank => "#/quiz/bank" + (bank ? "/" + bank.id : "");
+  const chooserPath = (bank,mode) => path(bank,mode) + "/questions";
+  const accessibleBank = (bank,lang) => !!bank && (!bank.imported || bank.locale === lang);
+  const icon = name => AtlasStudy.icon(name);
   const btn = (label,action,secondary = false,extra = "") => '<button type="button" class="action' +
     (secondary ? ' secondary' : '') + '" data-quiz="' + action + '" ' + extra + '>' + h(label) + '</button>';
   const opt = (key,label,selected) => '<option value="' + h(key) + '"' +
     (selected ? " selected" : "") + '>' + h(label) + '</option>';
 
   function parent(parts) {
+    if (parts[0] === "bank") return "#/quiz";
+    if (parts[2] === "questions") return path({id:parts[0]},parts[1]);
     return parts.length ? "#/quiz" + (parts[1] ? "/" + parts[0] : "") : "#/home";
+  }
+
+  function rememberBank(bank) {
+    if (!bank || activeBankId === bank.id) return;
+    activeBankId = bank.id;
+    try { localStorage.setItem(activeKey,activeBankId); } catch (_) { /* usable for this session */ }
   }
 
   function progress(id) {
@@ -134,23 +167,60 @@ const AtlasQuiz = (() => {
     persist();
   }
 
+  function bankSummary(bank,c) {
+    return data.byTopic(bank.questions).size + " " + c.topics + " · " + bank.questions.length + " " + c.questions;
+  }
+
+  function progressBar(v,rows,answers) {
+    const total = rows.filter(q => answers[q.id]?.grade !== undefined).length;
+    return '<div class="quiz-meter"><div><span>' + h(v.c.completed) + '</span><strong>' +
+      total + " / " + rows.length + '</strong></div><progress aria-label="' + h(v.c.completed) +
+      '" value="' + total + '" max="' + rows.length + '"></progress></div>';
+  }
+
   function menu(v) {
     const {c,bank,lang,state,banks} = v;
+    const bankRow = AtlasStudy.linkRow(bankPath(bank),c.bankTitle,c.bankNote,"folder");
     if (!bank) {
       return backLink("#/home",AtlasStudy.copy[lang].home) + AtlasStudy.heading(c.choose) +
-        '<div class="quiz-bar">' + btn(c.import,"import",true) + '</div><div class="study-list">' +
-        banks.filter(b => !b.imported || b.locale === lang).map(b => AtlasStudy.linkRow(path(b),b.name,
-          b.questions.length + " " + c.questions + " · " + data.byTopic(b.questions).size + " " + c.topics,"quiz")).join("") + '</div>';
+        '<div class="study-list">' + banks.filter(b => accessibleBank(b,lang)).map(b =>
+          AtlasStudy.linkRow(path(b),b.name,bankSummary(b,c),"quiz")).join("") +
+        '</div><div class="quiz-manage-link">' + bankRow + '</div>';
     }
-    const back = backLink("#/quiz",c.choose) + AtlasStudy.heading(v.available ? bank.name : c.title);
+    const back = backLink("#/quiz",c.choose) + AtlasStudy.heading(c.title);
     if (!v.available) return back + '<p class="empty">' + h(bank.locale === "ru" ? c.importedRu : c.importedVi) + '</p>';
-    const attempted = Object.values(state.practice).filter(entry => entry.grade !== undefined).length;
-    return back + '<p class="quiz-progress">' + h(c.completed + " " + attempted + "/" + bank.questions.length) +
-      '<progress value="' + attempted + '" max="' + bank.questions.length + '"></progress></p><div class="study-list">' +
-      data.modes.map((mode,i) => AtlasStudy.linkRow(path(bank,mode),c[mode],
+    const kinds = new Set(bank.questions.map(q => q.type)).size;
+    return back + '<div class="quiz-hero"><span>' + h(c.activeBank) + '</span><h2>' + h(bank.name) +
+      '</h2><p>' + h(bankSummary(bank,c) + " · " + kinds + " " + c.formatCount) + '</p></div>' +
+      progressBar(v,bank.questions,state.practice) + '<h2 class="quiz-subheading">' + h(c.modesTitle) + '</h2><div class="study-list">' +
+      data.modes.map((mode,i) => AtlasStudy.linkRow(mode === "practice" ? chooserPath(bank,mode) : path(bank,mode),c[mode],
         c[mode+"Note"] + (mode === "retry" ? " · " + Object.keys(state.mistakes).length : ""),
-        ["book","exam","check"][i])).join("") + '</div><div class="quiz-bar">' +
-      btn(c.import,"import",true) + btn(c.export,"export",true) + '</div>';
+        ["pen","exam","check"][i],mode === "practice" ? "quiz-mode-primary" : "")).join("") +
+      '</div><div class="quiz-manage-link">' + bankRow + '</div>';
+  }
+
+  function bankPage(v) {
+    const {c,bank,lang,banks} = v;
+    const visible = banks.filter(b => accessibleBank(b,lang));
+    const imports = visible.filter(b => b.imported);
+    const rows = imports.map(entry =>
+      '<li class="quiz-bank-entry"><div class="study-glyph">' + icon("folder") +
+      '</div><div class="study-row-copy"><a href="' + path(entry) + '"><strong>' + h(entry.name) +
+      '</strong></a><small>' + h(bankSummary(entry,c)) + '</small></div>' +
+      '<button class="personal-icon quiz-delete" type="button" data-quiz="remove-bank" data-bank="' + entry.id +
+      '" aria-label="' + h(c.remove + " · " + entry.name) + '" title="' + h(c.remove) + '">' + icon("trash") + '</button></li>').join("");
+    const selectedBank = bank ? '<span class="quiz-select-value" aria-hidden="true"><span class="study-glyph">' + icon("book") +
+      '</span><span><strong>' + h(bank.name) + '</strong><small>' +
+      h((bank.imported ? c.imported : c.builtin) + " · " + bankSummary(bank,c)) + '</small></span>' +
+      '<span class="chevron"></span></span>' : '';
+    return backLink("#/quiz",c.title) + AtlasStudy.heading(c.bankTitle) +
+      '<label class="quiz-label quiz-bank-select">' + h(c.activeBank) +
+      '<span class="quiz-select">' + selectedBank + '<select aria-label="' + h(c.activeBank) + '" data-bank-select>' +
+      visible.map(entry => opt(entry.id,entry.name,entry.id === bank?.id)).join("") + '</select></span></label>' +
+      '<div class="quiz-bar quiz-bank-actions">' + btn(c.importAction,"import") +
+      (bank ? btn(c.exportAction,"export",true) : "") + '</div>' +
+      '<h2 class="quiz-subheading">' + h(c.importedBanks) + '</h2>' +
+      (rows ? '<ul class="quiz-bank-list">' + rows + '</ul>' : '<p class="empty">' + h(c.noImports) + '</p>');
   }
 
   function prompt(q,value,locked,c) {
@@ -195,14 +265,45 @@ const AtlasQuiz = (() => {
       opt("no",c.no,record.criteria[i] === "no") + '</select></label>').join("") + '</fieldset>';
   }
 
-  function filters(v,active) {
-    const {c,bank,mode} = v;
-    const {selection,rows,q} = active;
-    return '<div class="quiz-filters">' + (mode === "exam" ? "" :
-      '<label class="quiz-label">' + h(c.topic) + '<select data-topic-select>' + opt("",c.all,!selection.topic) +
-      [...data.byTopic(bank.questions)].map(([id,entries]) => opt(id,entries[0].topic,selection.topic === id)).join("") +
-      '</select></label>') + '<label class="quiz-label">' + h(c.jump) + '<select data-question-select>' + rows.map((row,i) =>
-      opt(i,(i+1) + " / " + rows.length + " · " + c.kind[row.type],row.id === q.id)).join("") + '</select></label></div>';
+  function topicFilter(v) {
+    if (v.mode === "exam") return "";
+    const {bank,c,mode,state} = v;
+    const topic = state.view[mode]?.topic || "";
+    const allowed = mode === "retry" ? bank.questions.filter(q => state.mistakes[q.id]) : bank.questions;
+    const topics = data.byTopic(allowed);
+    const title = topics.get(topic)?.[0].topic || c.all;
+    return '<label class="quiz-label quiz-topic-filter">' + h(c.topic) + '<span class="quiz-select">' +
+      '<span class="quiz-select-value" aria-hidden="true"><strong>' + h(title) + '</strong><span class="chevron"></span></span>' +
+      '<select aria-label="' + h(c.topic) + '" data-topic-select>' + opt("",c.all,!topic) +
+      [...topics].map(([id,entries]) => opt(id,entries[0].topic,topic === id)).join("") + '</select></span></label>';
+  }
+
+  function questionPicker(v) {
+    const {c,bank,mode,state} = v;
+    const active = selectQuestion(v);
+    const caption = backLink(path(bank,mode),c[mode] + " · " + bank.name) + AtlasStudy.heading(c.chooseQuestion);
+    if (!active) return caption + topicFilter(v) + '<p class="empty">' + h(c.noMistakes) + '</p>';
+    const {rows,answers,selection} = active;
+    const blindExam = mode === "exam" && !state.exam.finished;
+    const labels = {current:c.current, good:c.correct, bad:c.wrong, done:c.savedAnswer, idle:c.unanswered};
+    const keys = blindExam ? ["current","done","idle"] : ["current","good","bad","idle"];
+    return caption + topicFilter(v) + progressBar(v,rows,answers) +
+      '<section class="quiz-grid-panel"><h2>' + h(mode === "exam" ? c.inExam : c.inTopic) + '</h2>' +
+      '<div class="quiz-question-grid">' + rows.map((row,i) => {
+        const grade = answers[row.id]?.grade;
+        const state = grade === undefined ? "idle" : blindExam ? "done" : grade ? "good" : "bad";
+        const selected = selection.index === i;
+        const status = selected ? "current" : state;
+        const mark = blindExam ? state === "done" : grade !== undefined;
+        return '<button type="button" class="quiz-grid-number quiz-grid-' + status + '" data-quiz="grid" data-index="' + i +
+          '" aria-pressed="' + selected + '" aria-label="' + h(c.numbered + " " + (i+1) + " · " +
+            (selected ? labels.current + " · " : "") + labels[state]) + '">' + (i+1) +
+          (mark ? '<span aria-hidden="true">' + (grade === false && !blindExam ? "×" : "✓") + '</span>' : "") + '</button>';
+      }).join("") + '</div><ul class="quiz-grid-key">' + keys.map(key =>
+        '<li><span class="quiz-grid-' + key + '"></span>' + h(labels[key]) + '</li>').join("") + '</ul></section>' +
+      '<div class="quiz-chooser-actions"><a class="action" href="' + path(bank,mode) + '">' + icon("arrow") +
+      h(c.continue + " " + (selection.index+1)) + '</a>' +
+      (mode === "exam" ? "" : btn(c.resetTopic,"reset",true)) + '</div>';
   }
 
   function examResults(v) {
@@ -220,7 +321,7 @@ const AtlasQuiz = (() => {
 
   function exercise(v) {
     const {c,bank,mode,state} = v;
-    const lead = backLink(path(bank),bank.name) + AtlasStudy.heading(c[mode]);
+    const lead = backLink(path(bank),c[mode] + " · " + bank.name);
     const exam = mode === "exam" ? state.exam : null;
     if (exam?.finished && !exam.reviewing) return lead + examResults(v);
     const active = selectQuestion(v);
@@ -233,39 +334,51 @@ const AtlasQuiz = (() => {
     const rubric = q.type === "essay" && (record.evaluating || scored);
     const showSolution = locked || rubric;
     const submission = q.type === "essay" && !rubric ? c.evaluate : exam ? c.saveNext : c.submit;
+    const topic = '<p class="quiz-topic"><strong>' + h(c.topic) + '</strong> · ' + h(q.topic) + '</p>';
+    const correctLabel = !exam && q.type !== "essay" ? record.attempts === 1 ? c.correctFirst : c.correctSecond : c.correct;
     return lead + (exam?.finished ? '<div class="quiz-bar">' + btn(c.results,"results",true) + '</div>' : "") +
-      filters(v,active) + '<article class="quiz-card"><div class="quiz-context"><span>' +
-      h(c.kind[q.type]) + '</span><span>' + (selection.index+1) + ' / ' + rows.length + '</span></div>' +
-      '<progress value="' + (selection.index+1) + '" max="' + rows.length + '"></progress><p class="quiz-topic">' + h(q.topic) +
-      '</p>' + (q.group ? '<p class="meta">' + h(q.group) + '</p>' : '') + '<h2>' + h(q.question) + '</h2><p class="quiz-guide">' +
+      '<header class="quiz-question-heading"><h1>' + h(c.numbered) + " " + (selection.index+1) + ' / ' + rows.length +
+      '</h1><a class="action secondary" href="' + chooserPath(bank,mode) + '">' + h(c.chooseShort) + '</a></header>' +
+      topic + progressBar(v,rows,active.answers) +
+      '<article class="quiz-card"><div class="quiz-context"><span class="quiz-kind">' + h(c.kind[q.type]) +
+      '</span>' + btn(c.edit,"edit",true) + '</div>' +
+      (q.group ? '<p class="meta">' + h(q.group) + '</p>' : '') + '<h2>' + h(q.question) + '</h2><p class="quiz-guide">' +
       h(q.instruction || c.instructions[q.type]) + '</p>' + prompt(q,value,locked,c) +
       (scored || (!exam && record.attempts) ? '<p class="quiz-feedback ' + (record.grade ? 'good' : 'bad') + '" role="status">' +
-        h(scored ? record.grade ? c.correct : c.wrong : c.tryAgain) + '</p>' : '') +
+        h(scored ? record.grade ? correctLabel : c.wrong : c.tryAgain) + '</p>' : '') +
       (showSolution ? solution(q,c) : '') + (rubric ? evaluation(q,record,c,locked) : '') +
       (q.reading && showSolution ? '<p class="meta">' + h(q.reading) + '</p>' : '') +
       '<p class="quiz-error" data-quiz-error role="status" hidden></p><div class="quiz-bar">' +
-      (locked ? "" : btn(submission,"submit")) + btn(c.edit,"edit",true) + '</div></article>' +
+      (locked ? "" : btn(submission,"submit")) + '</div></article>' +
       '<div class="quiz-bar quiz-pager">' + btn(c.prev,"prev",true,selection.index === 0 ? "disabled" : "") +
-      btn(c.next,"next",true,selection.index === rows.length-1 ? "disabled" : "") +
-      (exam && !exam.finished ? btn(c.finish,"finish") + btn(c.newExam,"new-exam",true) :
-        !exam ? btn(c.reset,"reset",true) : "") + '</div>';
+      btn(c.next,"next",!locked,selection.index === rows.length-1 ? "disabled" : "") +
+      (exam && !exam.finished ? btn(c.finish,"finish") + btn(c.newExam,"new-exam",true) : "") + '</div>';
   }
 
   function paint() {
     if (!view) return;
-    root.innerHTML = view.mode && view.available ? exercise(view) : menu(view);
-    onPage?.(view.bank);
+    root.innerHTML = view.manage ? bankPage(view) : view.mode && view.available ?
+      (view.picker ? questionPicker(view) : exercise(view)) : menu(view);
+    onPage?.(view.bank,view.manage);
   }
 
   async function load(parts,lang) {
     const banks = await data.catalogue(lang);
-    const bank = banks.find(entry => entry.id === parts[0]);
-    const mode = data.modes.includes(parts[1]) ? parts[1] : "";
-    const available = !!bank && (!bank.imported || bank.locale === lang);
-    return {banks,bank,mode,available,lang,c:copy[lang],state:bank && progress(bank.id)};
+    const manage = parts[0] === "bank";
+    let bank = banks.find(entry => entry.id === (manage ? parts[1] || activeBankId : parts[0]));
+    if (manage && !accessibleBank(bank,lang)) bank = banks.find(entry => accessibleBank(entry,lang));
+    const mode = !manage && data.modes.includes(parts[1]) ? parts[1] : "";
+    const available = accessibleBank(bank,lang);
+    return {banks,bank,mode,manage,picker:parts[2] === "questions",available,lang,c:copy[lang],
+      state:bank && progress(bank.id)};
   }
 
   function register(index,banks,lang) {
+    const imported = new Set(banks.filter(bank => bank.imported).map(bank => path(bank)));
+    for (const key of index.pages.keys()) {
+      if (key.startsWith("#/quiz/import-") && !imported.has(key)) index.pages.delete(key);
+    }
+    index.pages.set(bankPath(),{path:bankPath(),title:copy[lang].bankTitle,category:"quiz",mentions:[]});
     for (const bank of banks) {
       const bankPath = path(bank);
       index.pages.set(bankPath,{path:bankPath,
@@ -278,7 +391,12 @@ const AtlasQuiz = (() => {
   function mount(v,onContext) {
     view = v;
     onPage = onContext;
+    if (!v.manage && v.available) rememberBank(v.bank);
     if (v.mode === "exam" && v.available && !v.state.exam) newExam(v);
+    if (v.picker && v.mode === "practice" && v.available && !v.state.view.practice) {
+      v.state.view.practice = {topic:v.bank.questions[0].topicId,index:0};
+      persist();
+    }
     paint();
   }
 
@@ -293,6 +411,7 @@ const AtlasQuiz = (() => {
     active.selection.index = index;
     persist();
     paint();
+    if (view.picker) root.querySelector('[data-index="' + index + '"]')?.focus({preventScroll:true});
     const card = root.querySelector(".quiz-card");
     if (card && card.getBoundingClientRect().top < 70) card.scrollIntoView({block:"start"});
   }
@@ -378,29 +497,43 @@ const AtlasQuiz = (() => {
       btn(view.c.cancel,"close",true) + btn(view.c.confirm,"confirm") + '</div>');
   }
 
-  function importForm(incoming = [], error = "", pending = false) {
-    const {c} = view;
-    modal = {incoming};
-    shell(c.import,'<p class="meta">' + h(c.fileTypes) + '</p>' +
-      (typeof window.AtlasAndroid?.pickQuizBanks === "function" ? btn(c.inputFiles,"pick-files",true) :
-        '<label class="quiz-label">' + h(c.inputFiles) + '<input type="file" id="quiz-files" accept=".json,.csv,.tsv,.txt,.htm,.html" multiple></label>') +
-      (pending || error ? '<p role="status">' + h(error || c.importing) + '</p>' : "") +
-      (incoming.length ? '<h3>' + h(c.importPreview) + '</h3><ul>' + incoming.map(bank =>
-        '<li>' + h((bank.locale === view.lang ? bank.name : bank.locale.toUpperCase()) + " · " +
-          bank.questions.length + " " + c.questions) + '</li>').join("") + '</ul>' + btn(c.importConfirm,"save-banks") : ""));
+  function importForm(form = {files:[], draft:"", incoming:[]}) {
+    const {c,lang} = view;
+    modal = form;
+    const native = typeof window.AtlasAndroid?.pickQuizBanks === "function";
+    const count = form.incoming.reduce((sum, bank) => sum + bank.questions.length, 0);
+    shell(c.importAction,'<div class="quiz-import-sheet">' +
+      (native ? btn(c.inputFiles,"pick-files",true,form.pending ? "disabled" : "") :
+        '<label class="quiz-label quiz-file-picker">' + h(c.inputFiles) +
+          '<input type="file" id="quiz-files" accept=".json,.csv,.tsv,.txt,.htm,.html" multiple></label>') +
+      '<p class="meta">' + h(c.fileTypes) + '</p><label class="quiz-label">' + h(c.paste) +
+      '<textarea id="quiz-paste" rows="4" placeholder="' + h(c.pasteHint) + '">' + h(form.draft) + '</textarea></label>' +
+      (form.files.length ? '<ul class="quiz-import-files">' + form.files.map(file =>
+        '<li>' + icon("file") + h(file.name) + '</li>').join("") + '</ul>' : '') +
+      '<div data-import-preview>' +
+      (form.error || form.pending ? '<p role="status">' + h(form.error || c.importing) + '</p>' : "") +
+      (count ? '<div class="quiz-import-summary"><strong>' + h(c.importPreview) + " · " + count + " " + h(c.questions) +
+        '</strong><ul>' + form.incoming.map(bank =>
+        '<li>' + h(bank.locale === lang ? bank.name : bank.locale.toUpperCase()) + '</li>').join("") + '</ul></div>' : "") +
+      '</div><div class="quiz-bar">' + btn(c.checkImport,"check-import",true,form.pending ? "disabled" : "") +
+      btn(c.importConfirm,"save-banks",false,count ? "" : "disabled") + '</div></div>');
   }
 
-  function preview(files, hadReadError = false) {
-    if (!modal || !dialog.open || !view || !files.length) return;
+  function preview(form, hadReadError = false) {
+    const {lang,c} = view;
+    const files = form.draft.trim() ? [...form.files,{name:"",text:form.draft}] : form.files;
     const incoming = [];
-    let invalid = hadReadError;
+    let invalid = hadReadError || !files.length;
     for (const file of files) {
       try {
         if (file.error) throw new Error("file");
-        incoming.push(...data.candidates(file.text,file.name,view.lang,view.c.all));
+        incoming.push(...data.candidates(file.text,file.name,lang,c.all));
       } catch (_) { invalid = true; }
     }
-    importForm(incoming,invalid ? view.c.importError : "");
+    form.pending = false;
+    form.incoming = incoming;
+    form.error = invalid ? c.importError : "";
+    importForm(form);
   }
 
   window.atlasQuizFile = (token,fileId,name,part,last,error) => {
@@ -414,8 +547,15 @@ const AtlasQuiz = (() => {
     if (last) {
       const files = [...nativeFiles.values()];
       nativeFiles.clear();
-      if (files.length) preview(files,error);
-      else importForm([],error ? view.c.importError : "");
+      delete modal.token;
+      if (files.length) {
+        modal.files = files;
+        preview(modal,error);
+      } else {
+        modal.pending = false;
+        modal.error = error ? view.c.importError : "";
+        importForm(modal);
+      }
     }
   };
 
@@ -449,7 +589,7 @@ const AtlasQuiz = (() => {
     modal = {q};
     const value = q.type === "gap" ? q.answer.map(aliases => aliases.join(" | ")).join("\n") :
       Array.isArray(q.answer) ? q.answer.join(", ") : q.answer;
-    shell(c.edit,'<p class="meta">' + h(c.editHelp) + '</p><form id="quiz-edit" class="quiz-editor">' +
+    shell(q.type === "essay" ? c.editModel : c.edit,'<p class="meta">' + h(c.editHelp) + '</p><form id="quiz-edit" class="quiz-editor">' +
       '<label class="quiz-label">' + h(q.type === "essay" ? c.model : c.key) +
       '<textarea name="answer" rows="' + (q.type === "essay" ? 6 : 3) + '" required maxlength="20000">' +
       h(value) + '</textarea></label>' + (q.type === "essay" ? '<label class="quiz-label">' + h(c.rubric) +
@@ -458,7 +598,8 @@ const AtlasQuiz = (() => {
       '<small>' + h(q.type === "gap" ? c.textHelp : c.letterHelp) + '</small>') +
       '<label class="quiz-label">' + h(c.explanation) + '<textarea name="explanation" rows="3" maxlength="12000">' +
       h(q.explanation) + '</textarea></label><p class="meta">' + h(c.editReset) + '</p>' +
-      '<p data-edit-error role="status" hidden></p><button class="action" type="submit">' + h(c.save) + '</button></form>');
+      '<p data-edit-error role="status" hidden></p><div class="quiz-bar">' + btn(c.cancel,"close",true) +
+      '<button class="action" type="submit">' + h(c.save) + '</button></div></form>');
   }
 
   function reset(v) {
@@ -486,13 +627,36 @@ const AtlasQuiz = (() => {
     paint();
   }
 
+  async function remove(v,bank) {
+    try {
+      await data.removeBank(bank.id);
+      delete saved[bank.id];
+      persist();
+      v.banks = v.banks.filter(entry => entry.id !== bank.id);
+      if (view !== v) return;
+      if (v.bank?.id === bank.id) {
+        v.bank = v.banks.find(entry => accessibleBank(entry,v.lang));
+        rememberBank(v.bank);
+        location.replace(bankPath(v.bank));
+      } else paint();
+      status(v.c.removed);
+    } catch (_) { status(v.c.saveError); }
+  }
+
   root.addEventListener("click", event => {
     const button = event.target.closest("[data-quiz]");
     if (!view || !button) return;
     const v = view;
     const action = button.dataset.quiz;
-    if (action === "import") { importForm(); return; }
-    if (action === "export") { download(v); return; }
+    if (v.manage) {
+      if (action === "import") importForm();
+      if (action === "export" && v.available) download(v);
+      if (action === "remove-bank") {
+        const bank = v.banks.find(entry => entry.imported && entry.id === button.dataset.bank);
+        if (bank) confirm(bank.name + " · " + v.c.removeHint,() => remove(v,bank));
+      }
+      return;
+    }
     if (action === "all-topics") {
       v.state.view[v.mode] = {topic:"",index:0};
       persist();
@@ -509,6 +673,7 @@ const AtlasQuiz = (() => {
     if (action === "new-exam") { confirm(v.c.newPrompt,() => { newExam(v); paint(); }); return; }
     const active = selectQuestion(v);
     if (!active) return;
+    if (action === "grid") jump(active,Number(button.dataset.index));
     if (action === "choose") choose(active,button.dataset.option);
     if (action === "clear") { remember(active,[]); paint(); }
     if (action === "submit") score(v,active);
@@ -519,16 +684,25 @@ const AtlasQuiz = (() => {
   });
 
   function change(event) {
-    const active = view && selectQuestion(view);
     const node = event.target;
-    if (!active) return;
-    if (node.matches("[data-question-select]")) jump(active,Number(node.value));
+    if (!view) return;
+    if (node.matches("[data-bank-select]")) {
+      const bank = view.banks.find(entry => entry.id === node.value);
+      if (accessibleBank(bank,view.lang)) {
+        rememberBank(bank);
+        location.replace(bankPath(bank));
+      }
+      return;
+    }
     if (node.matches("[data-topic-select]")) {
-      active.selection.topic = node.value;
-      active.selection.index = 0;
+      view.state.view[view.mode] = {topic:node.value,index:0};
       persist();
       paint();
+      root.querySelector("[data-topic-select]")?.focus({preventScroll:true});
+      return;
     }
+    const active = selectQuestion(view);
+    if (!active) return;
     if (node.matches("[data-pair], [data-gap]")) {
       const next = active.value.slice();
       next[Number(node.dataset.pair ?? node.dataset.gap)] = node.value;
@@ -560,11 +734,14 @@ const AtlasQuiz = (() => {
     if (action === "close") close();
     if (action === "confirm") { const accept = modal.accept; close(); accept(); }
     if (action === "pick-files") {
-      importForm([], "", true);
       modal.token = [...crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2,"0")).join("");
-      dialog.querySelector('[data-quiz="pick-files"]').disabled = true;
+      modal.pending = true;
+      modal.error = "";
+      modal.incoming = [];
+      importForm(modal);
       window.AtlasAndroid.pickQuizBanks(modal.token);
     }
+    if (action === "check-import") preview(modal);
     if (action === "save-banks") {
       const {incoming} = modal;
       const previous = modal;
@@ -575,10 +752,13 @@ const AtlasQuiz = (() => {
         v.banks.push(...added);
         if (view !== v || modal !== previous) return;
         close();
-        if (added.length === 1 && added[0].locale === v.lang) location.hash = path(added[0]);
-        else paint();
+        const active = added.find(bank => bank.locale === v.lang);
+        if (active) {
+          rememberBank(active);
+          location.replace(bankPath(active));
+        } else paint();
         status(v.c.saved);
-      } catch (_) { if (view === v && modal === previous) importForm(incoming,v.c.saveError); }
+      } catch (_) { if (view === v && modal === previous) importForm({...modal,error:v.c.saveError}); }
     }
   });
 
@@ -586,15 +766,29 @@ const AtlasQuiz = (() => {
     if (!event.target.matches("#quiz-files") || !view) return;
     const files = [...event.target.files];
     if (!files.length) return;
-    importForm([], "", true);
     const pending = modal;
+    pending.pending = true;
+    pending.incoming = [];
+    pending.error = "";
+    importForm(pending);
     const results = await Promise.all(files.map(async file => {
       try {
         if (file.size > data.maxBytes) throw new Error("size");
         return {name:file.name,text:await file.text()};
       } catch (_) { return {name:file.name,error:true}; }
     }));
-    if (modal === pending) preview(results);
+    if (modal === pending) {
+      pending.files = results;
+      preview(pending);
+    }
+  });
+
+  dialog.addEventListener("input",event => {
+    if (event.target.id !== "quiz-paste" || !modal) return;
+    modal.draft = event.target.value;
+    modal.incoming = [];
+    if (!modal.pending) dialog.querySelector("[data-import-preview]").replaceChildren();
+    dialog.querySelector('[data-quiz="save-banks"]').disabled = true;
   });
 
   dialog.addEventListener("submit",async event => {

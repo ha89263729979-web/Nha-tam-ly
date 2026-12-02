@@ -314,6 +314,22 @@ const AtlasQuizData = (() => {
     return added;
   }
 
+  async function removeBank(id) {
+    if (!banks.has(id)) return;
+    const prefix = id + "/";
+    const keys = [...edits.keys()].filter(key => key.startsWith(prefix));
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(["banks", "edits"], "readwrite");
+      tx.objectStore("banks").delete(id);
+      const store = tx.objectStore("edits");
+      for (const key of keys) store.delete(key);
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+    });
+    banks.delete(id);
+    for (const key of keys) edits.delete(key);
+  }
+
   function bundle(bank,lang) {
     return {version:1, locale:lang, subjects:[{name:bank.name, questions:bank.questions.map(raw => {
       const {id, topicId, answerText, ...data} = question(bank,raw,lang);
@@ -322,5 +338,5 @@ const AtlasQuizData = (() => {
   }
 
   return {modes, letters, maxBytes, catalogue, question, saveEdit, answerValue, validKey,
-    correct, ready, byTopic, exam, candidates, addBanks, bundle};
+    correct, ready, byTopic, exam, candidates, addBanks, removeBank, bundle};
 })();

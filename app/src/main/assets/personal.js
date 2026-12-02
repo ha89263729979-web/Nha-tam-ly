@@ -81,7 +81,12 @@ const AtlasPersonal = (() => {
             Array.isArray(saved.documents) && saved.documents.every(doc =>
               recordWithStrings(doc, ["id", "path", "title", "resource"]) && ["pdf", "link"].includes(doc.kind)) &&
             typeof saved.recent === "string") {
-          return saved;
+          const canonical = AtlasStudy.canonicalPath;
+          // Personal records from 1.4.1 follow the social-learning branch into behaviorism.
+          return {...saved, favorites:[...new Set(saved.favorites.map(canonical))],
+            notes:saved.notes.map(note => ({...note,path:canonical(note.path)})),
+            documents:saved.documents.map(doc => ({...doc,path:canonical(doc.path)})),
+            recent:canonical(saved.recent)};
         }
         storageReady = false;
       }

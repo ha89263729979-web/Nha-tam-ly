@@ -35,6 +35,36 @@
           "ru": "Г. Айзенк и С. Айзенк."
         }
       ]
+    },
+    {
+      "path": "self-report/emotion/rotter-locus",
+      "authors": [
+        {
+          "id": "rotter",
+          "vi": "Julian B. Rotter",
+          "ru": "Джулиан Б. Роттер"
+        }
+      ]
+    },
+    {
+      "path": "self-report/emotion/control-localization",
+      "authors": [
+        {
+          "id": "rotter",
+          "vi": "hướng tiếp cận của Rotter",
+          "ru": "традиции Роттера"
+        }
+      ]
+    },
+    {
+      "path": "projective/choice-completion/rotter-willerman",
+      "authors": [
+        {
+          "id": "rotter",
+          "vi": "Rotter–Willerman",
+          "ru": "Роттера–Виллермана"
+        }
+      ]
     }
   ],
   "identities": [
@@ -84,9 +114,14 @@
       "path": "#/person/thorndike",
       "authors": [
         {
+          "id": "guthrie",
+          "vi": "Guthrie",
+          "ru": "Гатри"
+        },
+        {
           "id": "skinner",
-          "vi": "óa thao tác của Skinner và ảnh hưởng đến",
-          "ru": "обусловливания Скиннера и повлиял на педа"
+          "vi": "Skinner",
+          "ru": "Скиннер"
         }
       ]
     },
@@ -95,8 +130,18 @@
       "authors": [
         {
           "id": "watson",
-          "vi": "Watson vận dụng nguyên l",
-          "ru": "Уотсон применял принципы"
+          "vi": "Watson",
+          "ru": "Уотсон"
+        },
+        {
+          "id": "rayner",
+          "vi": "Rayner",
+          "ru": "Рейнер"
+        },
+        {
+          "id": "rescorla",
+          "vi": "Rescorla",
+          "ru": "Рескорла"
         }
       ]
     },
@@ -105,13 +150,28 @@
       "authors": [
         {
           "id": "pavlov",
-          "vi": "ó điều kiện của Pavlov cung cấp một cách",
-          "ru": "Уотсона. Работы Павлова об условных рефле"
+          "vi": "Pavlov",
+          "ru": "Павлова"
+        },
+        {
+          "id": "rayner",
+          "vi": "Rayner",
+          "ru": "Рейнер"
+        },
+        {
+          "id": "jones",
+          "vi": "Jones",
+          "ru": "Джонса"
+        },
+        {
+          "id": "tolman",
+          "vi": "Tolman",
+          "ru": "Толмена"
         },
         {
           "id": "skinner",
-          "vi": "uận tại Hoa Kỳ. Skinner sau đó phát triển",
-          "ru": "о бихевиоризма. Скиннер позднее развил пр"
+          "vi": "Skinner",
+          "ru": "Скиннер"
         }
       ]
     },
@@ -119,14 +179,24 @@
       "path": "#/person/skinner",
       "authors": [
         {
-          "id": "thorndike",
-          "vi": "Thorndike đặt nền móng cho",
-          "ru": "Торндайк заложил основы ис"
+          "id": "pavlov",
+          "vi": "Pavlov",
+          "ru": "Павлова"
         },
         {
-          "id": "watson",
-          "vi": "trò của hệ quả. Watson củng cố vị thế củ",
-          "ru": "ли последствий. Уотсон укрепил статус об"
+          "id": "thorndike",
+          "vi": "Thorndike",
+          "ru": "Торндайка"
+        },
+        {
+          "id": "ferster",
+          "vi": "Ferster",
+          "ru": "Ферстером"
+        },
+        {
+          "id": "herrnstein",
+          "vi": "Herrnstein",
+          "ru": "Хернстайна"
         }
       ]
     },
@@ -502,6 +572,246 @@
           "id": "erikson",
           "vi": "lkonin, Piaget, Erikson.",
           "ru": "льконин, Пиаже, Эриксон."
+        }
+      ]
+    },
+    {
+      "path": "#/person/seligman",
+      "authors": [
+        {
+          "id": "maier",
+          "vi": "Maier",
+          "ru": "Майером"
+        }
+      ]
+    },
+    {
+      "path": "#/person/rayner",
+      "authors": [
+        {
+          "id": "watson",
+          "vi": "Watson",
+          "ru": "Уотсона"
+        }
+      ]
+    },
+    {
+      "path": "#/person/jones",
+      "authors": [
+        {
+          "id": "watson",
+          "vi": "Watson",
+          "ru": "Уотсона"
+        },
+        {
+          "id": "wolpe",
+          "vi": "Wolpe",
+          "ru": "Вольпе"
+        }
+      ]
+    },
+    {
+      "path": "#/person/guthrie",
+      "authors": [
+        {
+          "id": "thorndike",
+          "vi": "Thorndike",
+          "ru": "Торндайком"
+        }
+      ]
+    },
+    {
+      "path": "#/person/hull",
+      "authors": [
+        {
+          "id": "pavlov",
+          "vi": "Pavlov",
+          "ru": "Павлова"
+        },
+        {
+          "id": "thorndike",
+          "vi": "Thorndike",
+          "ru": "Торндайка"
+        }
+      ]
+    },
+    {
+      "path": "#/person/mowrer",
+      "authors": [
+        {
+          "id": "sidman",
+          "vi": "Sidman",
+          "ru": "Сидмана"
+        }
+      ]
+    },
+    {
+      "path": "#/person/ferster",
+      "authors": [
+        {
+          "id": "skinner",
+          "vi": "Skinner",
+          "ru": "Скиннером"
+        },
+        {
+          "id": "jacobson",
+          "vi": "Jacobson",
+          "ru": "Якобсона"
+        }
+      ]
+    },
+    {
+      "path": "#/person/herrnstein",
+      "authors": [
+        {
+          "id": "skinner",
+          "vi": "Skinner",
+          "ru": "Скиннера"
+        },
+        {
+          "id": "ferster",
+          "vi": "Ferster",
+          "ru": "Ферстера"
+        }
+      ]
+    },
+    {
+      "path": "#/person/wolpe",
+      "authors": [
+        {
+          "id": "pavlov",
+          "vi": "Pavlov",
+          "ru": "Павлова"
+        },
+        {
+          "id": "jones",
+          "vi": "Jones",
+          "ru": "Джонс"
+        }
+      ]
+    },
+    {
+      "path": "#/person/jacobson",
+      "authors": [
+        {
+          "id": "ferster",
+          "vi": "Ferster",
+          "ru": "Ферстера"
+        },
+        {
+          "id": "beck",
+          "vi": "Beck",
+          "ru": "Бека"
+        }
+      ]
+    },
+    {
+      "path": "#/person/rescorla",
+      "authors": [
+        {
+          "id": "pavlov",
+          "vi": "Pavlov",
+          "ru": "Павлов"
+        },
+        {
+          "id": "tolman",
+          "vi": "Tolman",
+          "ru": "Толмен"
+        }
+      ]
+    },
+    {
+      "path": "#/person/maier",
+      "authors": [
+        {
+          "id": "seligman",
+          "vi": "Seligman",
+          "ru": "Селигманом"
+        }
+      ]
+    },
+    {
+      "path": "#/person/baer",
+      "authors": [
+        {
+          "id": "skinner",
+          "vi": "Skinner",
+          "ru": "Скиннера"
+        },
+        {
+          "id": "wolf",
+          "vi": "Wolf",
+          "ru": "Вулфом"
+        },
+        {
+          "id": "risley",
+          "vi": "Risley",
+          "ru": "Рисли"
+        }
+      ]
+    },
+    {
+      "path": "#/person/wolf",
+      "authors": [
+        {
+          "id": "skinner",
+          "vi": "Skinner",
+          "ru": "Скиннер"
+        },
+        {
+          "id": "baer",
+          "vi": "Baer",
+          "ru": "Бэром"
+        },
+        {
+          "id": "risley",
+          "vi": "Risley",
+          "ru": "Рисли"
+        }
+      ]
+    },
+    {
+      "path": "#/person/risley",
+      "authors": [
+        {
+          "id": "baer",
+          "vi": "Baer",
+          "ru": "Бэра"
+        },
+        {
+          "id": "wolf",
+          "vi": "Wolf",
+          "ru": "Вулфа"
+        }
+      ]
+    },
+    {
+      "path": "#/person/ellis",
+      "authors": [
+        {
+          "id": "beck",
+          "vi": "Beck",
+          "ru": "Бека"
+        },
+        {
+          "id": "adler",
+          "vi": "Adler",
+          "ru": "Адлера"
+        }
+      ]
+    },
+    {
+      "path": "#/person/hayes",
+      "authors": [
+        {
+          "id": "skinner",
+          "vi": "Skinner",
+          "ru": "Скиннер"
+        },
+        {
+          "id": "sidman",
+          "vi": "Sidman",
+          "ru": "Сидмана"
         }
       ]
     }

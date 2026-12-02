@@ -166,5 +166,10 @@ const AtlasStudy = (() => {
         '</div></details>').join("") + '</section>';
   }
 
-  return {copy, paths, navigation, labels, categoryIcon, icon, linkRow, heading, home, future, knowledge, connectKnowledge, related};
+  function canonicalPath(path) {
+    return path === "#/school/social-learning" ? "#/school/behaviorism/social-learning" : path;
+  }
+
+  return {copy, paths, navigation, labels, categoryIcon, icon, linkRow, heading, home, future, knowledge, connectKnowledge,
+    related, canonicalPath};
 })();
