@@ -1,6 +1,6 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.1** mở mục **Trắc nghiệm** trên thanh dưới với 1.730 câu thuộc 48 chủ đề.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.2** cập nhật mục **Trắc nghiệm** và hồ sơ các nhánh của tâm lý học hành vi. Ứng dụng có 1.730 câu hỏi thuộc 48 chủ đề trong bốn môn.
 
 | Môn | Số câu |
 |---|---:|
@@ -9,11 +9,13 @@
 | Tâm lý học pháp lý | 500 |
 | Tâm lý học stress | 420 |
 
-Trong **Trắc nghiệm**, chọn môn rồi chọn **Luyện tập**, **Thi thử** hoặc **Ôn câu sai**. Nút **VI / RU** giữ môn, câu đang mở và tiến độ khi chuyển ngôn ngữ. Có thể làm câu chọn đáp án, ghép cặp, sắp xếp, điền khuyết và tự luận có tiêu chí tự đánh giá. Mỗi môn lưu tiến độ riêng trên thiết bị.
+Trong **Trắc nghiệm**, chọn môn rồi chọn **Luyện tập**, **Thi thử** hoặc **Ôn câu sai**. Mở **Chọn câu** để lọc theo **Chủ đề** hoặc **Тема** và xem trạng thái từng câu. Khi thi thử, lưới hiển thị câu đã lưu, còn kết quả được công bố sau khi nộp bài. Nút **VI / RU** giữ môn, câu đang mở và tiến độ với bốn bộ có sẵn. Mỗi môn lưu tiến độ riêng trên thiết bị.
 
-- **Nhập bộ đề** đọc định dạng JSON v1, bảng CSV/TSV/TXT hoặc HTML có khối JSON `question-bank`. Xem trước các bộ đề hợp lệ rồi lưu. Tệp đã nhập hiển thị ở ngôn ngữ khai báo trong tệp hoặc được nhận diện khi nhập.
-- **Xuất bộ đề** lưu JSON của môn đang mở bằng ngôn ngữ đang chọn, gồm các chỉnh sửa đã lưu. Có thể nhập lại tệp đó hoặc dùng trong ứng dụng tương thích.
-- **Sửa đáp án** cập nhật khóa chấm, câu trả lời mẫu, giải thích hoặc tiêu chí tự đánh giá tùy dạng câu. Khóa chấm theo chữ cái của câu khách quan dùng chung cho hai ngôn ngữ. Nội dung chữ được lưu theo ngôn ngữ đang sửa.
+- Trong **Ngân hàng câu hỏi**, dùng **Nhập câu hỏi** để chọn tệp JSON v1, bảng CSV/TSV/TXT, HTML có khối JSON `question-bank` hoặc dán bảng từ Excel. Kiểm tra dữ liệu hợp lệ trước khi lưu. Bộ đề đã nhập xuất hiện ở ngôn ngữ khai báo hoặc được nhận diện từ tệp.
+- Chọn bộ đang dùng và bấm **Xuất JSON** để lưu câu hỏi cùng các chỉnh sửa bằng ngôn ngữ đang xem. Có thể nhập lại tệp JSON này. Nút thùng rác của mỗi bộ đã nhập yêu cầu xác nhận, sau đó xóa bộ đề, tiến độ và đáp án đã sửa của bộ đó. Bốn bộ có sẵn luôn có trong danh mục.
+- Trên câu đang làm, **Sửa đáp án** mở khóa chấm hoặc câu trả lời mẫu, cùng giải thích và tiêu chí tự đánh giá theo dạng câu. Khóa chữ cái của câu khách quan dùng chung cho hai ngôn ngữ. Nội dung chữ được lưu theo ngôn ngữ đang sửa.
+
+Trong **Nhà tâm lý học → Tâm lý học hành vi và các hướng phát triển**, chọn một trong mười nhánh theo mốc công bố đại diện rồi chọn tác giả. Có 29 hồ sơ Việt–Nga, 91 mục lý thuyết và 61 mục nghiên cứu hoặc đối chiếu thực nghiệm. Mục nghiên cứu trình bày câu hỏi, đối tượng, thiết kế và phép đo, kết quả, giới hạn và nguồn. Hồ sơ Martin E. P. Seligman cũng mở từ **Tâm lý học tích cực**. Đường dẫn và tài liệu đã gắn ở nhánh **Học tập xã hội** được chuyển sang nhánh tương ứng trong tâm lý học hành vi.
 
 **Kho kiến thức chung → Kiến thức nền tảng → Bài tập vượt qua stress** mở danh sách 14 bài từ tài liệu Okhotnikov. Mỗi bài có tên, hướng dẫn riêng bằng tiếng Việt và tiếng Nga, trang đối chiếu trong PDF và hình minh họa nếu tài liệu có hình. Các mục mẫu trong **Kiến thức nền tảng**, **Thuật ngữ** và **Tài liệu học tập** đã được gỡ. Các trang này hỗ trợ đính kèm tài liệu cá nhân.
 
@@ -29,9 +31,9 @@ Trong **Nhà tâm lý học → Phân tâm học**, chọn một trong tám nhá
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.4.1
+## Biên dịch bản nâng cấp 1.4.2
 
-Giải nén gói mã nguồn. Với kho đã có mã nguồn bản 1.4.0, cập nhật `app/`, `scripts/`, `version.properties` và `README.md` trên nhánh mặc định. Bản **1.4.1** dùng mã phiên bản **10**. Mở **Actions → Signed Android release → Run workflow** và dùng lại khóa ký cùng các secrets hiện có để Android nhận bản mới là bản nâng cấp. Khi workflow thành công, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.1**.
+Giải nén gói mã nguồn. Với kho đã có bản 1.4.1, cập nhật `app/`, `scripts/`, `version.properties` và `README.md` trên nhánh mặc định. Bản **1.4.2** dùng mã phiên bản **11**. Mở **Actions → Signed Android release → Run workflow** và dùng lại khóa ký cùng các secrets hiện có để Android nhận bản mới là bản nâng cấp. Khi workflow thành công, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.2**. Nút cập nhật trong ứng dụng dùng bản phát hành có `TamLyHoc.apk` và `update.json`.
 
 ## Ôn tập, ghi chú và tài liệu
 
@@ -48,7 +50,7 @@ Mở **Kiến thức liên quan** trên trang học liệu để xem từng tác
 | Nội dung | Căn cứ liên kết |
 |---|---|
 | Hồ sơ nhà tâm lý và tác giả can thiệp | ID tác giả thống nhất trong hai danh mục và hai ngôn ngữ. Mỗi trang tác giả dẫn tới danh sách và toàn bộ thẻ kỹ thuật của người đó khi có. |
-| Công cụ chẩn đoán | Tên tác giả hoặc người thích nghi trên tiêu đề hoặc mục thông tin công cụ. Bộ dữ liệu hiện có ghi Vygotsky và Sakharov ở Vygotsky–Sakharov, Hans Eysenck ở MPI và EPI/EPQ. |
+| Công cụ chẩn đoán | Tên tác giả hoặc người thích nghi trên tiêu đề hoặc mục thông tin công cụ. Ví dụ Vygotsky và Sakharov ở Vygotsky–Sakharov, Hans Eysenck ở MPI và EPI/EPQ, Julian B. Rotter ở thang định vị kiểm soát và trắc nghiệm câu chưa hoàn tất Rotter–Willerman. |
 | Tác giả được nhắc trong nội dung | Cụm từ đã đối chiếu trong hai bản Việt và Nga. Chẳng hạn hồ sơ Vygotsky ghi Luria và Sakharov, nên các bài của họ có thể dẫn tới hồ sơ này. |
 
 Bộ đối chiếu nằm trong `app/src/main/assets/data/author-attributions.json`. Thêm `tools` bằng đường dẫn mục/nhóm/công cụ và `mentions` bằng đường dẫn trang đầy đủ. Mỗi tác giả trong những mục này có `id` cùng một cụm từ nguyên văn ở bản `vi` và `ru`. Dùng `identities` để khai báo tên song ngữ của người chưa có hồ sơ riêng hoặc trang tác giả can thiệp. Trình kiểm tra xác minh ID, đường dẫn và đoạn đối chiếu trong cả hai bộ dữ liệu.
@@ -59,24 +61,30 @@ Bộ đối chiếu nằm trong `app/src/main/assets/data/author-attributions.js
 |---|---|---|---|
 | Alfred Adler | Hồ sơ riêng | — | 6 |
 | Albert Bandura | Hồ sơ riêng | — | 3 |
+| Aaron T. Beck | Hồ sơ riêng | — | 23 |
+| Albert Ellis | Hồ sơ riêng | — | 8 |
 | Erik H. Erikson | Hồ sơ riêng | — | 3 |
 | Hans Eysenck | — | Bảng hỏi nhân cách Maudsley (MPI), Bảng hỏi nhân cách Eysenck (EPI và EPQ) | 2 |
 | Sigmund Freud | Hồ sơ riêng | — | 6 |
 | Anna Freud | Hồ sơ riêng | — | 3 |
+| Steven C. Hayes | Hồ sơ riêng | — | 9 |
 | Carl Gustav Jung | Hồ sơ riêng | — | 3 |
 | Melanie Klein | Hồ sơ riêng | — | 2 |
 | Heinz Kohut | Hồ sơ riêng | — | 2 |
+| Marsha M. Linehan | Hồ sơ riêng | — | 57 |
 | Alexander R. Luria | Trong hồ sơ Vygotsky | — | 3 |
 | Abraham H. Maslow | Hồ sơ riêng | — | 2 |
 | Ivan P. Pavlov | Hồ sơ riêng | — | 3 |
 | Jean Piaget | Hồ sơ riêng | — | 3 |
 | Carl R. Rogers | Hồ sơ riêng | — | 4 |
+| Julian B. Rotter | Hồ sơ riêng | Thang định vị kiểm soát, SLK, câu chưa hoàn tất Rotter–Willerman | — |
 | Leonid S. Sakharov | Trong hồ sơ Vygotsky | Trắc nghiệm Vygotsky–Sakharov | — |
 | B. F. Skinner | Hồ sơ riêng | — | 6 |
 | Edward L. Thorndike | Hồ sơ riêng | — | 2 |
 | Lev S. Vygotsky | Hồ sơ riêng | Trắc nghiệm Vygotsky–Sakharov | 3 |
 | John B. Watson | Hồ sơ riêng | — | 2 |
 | Donald W. Winnicott | Hồ sơ riêng | — | 3 |
+| Joseph Wolpe | Hồ sơ riêng | — | 3 |
 
 Ứng dụng cũng liệt kê các trang có tên tác giả trong nội dung đã đối chiếu, như bảng trường phái và phần nghiên cứu hoặc ảnh hưởng trong hồ sơ.
 

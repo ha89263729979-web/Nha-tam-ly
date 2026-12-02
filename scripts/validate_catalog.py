@@ -64,9 +64,17 @@ def table_shape(rows):
     return len(rows), width
 
 
+def check_figure(figure):
+    if figure:
+        nonempty(("kind", "caption", "image"), figure, "study figure")
+        check_asset(figure["image"])
+        check_credit(figure.get("credit"))
+
+
 def check_record(record, person_id):
     nonempty(("title",), record, person_id)
     check_sources(record["sources"], allow_print_references=True)
+    check_figure(record.get("figure"))
     require(isinstance(record["blocks"], list) and record["blocks"], f"No content for {person_id}")
     for block in record["blocks"]:
         if set(block) == {"table"}:
@@ -88,11 +96,12 @@ def validate(locale):
     require(book["schema"] == 1 and book["locale"] == locale, f"Wrong schema or locale {locale}")
     schools = indexed(book["schools"])
     people = indexed(book["people"])
-    members = []
+    members = set()
     for key, school in schools.items():
         nonempty(("period", "title", "description"), school, key)
         require(bool(school["people"]), f"Empty school {key}")
-        members.extend(school["people"])
+        require(len(school["people"]) == len(set(school["people"])), f"Duplicate member in {key}")
+        members.update(school["people"])
         if "branches" in school:
             branches = indexed(school["branches"])
             branch_members = []
@@ -105,7 +114,7 @@ def validate(locale):
                 branch_members.extend(branch["people"])
             require(start_years == sorted(start_years), f"Branch dates must be chronological for {key}")
             require(branch_members == school["people"], f"Branches must partition the school roster in order for {key}")
-    require(len(members) == len(set(members)) and set(members) == set(people), "Every person must belong to one school")
+    require(members == set(people), "School rosters must cover all known profiles")
     check_sources(book["timelineSources"])
     for key, person in people.items():
         nonempty(("name", "shortName", "years", "country", "schoolNote", "bio", "research"), person, key)
@@ -121,11 +130,7 @@ def validate(locale):
         else:
             study = person["study"]
             nonempty(("title", "method", "result"), study, key)
-            if study.get("figure"):
-                figure = study["figure"]
-                nonempty(("kind", "caption", "image"), figure, key)
-                check_asset(figure["image"])
-                check_credit(figure.get("credit"))
+            check_figure(study.get("figure"))
         require(bool(person["theories"]), f"No theory entries for {key}")
         for topic in person["theories"]:
             if "blocks" in topic:
