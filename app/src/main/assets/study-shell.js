@@ -8,10 +8,9 @@ const AtlasStudy = (() => {
       people: "Tác giả và trường phái", diagnosis: "Công cụ và phương pháp",
       interventions: "Kỹ thuật và quy trình", knowledgeDescription: "Chủ đề và thuật ngữ",
       library: "Thư viện", resume: "Đọc tiếp", open: "Mở bài", explore: "Mở thư viện",
-      intro: "Thư viện tâm lý học", search: "Tìm chủ đề hoặc thuật ngữ",
+      intro: "Thư viện tâm lý học", search: "Tìm bài tập",
       foundation: "Kiến thức nền tảng", terms: "Thuật ngữ", references: "Tài liệu học tập",
-      foundationNote: "Các khái niệm và dạng hoạt động", termsNote: "Các bảng tra cứu theo chủ đề",
-      referencesNote: "Nguồn đọc và tài liệu đối chiếu",
+      foundationNote: "Bài tập vượt qua stress",
       future: "Tính năng sẽ được cập nhật trong phiên bản sau.",
       related: "Kiến thức liên quan", author: "Tất cả kỹ thuật của tác giả",
     },
@@ -22,26 +21,17 @@ const AtlasStudy = (() => {
       interventions: "Техники и процедуры", knowledgeDescription: "Темы и термины",
       tileTitles: {diagnosis:"Диагностика", interventions:"Интервенции"},
       library: "Библиотека", resume: "Продолжить чтение", open: "Открыть", explore: "Открыть библиотеку",
-      intro: "Библиотека психологии", search: "Поиск темы или термина",
+      intro: "Библиотека психологии", search: "Поиск упражнений",
       foundation: "Основы психологии", terms: "Термины", references: "Учебные материалы",
-      foundationNote: "Понятия и виды деятельности", termsNote: "Справочные таблицы по темам",
-      referencesNote: "Источники и литература для чтения",
+      foundationNote: "Упражнения для преодоления стресса",
       future: "Этот раздел появится в одном из следующих обновлений.",
       related: "Связанные материалы", author: "Все техники автора",
     },
   };
 
-  const paths = {
-    foundation: [
-      "#/people", "#/diagnosis/collection", "#/interventions/components", "#/interventions/professional-activities",
-    ],
-    terms: [
-      "#/diagnosis/classifications", "#/diagnosis/projective-techniques", "#/interventions/approaches",
-    ],
-    references: ["#/interventions/sources"],
-  };
+  const paths = {foundation:["#/knowledge/foundation/stress-exercises"], terms:[], references:[]};
   const nav = ["quiz", "exam", "home", "personal", "ai-client"];
-  const upcoming = new Set(["quiz", "exam", "ai-client"]);
+  const upcoming = new Set(["exam", "ai-client"]);
   const symbols = {
     book: '<path d="M3 5.5c2.9-1 6-.6 9 1.3v13c-3-1.9-6.1-2.2-9-1.3zm18 0c-2.9-1-6-.6-9 1.3v13c3-1.9 6.1-2.2 9-1.3z"/>',
     home: '<path d="m3.3 10.1 8.7-7.3 8.7 7.3V20a.9.9 0 0 1-.9.9H4.2a.9.9 0 0 1-.9-.9zM9.3 20.9v-6.5h5.4v6.5"/>',
@@ -134,7 +124,7 @@ const AtlasStudy = (() => {
       return backLink("#/knowledge", c.knowledge) + heading(c[group]) +
         '<div class="study-list">' + paths[group].map(path => {
           const page = index.pages.get(path);
-          return linkRow(path, page.title, index.categories[page.category], categoryIcon(page.category));
+          return linkRow(path, page.title, "", "book");
         }).join("") + '</div>';
     }
     const rows = Object.keys(paths).map(key =>
@@ -151,7 +141,7 @@ const AtlasStudy = (() => {
     if (!input) return;
     const groups = screen.querySelector("#knowledge-groups");
     const results = screen.querySelector("#knowledge-results");
-    const entries = Array.from(new Set(Object.values(paths).flat()), path => index.pages.get(path));
+    const entries = [...index.pages.values()].filter(page => page.path.startsWith(AtlasStress.path));
     input.addEventListener("input", () => {
       const words = filterValue(input.value).split(/\s+/).filter(Boolean);
       groups.hidden = words.length > 0;

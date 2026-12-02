@@ -1,12 +1,12 @@
 "use strict";
 
 const AtlasCatalog = (() => {
-  function build(people, diagnosis, interventions, attributionPack, language, m) {
+  function build(people, diagnosis, interventions, attributionPack, stress, language, m) {
     const pages = new Map();
     const authors = new Map();
     const names = new Map(attributionPack.identities.map(author => [author.id, author[language]]));
     const mentions = new Map(attributionPack.mentions.map(page => [page.path, page.authors.map(author => author.id)]));
-    const categories = AtlasStudy.labels(language, m);
+    const categories = {...AtlasStudy.labels(language, m), quiz:AtlasStudy.copy[language].quiz};
     const attribution = new Map(attributionPack.tools.map(tool => [
       "#/diagnosis/" + tool.path, tool.authors.map(author => author.id),
     ]));
@@ -84,6 +84,8 @@ const AtlasCatalog = (() => {
     const ui = AtlasStudy.copy[language];
     add("#/knowledge", ui.knowledge, "knowledge");
     for (const key of Object.keys(AtlasStudy.paths)) add("#/knowledge/" + key, ui[key], "knowledge");
+    AtlasStress.register(stress, add);
+    add("#/quiz", ui.quiz, "quiz");
     add("#/home", ui.home, "home");
     add("#/personal", ui.personal, "personal");
 

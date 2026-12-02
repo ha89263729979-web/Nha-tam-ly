@@ -7,11 +7,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="quiz.css">
   <script src="diagnosis.js" defer></script>
   <script src="interventions.js" defer></script>
   <script src="study-shell.js" defer></script>
+  <script src="stress-exercises.js" defer></script>
   <script src="catalog-index.js" defer></script>
   <script src="personal.js" defer></script>
+  <script src="quiz-data.js" defer></script>
+  <script src="quiz.js" defer></script>
   <script src="atlas.js" defer></script>
   <title>Tâm lý học</title>
 </head>
@@ -40,6 +44,8 @@
   <button class="quick-note" id="quick-note" type="button" data-personal="new-note" aria-label="Ghi chú nhanh" disabled></button>
   <p class="personal-status" id="personal-status" role="status" hidden></p>
   <dialog class="personal-sheet" id="personal-dialog" aria-labelledby="personal-dialog-title"></dialog>
+  <p class="personal-status" id="quiz-status" role="status" hidden></p>
+  <dialog id="quiz-dialog" class="personal-sheet" aria-labelledby="quiz-dialog-title"></dialog>
   <dialog id="release-dialog" aria-labelledby="release-title"></dialog>
   <noscript>Ứng dụng cần JavaScript để mở hồ sơ học tập.</noscript>
 </body>

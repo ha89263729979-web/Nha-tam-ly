@@ -1,0 +1,84 @@
+.quiz-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 4vw, 28px);
+  margin: 14px 0;
+  scroll-margin-top: 85px;
+  overflow-wrap: anywhere;
+}
+.quiz-context, .quiz-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.quiz-context { justify-content: space-between; font-size: .81rem; color: var(--forest); font-weight: 700; }
+.quiz-bar { margin: 12px 0; }
+.quiz-bar .action { min-height: 42px; }
+.quiz-card h2 { font-size: clamp(1.13rem, 3.65vw, 1.48rem); line-height: 1.45; margin: 10px 0 7px; }
+.quiz-card progress, .quiz-progress progress { display: block; width: 100%; height: 7px; margin: 8px 0 14px; border: 0; accent-color: var(--green); }
+.quiz-topic { color: var(--green); font-size: .85rem; font-weight: 700; margin: 12px 0 2px; }
+.quiz-guide, .quiz-order, .quiz-progress { color: var(--muted); font-size: .9rem; }
+.quiz-options, .quiz-inputs { display: grid; gap: 8px; margin: 14px 0; }
+.quiz-option {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.quiz-option span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--pale-green);
+  color: var(--forest);
+  font-weight: 700;
+}
+.quiz-option strong { font-weight: 400; }
+.quiz-option[aria-pressed="true"] { border-color: var(--green); background: var(--pale-green); color: var(--forest); }
+.quiz-option[aria-pressed="true"] span { background: var(--forest); color: var(--paper); }
+.quiz-option:disabled { opacity: 1; }
+.quiz-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.quiz-label { display: grid; gap: 5px; font-size: .88rem; font-weight: 700; min-width: 0; color: var(--forest); }
+.quiz-label select, .quiz-label input:not([type="file"]), .quiz-label textarea {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: normal 1rem/1.45 var(--sans);
+}
+.quiz-label textarea { resize: vertical; }
+.quiz-label small, .quiz-editor small { font-weight: 400; color: var(--muted); }
+.quiz-match-options { padding-left: 1.6rem; }
+.quiz-match-options li { margin: 4px 0; padding-left: 4px; }
+.quiz-solution { margin: 12px 0; border-radius: 12px; padding: 12px 14px; background: var(--pale-green); }
+.quiz-solution h3 { font-size: 1rem; margin: 4px 0; }
+.quiz-solution p, .quiz-solution ul, .quiz-solution ol { margin: 4px 0 8px; }
+.quiz-rubric { display: grid; gap: 12px; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.quiz-rubric legend { padding: 0 5px; font-weight: 700; }
+.quiz-feedback, .quiz-error, [data-edit-error] { font-weight: 700; }
+.quiz-feedback.good { color: var(--green); }
+.quiz-feedback.bad, .quiz-error, [data-edit-error] { color: var(--clay); }
+.quiz-results > strong { display: block; font-size: 2rem; color: var(--forest); }
+.quiz-results dl { display: flex; flex-wrap: wrap; gap: 12px; }
+.quiz-results dl div { flex: 1 1 110px; background: var(--pale-green); border-radius: 12px; padding: 9px 12px; }
+.quiz-results dd { margin: 2px 0; font-size: 1.2rem; font-weight: 700; }
+.quiz-editor { display: grid; gap: 12px; }
+#quiz-dialog { overflow-wrap: anywhere; }
+.stress-reading { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); padding: clamp(16px, 4.5vw, 32px); }
+.stress-reading p { margin: .65rem 0; line-height: 1.68; }
+.stress-reading h2 { margin: 1.25rem 0 .45rem; font-size: 1.13rem; }
+.stress-reading h2:first-child { margin-top: 0; }
+.stress-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 10px; margin: 16px 0; }
+.stress-figures figure { margin: 0; text-align: center; }
+.stress-figures img { margin: auto; max-height: 480px; object-fit: contain; }
+.stress-figures figcaption { margin-top: 5px; color: var(--muted); font-size: .85rem; }
+.stress-source { color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; }
