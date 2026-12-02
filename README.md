@@ -1,8 +1,23 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.0** có Trang chủ mới, nút ngôi nhà ở giữa thanh dưới và bốn mục thư viện. Ô **Đọc tiếp** mở lại bài gần nhất. **Cá nhân** gồm Ưa thích, Ghi chú và Tài liệu. Trắc nghiệm, Luyện thi và AI-thân chủ hiển thị trạng thái sắp có.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.1** mở mục **Trắc nghiệm** trên thanh dưới với 1.730 câu thuộc 48 chủ đề.
 
-Nút **VI / RU** chuyển ngôn ngữ tại trang đang đọc. Nút **Cập nhật** mở hộp kiểm tra bản phát hành. **Kho kiến thức chung** tập hợp các đường dẫn tới kiến thức nền tảng, bảng thuật ngữ và tài liệu học tập có sẵn.
+| Môn | Số câu |
+|---|---:|
+| Tâm lý học đại cương | 600 |
+| Tâm lý học nhân cách | 210 |
+| Tâm lý học pháp lý | 500 |
+| Tâm lý học stress | 420 |
+
+Trong **Trắc nghiệm**, chọn môn rồi chọn **Luyện tập**, **Thi thử** hoặc **Ôn câu sai**. Nút **VI / RU** giữ môn, câu đang mở và tiến độ khi chuyển ngôn ngữ. Có thể làm câu chọn đáp án, ghép cặp, sắp xếp, điền khuyết và tự luận có tiêu chí tự đánh giá. Mỗi môn lưu tiến độ riêng trên thiết bị.
+
+- **Nhập bộ đề** đọc định dạng JSON v1, bảng CSV/TSV/TXT hoặc HTML có khối JSON `question-bank`. Xem trước các bộ đề hợp lệ rồi lưu. Tệp đã nhập hiển thị ở ngôn ngữ khai báo trong tệp hoặc được nhận diện khi nhập.
+- **Xuất bộ đề** lưu JSON của môn đang mở bằng ngôn ngữ đang chọn, gồm các chỉnh sửa đã lưu. Có thể nhập lại tệp đó hoặc dùng trong ứng dụng tương thích.
+- **Sửa đáp án** cập nhật khóa chấm, câu trả lời mẫu, giải thích hoặc tiêu chí tự đánh giá tùy dạng câu. Khóa chấm theo chữ cái của câu khách quan dùng chung cho hai ngôn ngữ. Nội dung chữ được lưu theo ngôn ngữ đang sửa.
+
+**Kho kiến thức chung → Kiến thức nền tảng → Bài tập vượt qua stress** mở danh sách 14 bài từ tài liệu Okhotnikov. Mỗi bài có tên, hướng dẫn riêng bằng tiếng Việt và tiếng Nga, trang đối chiếu trong PDF và hình minh họa nếu tài liệu có hình. Các mục mẫu trong **Kiến thức nền tảng**, **Thuật ngữ** và **Tài liệu học tập** đã được gỡ. Các trang này hỗ trợ đính kèm tài liệu cá nhân.
+
+Trang chủ có nút ngôi nhà ở giữa thanh dưới và bốn mục thư viện. Ô **Đọc tiếp** mở lại bài gần nhất. **Cá nhân** gồm Ưa thích, Ghi chú và Tài liệu. Nút **Cập nhật** mở hộp kiểm tra bản phát hành.
 
 Bản **1.3.0** bổ sung mục **Can thiệp tâm lý** với 8 hướng, 45 tác giả và 278 mục kỹ thuật, công cụ hoặc quy trình từ hai tuyển tập ôn thi. Vào **Tác giả và các kỹ thuật tâm lý** để chọn hướng, tác giả và thẻ kỹ thuật. **Tra cứu theo tác giả** nhận tên Latin và Kirin. Các mã nguồn như **[29]** mở mục tương ứng trong **Tài liệu và nguồn đối chiếu**.
 
@@ -14,9 +29,9 @@ Trong **Nhà tâm lý học → Phân tâm học**, chọn một trong tám nhá
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.4.0
+## Biên dịch bản nâng cấp 1.4.1
 
-Giải nén gói mã nguồn. Với kho đã có bản 1.3.0, tải `app/`, `scripts/`, `version.properties` và `README.md` lên thư mục gốc của nhánh mặc định. Bản này dùng mã phiên bản **9**. Mở **Actions → Signed Android release → Run workflow**. Dùng lại khóa ký và các secrets của bản đang phát hành để Android nhận bản mới là bản nâng cấp. Khi workflow hoàn tất, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.0**.
+Giải nén gói mã nguồn. Với kho đã có mã nguồn bản 1.4.0, cập nhật `app/`, `scripts/`, `version.properties` và `README.md` trên nhánh mặc định. Bản **1.4.1** dùng mã phiên bản **10**. Mở **Actions → Signed Android release → Run workflow** và dùng lại khóa ký cùng các secrets hiện có để Android nhận bản mới là bản nâng cấp. Khi workflow thành công, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.1**.
 
 ## Ôn tập, ghi chú và tài liệu
 
@@ -100,6 +115,8 @@ Workflow kiểm tra dữ liệu song ngữ, dựng APK, xác minh chữ ký và 
 | Đối chiếu tên tác giả giữa ba mục lớn | **app/src/main/assets/data/author-attributions.json** |
 | Nhập nội dung Chẩn đoán tâm lý | **app/src/main/assets/data/diagnosis-vi.json** và **diagnosis-ru.json** |
 | Nhập nội dung Can thiệp tâm lý | **app/src/main/assets/data/interventions-vi.json** và **interventions-ru.json** |
+| Sửa bộ đề hoặc bổ sung bản dịch | **app/src/main/assets/data/quiz-vi.json** và **quiz-ru.json** |
+| Sửa nội dung bài tập stress | **app/src/main/assets/data/stress-exercises-vi.json** và **stress-exercises-ru.json** |
 | Đổi phiên bản | **version.properties** |
 
 Mỗi hồ sơ có một `id` ổn định như `jung`. Để thêm người, chép cấu trúc của một hồ sơ có sẵn vào mảng `people` trong cả hai tệp ngôn ngữ và đổi id. Với trường phái có nhánh, thêm id vào `schools[].branches[].people` của nhánh và giữ `schools[].people` theo thứ tự của các nhánh. Mỗi nhánh có `id`, `title`, `description`, `period` và `milestone`. Xếp các nhánh theo năm đầu của `period`.
@@ -109,6 +126,10 @@ Trong hồ sơ chi tiết, `theories` và `studies` chứa các mục có `title
 Trong danh mục Chẩn đoán tâm lý, giữ cùng `id` của mục, nhóm và công cụ trong hai tệp ngôn ngữ. Thêm nội dung vào `profile` của công cụ theo các mục `information`, `procedure`, `materials`, `protocol`, `scoring`, `norms` và `report`. Mỗi mục nhận `text` và `examples` dưới dạng danh sách đoạn văn. Có thể thêm `tables` với `title`, `rows` và `caption` tùy chọn. Hàng đầu của `rows` là tiêu đề cột. Mỗi mục trong `figures` có `image`, `alt` và `caption`. Ghi nguồn trong `sources` với URL HTTPS hoặc dùng `null` cho tài liệu in.
 
 Trong phần Can thiệp tâm lý, các thẻ nằm tại `directions[].authors[].groups[].techniques`. Mỗi thẻ có `id`, `title`, `steps`, `application` và `page`. Dùng `stepStart` nếu danh sách bước bắt đầu từ số khác 1. Dùng chung id và thứ tự mục trong hai bản. Giữ id của các mục đã có để các đường dẫn như `#/interventions/authors/psychodynamic/freud/t01` tiếp tục mở đúng thẻ. Thêm tài liệu vào `sources` với id như `ref-51`, trích dẫn trong `citation` và các cặp nhãn–URL HTTPS trong `links`. Ghi `[51]` trong nội dung để dẫn tới tài liệu đó. Trường `searchNames` của tác giả chứa tên dùng để tra cứu.
+
+Trong bộ đề tích hợp, giữ cùng `id`, `topicId`, thứ tự đáp án và loại câu giữa hai ngôn ngữ. Tệp JSON nhập từ ngoài có cấu trúc `{"version":1,"locale":"vi","subjects":[{"name":"Tên môn","questions":[...]}]}`. Mỗi câu có `topic`, `type`, `question`, `answer`. Dùng `options` cho câu có phương án, `left` cho vế trái của câu ghép, và `rubric` cho tiêu chí tự luận. Ở dạng `gap`, số cụm dấu gạch dưới phải bằng số phần tử của đáp án. Mỗi phần tử là một mảng các cách diễn đạt được chấp nhận cho cùng một ô.
+
+Các bài tập stress dùng cùng `id` và `pages` giữa hai ngôn ngữ. Mảng `paragraphs` chứa các đoạn hướng dẫn. Dùng tiền tố `# ` cho tiêu đề nhỏ. Mảng `figures` chứa đường dẫn ảnh, chú thích đã dịch và số trang nguồn.
 
 ~~~bash
 python3 scripts/validate_catalog.py

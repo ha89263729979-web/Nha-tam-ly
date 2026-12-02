@@ -380,3 +380,97 @@ require(vi_interventions == ru_interventions, "Intervention tables or route IDs/
 print(f"Validated {len(vi_interventions[1])} intervention directions, {author_count} authors, "
       f"{technique_count} techniques and {len(vi_interventions[2])} references, two languages.")
 validate_attributions({"vi":vi_people, "ru":ru_people})
+
+
+def validate_quizzes():
+    from string import ascii_uppercase
+
+    kinds = {"single", "two", "multi", "match", "order", "gap", "essay"}
+    banned = re.compile(r"[\u0400-\u052f\u2047\ufffd]")
+    catalogues = {}
+    for locale in ("vi","ru"):
+        raw = (root / f"data/quiz-{locale}.json").read_text(encoding="utf-8")
+        pack = json.loads(raw)
+        require(pack["version"] == 1 and pack["locale"] == locale, "Invalid quiz pack")
+        if locale == "vi":
+            require(not banned.search(raw), "Unexpected alphabet or unresolved character in Vietnamese quiz bank")
+        catalogues[locale] = indexed(pack["subjects"])
+        for bank_id, bank in catalogues[locale].items():
+            nonempty(("name",),bank,bank_id)
+            questions = bank["questions"]
+            require(questions and {q["type"] for q in questions} <= kinds, f"Invalid question formats: {bank_id}")
+            topic_names = {}
+            for i, q in enumerate(questions,start=1):
+                where = f"{locale}/{bank_id}/{i}"
+                kind, answer = q["type"], q["answer"]
+                require(q["id"] == i and slug.fullmatch(q["topicId"]), f"Invalid question IDs: {where}")
+                nonempty(("topic","question"),q,where)
+                require(topic_names.setdefault(q["topicId"],q["topic"]) == q["topic"], f"Inconsistent topic title: {where}")
+                if kind == "essay":
+                    nonempty(("answer",),q,where)
+                    require(q["rubric"] and all(item.strip() for item in q["rubric"]), f"Missing essay criteria: {where}")
+                elif kind == "gap":
+                    blanks = re.findall(r"_{2,}|\{\{\s*\}\}",q["question"])
+                    require(blanks and len(blanks) == len(answer), f"Gap count differs: {where}")
+                    require(all(aliases and all(value.strip() for value in aliases) for aliases in answer),
+                            f"Empty gap answer: {where}")
+                else:
+                    options = q["options"]
+                    letters = [answer] if kind == "single" else answer
+                    require(2 <= len(options) <= len(ascii_uppercase) and all(options), f"Invalid options: {where}")
+                    require(letters and len(set(letters)) == len(letters) and
+                            all(key in ascii_uppercase[:len(options)] and len(key) == 1 for key in letters),
+                            f"Invalid scoring key: {where}")
+                    sizes = {"single":1,"two":2,"match":len(q.get("left",[])),"order":len(options)}
+                    require(kind == "multi" or len(letters) == sizes[kind], f"Wrong scoring key length: {where}")
+                    if kind == "match":
+                        require(all(q["left"]), f"Missing left-side item: {where}")
+    require(catalogues["vi"] and list(catalogues["vi"]) == list(catalogues["ru"]), "Quiz subject IDs or order differ")
+    total = 0
+    topics = 0
+    for bank_id in catalogues["vi"]:
+        first = catalogues["vi"][bank_id]["questions"]
+        second = catalogues["ru"][bank_id]["questions"]
+        total += len(first)
+        topics += len({q["topicId"] for q in first})
+        require(len(first) == len(second), f"Question counts differ: {bank_id}")
+        for vi, ru in zip(first,second,strict=True):
+            where = f"{bank_id}/{vi['id']}"
+            require(all(vi[k] == ru[k] for k in ("id","topicId","type")), f"Quiz identities differ: {where}")
+            for field in ("left","options","rubric"):
+                require(len(vi.get(field,[])) == len(ru.get(field,[])), f"Quiz {field} differs: {where}")
+            if vi["type"] not in {"essay","gap"}:
+                require(vi["answer"] == ru["answer"], f"Answer keys differ: {where}")
+            elif vi["type"] == "gap":
+                require(vi.get("unordered") == ru.get("unordered") and len(vi["answer"]) == len(ru["answer"]),
+                        f"Gap scoring differs: {where}")
+    print(f"Validated {total} quiz items across {len(catalogues['vi'])} subjects and {topics} topics, two languages.")
+
+
+def validate_exercises():
+    signatures = {}
+    for locale in ("vi","ru"):
+        raw = (root / f"data/stress-exercises-{locale}.json").read_text(encoding="utf-8")
+        pack = json.loads(raw)
+        require(pack["schema"] == 1 and pack["locale"] == locale, "Invalid stress exercise pack")
+        if locale == "vi":
+            require(not re.search(r"[\u0400-\u052f]",raw), "Russian text in Vietnamese stress exercises")
+        records = indexed(pack["exercises"])
+        require(list(records) == [f"exercise-{i:02}" for i in range(1,15)], "Stress exercise routes differ")
+        signatures[locale] = []
+        for record in records.values():
+            nonempty(("title",),record,record["id"])
+            require(len(record["paragraphs"]) >= 4 and all(p.strip() for p in record["paragraphs"]), "Missing exercise instructions")
+            pages = record["pages"]
+            require(pages and pages == sorted(set(pages)), "Invalid exercise source pages")
+            for figure in record["figures"]:
+                nonempty(("caption",),figure,record["id"])
+                check_asset(figure["image"])
+                require(figure["page"] in pages, "Exercise figure source page missing")
+            signatures[locale].append((pages,[(f["image"],f["page"]) for f in record["figures"]]))
+    require(signatures["vi"] == signatures["ru"], "Exercises have different source references")
+    print("Validated 14 stress exercises, their figures and PDF references, two languages.")
+
+
+validate_quizzes()
+validate_exercises()
