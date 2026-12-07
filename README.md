@@ -1,6 +1,6 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.2** cập nhật mục **Trắc nghiệm** và hồ sơ các nhánh của tâm lý học hành vi. Ứng dụng có 1.730 câu hỏi thuộc 48 chủ đề trong bốn môn.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.3** cho phép ghép hai bản dịch của một bộ đề đã nhập và chuyển **VI / RU** tại câu đang làm. Ứng dụng có 1.730 câu hỏi thuộc 48 chủ đề trong bốn môn.
 
 | Môn | Số câu |
 |---|---:|
@@ -9,9 +9,11 @@
 | Tâm lý học pháp lý | 500 |
 | Tâm lý học stress | 420 |
 
-Trong **Trắc nghiệm**, chọn môn rồi chọn **Luyện tập**, **Thi thử** hoặc **Ôn câu sai**. Mở **Chọn câu** để lọc theo **Chủ đề** hoặc **Тема** và xem trạng thái từng câu. Khi thi thử, lưới hiển thị câu đã lưu, còn kết quả được công bố sau khi nộp bài. Nút **VI / RU** giữ môn, câu đang mở và tiến độ với bốn bộ có sẵn. Mỗi môn lưu tiến độ riêng trên thiết bị.
+Trong **Trắc nghiệm**, chọn môn rồi chọn **Luyện tập**, **Thi thử** hoặc **Ôn câu sai**. Mở **Chọn câu** để lọc theo **Chủ đề** hoặc **Тема** và xem trạng thái từng câu. Khi thi thử, lưới hiển thị câu đã lưu, còn kết quả được công bố sau khi nộp bài. Với bộ có hai bản ngôn ngữ, **VI / RU** đổi tên môn, chủ đề, câu hỏi, phương án và đáp án mẫu ngay tại câu đang mở. Mỗi bộ lưu tiến độ riêng trên thiết bị.
 
 - Trong **Ngân hàng câu hỏi**, dùng **Nhập câu hỏi** để chọn tệp JSON v1, bảng CSV/TSV/TXT, HTML có khối JSON `question-bank` hoặc dán bảng từ Excel. Kiểm tra dữ liệu hợp lệ trước khi lưu. Bộ đề đã nhập xuất hiện ở ngôn ngữ khai báo hoặc được nhận diện từ tệp.
+- Để nhập một bộ song ngữ, dùng cùng `translationId` trong hai tệp JSON Việt và Nga. Có thể nhập cả hai tệp cùng lúc hoặc nhập bản dịch sau. Ứng dụng hiển thị **Bộ song ngữ VI/RU** khi đã có hai bản cùng mã và tương ứng về cấu trúc.
+- Với hai bộ đã nhập riêng, trong **Ngân hàng câu hỏi** chọn bộ có tiến độ muốn dùng, bấm **Ghép bản dịch**, rồi chọn bộ ở ngôn ngữ kia. Thao tác gắn một bản sao của nội dung dịch vào bộ đang dùng. Bộ nguồn giữ hồ sơ luyện tập riêng.
 - Chọn bộ đang dùng và bấm **Xuất JSON** để lưu câu hỏi cùng các chỉnh sửa bằng ngôn ngữ đang xem. Có thể nhập lại tệp JSON này. Nút thùng rác của mỗi bộ đã nhập yêu cầu xác nhận, sau đó xóa bộ đề, tiến độ và đáp án đã sửa của bộ đó. Bốn bộ có sẵn luôn có trong danh mục.
 - Trên câu đang làm, **Sửa đáp án** mở khóa chấm hoặc câu trả lời mẫu, cùng giải thích và tiêu chí tự đánh giá theo dạng câu. Khóa chữ cái của câu khách quan dùng chung cho hai ngôn ngữ. Nội dung chữ được lưu theo ngôn ngữ đang sửa.
 
@@ -31,9 +33,9 @@ Trong **Nhà tâm lý học → Phân tâm học**, chọn một trong tám nhá
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.4.2
+## Biên dịch bản nâng cấp 1.4.3
 
-Giải nén gói mã nguồn. Với kho đã có bản 1.4.1, cập nhật `app/`, `scripts/`, `version.properties` và `README.md` trên nhánh mặc định. Bản **1.4.2** dùng mã phiên bản **11**. Mở **Actions → Signed Android release → Run workflow** và dùng lại khóa ký cùng các secrets hiện có để Android nhận bản mới là bản nâng cấp. Khi workflow thành công, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.2**. Nút cập nhật trong ứng dụng dùng bản phát hành có `TamLyHoc.apk` và `update.json`.
+Giải nén gói mã nguồn. Với kho đã có bản 1.4.2, cập nhật `app/`, `version.properties` và `README.md` trên nhánh mặc định. Bản **1.4.3** dùng mã phiên bản **12**. Mở **Actions → Signed Android release → Run workflow** và dùng lại khóa ký cùng các secrets hiện có để Android nhận bản mới là bản nâng cấp. Khi workflow thành công, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.3**. Nút cập nhật trong ứng dụng dùng bản phát hành có `TamLyHoc.apk` và `update.json`.
 
 ## Ôn tập, ghi chú và tài liệu
 
@@ -136,6 +138,8 @@ Trong danh mục Chẩn đoán tâm lý, giữ cùng `id` của mục, nhóm và
 Trong phần Can thiệp tâm lý, các thẻ nằm tại `directions[].authors[].groups[].techniques`. Mỗi thẻ có `id`, `title`, `steps`, `application` và `page`. Dùng `stepStart` nếu danh sách bước bắt đầu từ số khác 1. Dùng chung id và thứ tự mục trong hai bản. Giữ id của các mục đã có để các đường dẫn như `#/interventions/authors/psychodynamic/freud/t01` tiếp tục mở đúng thẻ. Thêm tài liệu vào `sources` với id như `ref-51`, trích dẫn trong `citation` và các cặp nhãn–URL HTTPS trong `links`. Ghi `[51]` trong nội dung để dẫn tới tài liệu đó. Trường `searchNames` của tác giả chứa tên dùng để tra cứu.
 
 Trong bộ đề tích hợp, giữ cùng `id`, `topicId`, thứ tự đáp án và loại câu giữa hai ngôn ngữ. Tệp JSON nhập từ ngoài có cấu trúc `{"version":1,"locale":"vi","subjects":[{"name":"Tên môn","questions":[...]}]}`. Mỗi câu có `topic`, `type`, `question`, `answer`. Dùng `options` cho câu có phương án, `left` cho vế trái của câu ghép, và `rubric` cho tiêu chí tự luận. Ở dạng `gap`, số cụm dấu gạch dưới phải bằng số phần tử của đáp án. Mỗi phần tử là một mảng các cách diễn đạt được chấp nhận cho cùng một ô.
+
+Với hai bản dịch, đặt `subjects[0].translationId` như `phuong-phap-nghien-cuu` giống nhau trong hai tệp. Dùng mã khác cho bộ đề khác. Bản Việt khai báo `"locale": "vi"` và bản Nga khai báo `"locale": "ru"`. Giữ thứ tự câu, thứ tự phương án và câu ghép, cách phân nhóm chủ đề, số ô trống, số tiêu chí tự luận và khóa chữ cái tương ứng. Dịch phần câu hỏi, phương án, chủ đề, giải thích, tiêu chí và đáp án bằng chữ. Tệp **Xuất JSON** chứa mã liên kết để có thể ghép lại khi nhập ở thiết bị khác. Hai mẫu tải kèm minh họa đủ bảy dạng câu.
 
 Các bài tập stress dùng cùng `id` và `pages` giữa hai ngôn ngữ. Mảng `paragraphs` chứa các đoạn hướng dẫn. Dùng tiền tố `# ` cho tiêu đề nhỏ. Mảng `figures` chứa đường dẫn ảnh, chú thích đã dịch và số trang nguồn.
 
