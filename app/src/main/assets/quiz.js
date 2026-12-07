@@ -12,6 +12,12 @@ const AtlasQuiz = (() => {
       activeBank:"Bộ câu hỏi đang dùng", builtin:"Bộ có sẵn", importedBanks:"Các bộ đã nhập",
       noImports:"Chưa có bộ đề đã nhập.", importAction:"Nhập câu hỏi", exportAction:"Xuất JSON",
       remove:"Xóa bộ đề", removed:"Đã xóa bộ đề.", removeHint:"Xóa bộ đề này cùng tiến độ và đáp án đã sửa?",
+      removeBilingual:"Xóa cả bản Việt và Nga của bộ đề này cùng tiến độ và đáp án đã sửa?",
+      bilingual:"Bộ song ngữ VI/RU", linkTranslation:"Ghép bản dịch", translationSource:"Bộ đề dùng làm bản dịch",
+      translationHint:"Chọn bản dịch đã nhập cho bộ đang dùng. Tiến độ của bộ đang dùng sẽ được sử dụng ở cả hai ngôn ngữ.",
+      translationMismatch:"Hai bản cần tương ứng về thứ tự câu, cấu trúc chủ đề, dạng câu, số phương án và khóa đáp án chữ cái.",
+      translationDuplicate:"Mã bộ này đã có một bản cùng ngôn ngữ. Dùng mã khác nếu muốn nhập một bộ riêng.",
+      translationLinked:"Đã ghép bản dịch. Bấm VI/RU để đổi ngôn ngữ.",
       paste:"Dán bảng Excel hoặc dữ liệu JSON", pasteHint:"Dán nội dung bảng vào đây…", checkImport:"Kiểm tra dữ liệu",
       chooseQuestion:"Chọn câu hỏi", chooseShort:"Chọn câu", inTopic:"Các câu trong chủ đề", inExam:"Các câu trong đề",
       current:"Đang làm", savedAnswer:"Đã lưu câu trả lời", numbered:"Câu", continue:"Tiếp tục câu",
@@ -52,6 +58,12 @@ const AtlasQuiz = (() => {
       activeBank:"Текущий банк вопросов", builtin:"Встроенный банк", importedBanks:"Импортированные банки",
       noImports:"Импортированных банков пока нет.", importAction:"Импорт вопросов", exportAction:"Экспорт JSON",
       remove:"Удалить банк", removed:"Банк удалён.", removeHint:"Удалить банк, его прогресс и изменения ответов?",
+      removeBilingual:"Удалить русскую и вьетнамскую версии банка вместе с прогрессом и изменениями ответов?",
+      bilingual:"Двуязычный банк VI/RU", linkTranslation:"Связать перевод", translationSource:"Банк с переводом",
+      translationHint:"Выберите ранее импортированный перевод текущего банка. Прогресс текущего банка будет доступен на обоих языках.",
+      translationMismatch:"В версиях должны совпадать порядок вопросов, структура тем, форматы, число вариантов и буквенные ключи.",
+      translationDuplicate:"У банка с этим кодом уже есть версия на этом языке. Для отдельного банка укажите другой код.",
+      translationLinked:"Перевод связан. Для смены языка нажмите VI/RU.",
       paste:"Вставьте таблицу Excel или данные JSON", pasteHint:"Вставьте данные сюда…", checkImport:"Проверить данные",
       chooseQuestion:"Выбор вопроса", chooseShort:"К вопросам", inTopic:"Вопросы темы", inExam:"Вопросы экзамена",
       current:"Текущий", savedAnswer:"Ответ сохранён", numbered:"Вопрос", continue:"Продолжить с вопроса",
@@ -168,7 +180,8 @@ const AtlasQuiz = (() => {
   }
 
   function bankSummary(bank,c) {
-    return data.byTopic(bank.questions).size + " " + c.topics + " · " + bank.questions.length + " " + c.questions;
+    const count = data.byTopic(bank.questions).size + " " + c.topics + " · " + bank.questions.length + " " + c.questions;
+    return bank.bilingual ? c.bilingual + " · " + count : count;
   }
 
   function progressBar(v,rows,answers) {
@@ -203,22 +216,25 @@ const AtlasQuiz = (() => {
     const {c,bank,lang,banks} = v;
     const visible = banks.filter(b => accessibleBank(b,lang));
     const imports = visible.filter(b => b.imported);
+    const canLink = bank?.imported && !bank.bilingual && banks.some(entry => entry.imported && entry.locale !== lang);
     const rows = imports.map(entry =>
       '<li class="quiz-bank-entry"><div class="study-glyph">' + icon("folder") +
       '</div><div class="study-row-copy"><a href="' + path(entry) + '"><strong>' + h(entry.name) +
       '</strong></a><small>' + h(bankSummary(entry,c)) + '</small></div>' +
       '<button class="personal-icon quiz-delete" type="button" data-quiz="remove-bank" data-bank="' + entry.id +
       '" aria-label="' + h(c.remove + " · " + entry.name) + '" title="' + h(c.remove) + '">' + icon("trash") + '</button></li>').join("");
+    const kind = !bank || bank.bilingual ? "" : (bank.imported ? c.imported : c.builtin) + " · ";
     const selectedBank = bank ? '<span class="quiz-select-value" aria-hidden="true"><span class="study-glyph">' + icon("book") +
       '</span><span><strong>' + h(bank.name) + '</strong><small>' +
-      h((bank.imported ? c.imported : c.builtin) + " · " + bankSummary(bank,c)) + '</small></span>' +
+      h(kind + bankSummary(bank,c)) + '</small></span>' +
       '<span class="chevron"></span></span>' : '';
     return backLink("#/quiz",c.title) + AtlasStudy.heading(c.bankTitle) +
       '<label class="quiz-label quiz-bank-select">' + h(c.activeBank) +
       '<span class="quiz-select">' + selectedBank + '<select aria-label="' + h(c.activeBank) + '" data-bank-select>' +
       visible.map(entry => opt(entry.id,entry.name,entry.id === bank?.id)).join("") + '</select></span></label>' +
       '<div class="quiz-bar quiz-bank-actions">' + btn(c.importAction,"import") +
-      (bank ? btn(c.exportAction,"export",true) : "") + '</div>' +
+      (bank ? btn(c.exportAction,"export",true) : "") +
+      (canLink ? btn(c.linkTranslation,"link-translation",true) : "") + '</div>' +
       '<h2 class="quiz-subheading">' + h(c.importedBanks) + '</h2>' +
       (rows ? '<ul class="quiz-bank-list">' + rows + '</ul>' : '<p class="empty">' + h(c.noImports) + '</p>');
   }
@@ -497,6 +513,29 @@ const AtlasQuiz = (() => {
       btn(view.c.cancel,"close",true) + btn(view.c.confirm,"confirm") + '</div>');
   }
 
+  function translationForm(v) {
+    const {bank,banks,c} = v;
+    const matches = banks.filter(other => other.imported && data.compatibleTranslations(bank,other));
+    modal = {};
+    shell(c.linkTranslation,'<p class="meta">' + h(c.translationHint) + '</p>' + (matches.length ?
+      '<form id="quiz-translation" class="quiz-editor"><label class="quiz-label">' + h(c.translationSource) +
+      '<select name="source">' + matches.map(entry => opt(entry.id,entry.name,false)).join("") +
+      '</select></label><p data-edit-error role="status" hidden></p><div class="quiz-bar">' +
+      btn(c.cancel,"close",true) + '<button type="submit" class="action">' + h(c.linkTranslation) + '</button></div></form>' :
+      '<p class="quiz-error" role="status">' + h(c.translationMismatch) + '</p>'));
+  }
+
+  function showBank(v, bank) {
+    rememberBank(bank);
+    if (location.hash !== bankPath(bank)) {
+      location.replace(bankPath(bank));
+      return;
+    }
+    v.bank = bank;
+    v.available = true;
+    paint();
+  }
+
   function importForm(form = {files:[], draft:"", incoming:[]}) {
     const {c,lang} = view;
     modal = form;
@@ -651,9 +690,10 @@ const AtlasQuiz = (() => {
     if (v.manage) {
       if (action === "import") importForm();
       if (action === "export" && v.available) download(v);
+      if (action === "link-translation" && v.bank?.imported) translationForm(v);
       if (action === "remove-bank") {
         const bank = v.banks.find(entry => entry.imported && entry.id === button.dataset.bank);
-        if (bank) confirm(bank.name + " · " + v.c.removeHint,() => remove(v,bank));
+        if (bank) confirm(bank.name + " · " + (bank.bilingual ? v.c.removeBilingual : v.c.removeHint),() => remove(v,bank));
       }
       return;
     }
@@ -748,17 +788,20 @@ const AtlasQuiz = (() => {
       const v = view;
       control.disabled = true;
       try {
-        const added = await data.addBanks(incoming);
-        v.banks.push(...added);
+        const ids = await data.addBanks(incoming);
+        v.banks = await data.catalogue(v.lang);
         if (view !== v || modal !== previous) return;
         close();
-        const active = added.find(bank => bank.locale === v.lang);
-        if (active) {
-          rememberBank(active);
-          location.replace(bankPath(active));
-        } else paint();
+        const active = v.banks.find(bank => ids.has(bank.id) && accessibleBank(bank,v.lang));
+        if (active) showBank(v,active);
+        else paint();
         status(v.c.saved);
-      } catch (_) { if (view === v && modal === previous) importForm({...modal,error:v.c.saveError}); }
+      } catch (error) {
+        if (view !== v || modal !== previous) return;
+        const message = error.message === "translation mismatch" ? v.c.translationMismatch :
+          error.message === "duplicate translation" ? v.c.translationDuplicate : v.c.saveError;
+        importForm({...modal,error:message});
+      }
     }
   });
 
@@ -789,6 +832,28 @@ const AtlasQuiz = (() => {
     modal.incoming = [];
     if (!modal.pending) dialog.querySelector("[data-import-preview]").replaceChildren();
     dialog.querySelector('[data-quiz="save-banks"]').disabled = true;
+  });
+
+  dialog.addEventListener("submit",async event => {
+    if (!event.target.matches("#quiz-translation") || !view) return;
+    event.preventDefault();
+    const v = view;
+    const form = event.target;
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
+    try {
+      await data.attachTranslation(v.bank.id,new FormData(form).get("source"));
+      v.banks = await data.catalogue(v.lang);
+      if (view !== v || !form.isConnected || !dialog.open) return;
+      close();
+      showBank(v,v.banks.find(bank => bank.id === v.bank.id));
+      status(v.c.translationLinked);
+    } catch (error) {
+      const feedback = form.querySelector("[data-edit-error]");
+      feedback.textContent = error.message === "translation mismatch" ? v.c.translationMismatch : v.c.saveError;
+      feedback.hidden = false;
+      submit.disabled = false;
+    }
   });
 
   dialog.addEventListener("submit",async event => {

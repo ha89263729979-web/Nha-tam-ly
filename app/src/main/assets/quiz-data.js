@@ -11,6 +11,7 @@ const AtlasQuizData = (() => {
   const edits = new Map();
   let db;
   let opening;
+  let bankWrites = Promise.resolve();
 
   function open() {
     if (!opening) opening = new Promise((resolve, reject) => {
@@ -64,7 +65,12 @@ const AtlasQuizData = (() => {
 
   async function catalogue(lang) {
     const [bundled] = await Promise.all([pack(lang), open()]);
-    return [...bundled, ...banks.values()];
+    const imported = Array.from(banks.values(), stored => {
+      const {translation, ...bank} = stored;
+      const edition = translation?.locale === lang ? translation : bank;
+      return {...bank, name:edition.name, locale:edition.locale, questions:edition.questions, bilingual:!!translation};
+    });
+    return [...bundled, ...imported];
   }
 
   function question(bank, q, lang) {
@@ -291,52 +297,111 @@ const AtlasQuizData = (() => {
     return data.subjects.map(raw => {
       const label = text(raw?.name);
       if (!label || !Array.isArray(raw.questions) || !raw.questions.length) throw new Error("subject");
+      const translationId = text(raw.translationId);
+      if (raw.translationId !== undefined && !translationId) throw new Error("translation id");
       const sample = [label,...raw.questions.slice(0,20).map(q => text(q?.question))].join(" ");
       const lang = ["vi","ru"].includes(data.locale) ? data.locale : /[\u0400-\u052F]/.test(sample) ? "ru" : liveLang;
       const questions = raw.questions.map(q => normalizeQuestion(q,lang === liveLang ? fallbackTopic :
         lang === "ru" ? "Все темы" : "Tất cả chủ đề",lang));
-      return {name:label, locale:lang, questions};
+      return {name:label, locale:lang, questions, translationId};
     });
   }
 
-  async function addBanks(incoming) {
-    const added = incoming.map(data => {
-      const id = "import-" + crypto.randomUUID();
-      const names = new Map();
-      const questions = data.questions.map((q,i) => {
-        if (!names.has(q.topic)) names.set(q.topic,"topic-" + (names.size+1));
-        return {...q,id:i+1,topicId:names.get(q.topic)};
+  function numberedQuestions(questions) {
+    const topics = new Map();
+    return questions.map((question,index) => {
+      if (!topics.has(question.topic)) topics.set(question.topic,"topic-" + (topics.size+1));
+      return {...question,id:index+1,topicId:topics.get(question.topic)};
+    });
+  }
+
+  function compatibleTranslations(first, second) {
+    return first.locale !== second.locale && first.questions.length === second.questions.length &&
+      first.questions.every((question,index) => {
+        const other = second.questions[index];
+        if (question.type !== other.type || question.topicId !== other.topicId ||
+            question.options?.length !== other.options?.length || question.left?.length !== other.left?.length) return false;
+        if (question.type === "essay") return question.rubric?.length === other.rubric?.length;
+        if (question.type === "gap") return question.answer.length === other.answer.length && !!question.unordered === !!other.unordered;
+        return correct(question, question.type === "single" ? [other.answer] : other.answer);
       });
-      return {...data,id,questions,imported:true};
-    });
-    await store("banks",added);
-    for (const bank of added) banks.set(bank.id,bank);
-    return added;
   }
 
-  async function removeBank(id) {
-    if (!banks.has(id)) return;
-    const prefix = id + "/";
-    const keys = [...edits.keys()].filter(key => key.startsWith(prefix));
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(["banks", "edits"], "readwrite");
-      tx.objectStore("banks").delete(id);
-      const store = tx.objectStore("edits");
-      for (const key of keys) store.delete(key);
-      tx.oncomplete = resolve;
-      tx.onabort = () => reject(tx.error);
+  function writeBanks(operation) {
+    const result = bankWrites.then(operation);
+    bankWrites = result.catch(() => {});
+    return result;
+  }
+
+  function addBanks(incoming) {
+    return writeBanks(async () => {
+      const byTranslationId = new Map(Array.from(banks.values())
+        .filter(bank => bank.translationId).map(bank => [bank.translationId,bank]));
+      const pending = new Map();
+      const importedIds = new Set();
+      for (const {translationId,name,locale,questions} of incoming) {
+        const edition = {name, locale, questions:numberedQuestions(questions)};
+        const existing = byTranslationId.get(translationId);
+        const sameLanguage = existing?.locale === locale ? existing : existing?.translation?.locale === locale ? existing.translation : null;
+        if (sameLanguage) {
+          if (sameLanguage.name !== name || JSON.stringify(sameLanguage.questions) !== JSON.stringify(edition.questions)) {
+            throw new Error("duplicate translation");
+          }
+          importedIds.add(existing.id);
+          continue;
+        }
+        if (existing && !compatibleTranslations(existing,edition)) throw new Error("translation mismatch");
+        const bank = existing ? {...existing,translation:edition} :
+          {...edition,id:"import-" + crypto.randomUUID(),imported:true,translationId};
+        if (translationId) byTranslationId.set(translationId,bank);
+        pending.set(bank.id,bank);
+        importedIds.add(bank.id);
+      }
+      if (pending.size) await store("banks",[...pending.values()]);
+      for (const bank of pending.values()) banks.set(bank.id,bank);
+      return importedIds;
     });
-    banks.delete(id);
-    for (const key of keys) edits.delete(key);
+  }
+
+  function attachTranslation(bankId, sourceId) {
+    return writeBanks(async () => {
+      const bank = banks.get(bankId);
+      const source = banks.get(sourceId);
+      if (!bank || !source || bank.translation || !compatibleTranslations(bank,source)) throw new Error("translation mismatch");
+      // Copy the other edition so its original bank and independent attempts are still available.
+      const translation = {name:source.name,locale:source.locale,questions:source.questions};
+      const paired = {...bank,translation,translationId:bank.translationId || crypto.randomUUID()};
+      await store("banks",[paired]);
+      banks.set(bank.id,paired);
+    });
+  }
+
+  function removeBank(id) {
+    return writeBanks(async () => {
+      if (!banks.has(id)) return;
+      const prefix = id + "/";
+      const keys = [...edits.keys()].filter(key => key.startsWith(prefix));
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(["banks", "edits"], "readwrite");
+        tx.objectStore("banks").delete(id);
+        const store = tx.objectStore("edits");
+        for (const key of keys) store.delete(key);
+        tx.oncomplete = resolve;
+        tx.onabort = () => reject(tx.error);
+      });
+      banks.delete(id);
+      for (const key of keys) edits.delete(key);
+    });
   }
 
   function bundle(bank,lang) {
-    return {version:1, locale:lang, subjects:[{name:bank.name, questions:bank.questions.map(raw => {
+    const translation = bank.translationId ? {translationId:bank.translationId} : {};
+    return {version:1, locale:lang, subjects:[{name:bank.name, ...translation, questions:bank.questions.map(raw => {
       const {id, topicId, answerText, ...data} = question(bank,raw,lang);
       return data;
     })}]};
   }
 
   return {modes, letters, maxBytes, catalogue, question, saveEdit, answerValue, validKey,
-    correct, ready, byTopic, exam, candidates, addBanks, removeBank, bundle};
+    correct, ready, byTopic, exam, candidates, addBanks, compatibleTranslations, attachTranslation, removeBank, bundle};
 })();
