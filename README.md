@@ -1,6 +1,15 @@
 # Tâm lý học · Психология
 
-Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.3** cho phép ghép hai bản dịch của một bộ đề đã nhập và chuyển **VI / RU** tại câu đang làm. Ứng dụng có 1.730 câu hỏi thuộc 48 chủ đề trong bốn môn.
+Ứng dụng Android học tâm lý học bằng tiếng Việt và tiếng Nga. Bản **1.4.4** bổ sung hai môn ôn tập theo câu hỏi trong **Kho kiến thức chung → Kiến thức nền tảng**.
+
+| Môn ôn tập | Số câu |
+|---|---:|
+| Tâm lý học lứa tuổi và phát triển | 5 |
+| Tâm lý học đại cương | 17 |
+
+Chọn môn rồi chọn một câu để đọc bài giải, bảng và ví dụ từ tài liệu ôn tập. Nút **VI / RU** đổi ngôn ngữ ngay tại câu đang mở. Mỗi môn có trang **Tài liệu tham khảo**. Môn Tâm lý học lứa tuổi và phát triển có thêm câu hỏi tự kiểm tra. Mục **Kiến thức liên quan** nối câu ôn tập với các câu khác và học liệu đã đối chiếu trong thư viện.
+
+Mục **Trắc nghiệm** có 1.730 câu hỏi thuộc 48 chủ đề trong bốn môn.
 
 | Môn | Số câu |
 |---|---:|
@@ -33,9 +42,9 @@ Trong **Nhà tâm lý học → Phân tâm học**, chọn một trong tám nhá
 
 Thư viện học tập được đóng gói trong APK và đọc được ngoại tuyến. Ứng dụng chạy trên Android 8.0 trở lên với Android System WebView được cập nhật.
 
-## Biên dịch bản nâng cấp 1.4.3
+## Biên dịch bản nâng cấp 1.4.4
 
-Giải nén gói mã nguồn. Với kho đã có bản 1.4.2, cập nhật `app/`, `version.properties` và `README.md` trên nhánh mặc định. Bản **1.4.3** dùng mã phiên bản **12**. Mở **Actions → Signed Android release → Run workflow** và dùng lại khóa ký cùng các secrets hiện có để Android nhận bản mới là bản nâng cấp. Khi workflow thành công, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.3**. Nút cập nhật trong ứng dụng dùng bản phát hành có `TamLyHoc.apk` và `update.json`.
+Giải nén gói mã nguồn. Với kho đã có bản 1.4.3, cập nhật `app/`, `scripts/`, `version.properties` và `README.md` trên nhánh mặc định. Bản **1.4.4** dùng mã phiên bản **13**. Mở **Actions → Signed Android release → Run workflow** và dùng lại khóa ký cùng các secrets hiện có để Android nhận bản mới là bản nâng cấp. Khi workflow thành công, lấy **TamLyHoc.apk** tại **Releases → Atlas v1.4.4**. Nút cập nhật trong ứng dụng dùng bản phát hành có `TamLyHoc.apk` và `update.json`.
 
 ## Ôn tập, ghi chú và tài liệu
 
@@ -126,6 +135,7 @@ Workflow kiểm tra dữ liệu song ngữ, dựng APK, xác minh chữ ký và 
 | Nhập nội dung Chẩn đoán tâm lý | **app/src/main/assets/data/diagnosis-vi.json** và **diagnosis-ru.json** |
 | Nhập nội dung Can thiệp tâm lý | **app/src/main/assets/data/interventions-vi.json** và **interventions-ru.json** |
 | Sửa bộ đề hoặc bổ sung bản dịch | **app/src/main/assets/data/quiz-vi.json** và **quiz-ru.json** |
+| Sửa bài ôn tập theo câu hỏi | **app/src/main/assets/data/foundation-vi.json** và **foundation-ru.json** |
 | Sửa nội dung bài tập stress | **app/src/main/assets/data/stress-exercises-vi.json** và **stress-exercises-ru.json** |
 | Đổi phiên bản | **version.properties** |
 
@@ -140,6 +150,8 @@ Trong phần Can thiệp tâm lý, các thẻ nằm tại `directions[].authors[
 Trong bộ đề tích hợp, giữ cùng `id`, `topicId`, thứ tự đáp án và loại câu giữa hai ngôn ngữ. Tệp JSON nhập từ ngoài có cấu trúc `{"version":1,"locale":"vi","subjects":[{"name":"Tên môn","questions":[...]}]}`. Mỗi câu có `topic`, `type`, `question`, `answer`. Dùng `options` cho câu có phương án, `left` cho vế trái của câu ghép, và `rubric` cho tiêu chí tự luận. Ở dạng `gap`, số cụm dấu gạch dưới phải bằng số phần tử của đáp án. Mỗi phần tử là một mảng các cách diễn đạt được chấp nhận cho cùng một ô.
 
 Với hai bản dịch, đặt `subjects[0].translationId` như `phuong-phap-nghien-cuu` giống nhau trong hai tệp. Dùng mã khác cho bộ đề khác. Bản Việt khai báo `"locale": "vi"` và bản Nga khai báo `"locale": "ru"`. Giữ thứ tự câu, thứ tự phương án và câu ghép, cách phân nhóm chủ đề, số ô trống, số tiêu chí tự luận và khóa chữ cái tương ứng. Dịch phần câu hỏi, phương án, chủ đề, giải thích, tiêu chí và đáp án bằng chữ. Tệp **Xuất JSON** chứa mã liên kết để có thể ghép lại khi nhập ở thiết bị khác. Hai mẫu tải kèm minh họa đủ bảy dạng câu.
+
+Trong bài ôn tập theo câu hỏi, giữ cùng ID môn, ID câu, số thứ tự và loại khối nội dung giữa hai ngôn ngữ. Mảng `blocks` chứa tiêu đề, đoạn văn, bảng và hình. Đặt đường dẫn nội bộ đã đối chiếu trong `related` ở cả hai tệp để ứng dụng hiển thị liên kết trên bài ôn tập và trang đích.
 
 Các bài tập stress dùng cùng `id` và `pages` giữa hai ngôn ngữ. Mảng `paragraphs` chứa các đoạn hướng dẫn. Dùng tiền tố `# ` cho tiêu đề nhỏ. Mảng `figures` chứa đường dẫn ảnh, chú thích đã dịch và số trang nguồn.
 

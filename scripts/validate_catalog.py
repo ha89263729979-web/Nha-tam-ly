@@ -477,5 +477,89 @@ def validate_exercises():
     print("Validated 14 stress exercises, their figures and PDF references, two languages.")
 
 
+def foundation_block_shape(blocks, where):
+    require(isinstance(blocks, list) and blocks, f"Missing reading blocks for {where}")
+    shape = []
+    for block in blocks:
+        kind = block["kind"]
+        if kind == "table":
+            shape.append((kind, table_shape(block["rows"])))
+        elif kind == "figure":
+            nonempty(("image", "caption"), block, where)
+            check_asset(block["image"])
+            shape.append((kind,))
+        else:
+            require(kind in {"heading", "paragraph"}, f"Invalid reading block for {where}")
+            nonempty(("text",), block, where)
+            style = block.get("style", "")
+            require(style in {"", "note", "outline", "quote", "formula", "answer", "bibliography"},
+                    f"Invalid reading style for {where}")
+            if "links" in block:
+                check_sources(block["links"])
+            shape.append((kind, style, len(block.get("links", []))))
+    return shape
+
+
+def validate_foundation():
+    base = "#/knowledge/foundation"
+    targets = {"#/person/" + person_id for person_id in vi_people}
+    for section, *shape in vi_diagnosis:
+        path = "#/diagnosis/" + section
+        targets.add(path)
+        if len(shape) == 1:
+            for group, tools in shape[0]:
+                group_path = path + "/" + group
+                targets.add(group_path)
+                targets.update(group_path + "/" + tool for tool, _ in tools)
+    for direction, authors in vi_interventions[1]:
+        for author, groups in authors:
+            path = "#/interventions/authors/" + direction + "/" + author
+            targets.add(path)
+            for _, techniques in groups:
+                targets.update(path + "/" + technique for technique in techniques)
+    targets.update(f"{base}/stress-exercises/exercise-{i:02}" for i in range(1, 15))
+
+    bilingual = {}
+    for locale in ("vi", "ru"):
+        raw = (root / f"data/foundation-{locale}.json").read_text(encoding="utf-8")
+        require(not re.search(r"[\u2047\ufffd]", raw), f"Invalid text encoding in {locale} foundation pack")
+        if locale == "vi":
+            require(not re.search(r"[\u0400-\u052f]", raw), "Russian text in Vietnamese foundation pack")
+        pack = json.loads(raw)
+        require(pack["schema"] == 1 and pack["locale"] == locale, "Invalid foundation pack")
+        courses = indexed(pack["courses"])
+        articles = {}
+        signature = []
+        for course_id, course in courses.items():
+            path = base + "/" + course_id
+            nonempty(("title",), course, path)
+            guide = foundation_block_shape(course["intro"], path)
+            questions = indexed(course["questions"])
+            require(questions, f"Missing questions for {path}")
+            for i, (key, question) in enumerate(questions.items(), 1):
+                require(key == f"question-{i:02}" and question["number"] == i, f"Invalid question order in {path}")
+                nonempty(("shortTitle",), question, key)
+                require(question["related"], f"Missing related content for {path}/{key}")
+            supplements = indexed(course["supplements"])
+            require("sources" in supplements and set(questions).isdisjoint(supplements), f"Invalid supplemental routes for {path}")
+            entries = []
+            for key, article in (questions | supplements).items():
+                article_path = path + "/" + key
+                nonempty(("title",), article, article_path)
+                links = article["related"]
+                require(isinstance(links, list) and len(links) == len(set(links)) and article_path not in links,
+                        f"Invalid relationships for {article_path}")
+                articles[article_path] = links
+                entries.append((key, links, foundation_block_shape(article["blocks"], article_path)))
+            signature.append((course_id, guide, entries))
+        for path, links in articles.items():
+            require(set(links) <= targets | articles.keys(), f"Unknown related page in {path}")
+        bilingual[locale] = signature
+    require(bilingual["vi"] == bilingual["ru"], "Foundation routes, resources or links differ by language")
+    count = sum(len(course["questions"]) for course in courses.values())
+    print(f"Validated {count} foundation questions in {len(courses)} courses, study resources and {sum(map(len, articles.values()))} links, two languages.")
+
+
 validate_quizzes()
 validate_exercises()
+validate_foundation()
