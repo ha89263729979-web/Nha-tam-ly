@@ -1,0 +1,2421 @@
+{
+  "schema": 1,
+  "locale": "vi",
+  "courses": [
+    {
+      "id": "developmental-psychology",
+      "title": "Tâm lý học lứa tuổi và tâm lý học phát triển",
+      "intro": [
+        {
+          "kind": "heading",
+          "text": "Đề cương ôn thi cuối cấp"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Năm câu thi đi từ việc giải thích vì sao tâm lý thay đổi, đến việc nhận ra điểm chuyển giữa các lứa tuổi, rồi vận dụng các lý thuyết ấy vào nghề nghiệp và tuổi già. Mỗi chuyên đề có dàn ý tiếng Việt, ví dụ phân tích, một bài trả lời mẫu và ba câu hỏi phụ kèm gợi ý trả lời."
+        },
+        {
+          "kind": "heading",
+          "text": "Một câu hỏi, ba cách nhìn"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Một trẻ bảy tuổi muốn được giao việc “như học sinh”. Với Vygotsky, hãy hỏi vị trí của trẻ trong quan hệ với người lớn đã thay đổi ra sao. Với Elkonin, hãy hỏi hoạt động học tập đang tổ chức lại cách trẻ hành động như thế nào. Với Bozhovich, hãy hỏi trẻ đã nhìn chính mình như một học sinh có trách nhiệm đến đâu. Cả ba cùng quan sát một đứa trẻ và giải thích những mặt khác nhau của bước chuyển. [1, tr. 365–368, 382–383, 530–536] [2, tr. 112–113, 163–164]"
+        },
+        {
+          "kind": "heading",
+          "text": "Cách tra nguồn và tự luyện"
+        },
+        {
+          "kind": "paragraph",
+          "text": "[1] là bài trình chiếu của S. Yu. Mikhailova. [2] là giáo trình của T. L. Zhuravleva. [3] là giáo trình của S. K. Nartova-Bochaver và A. V. Potapova. Các số sau “tr.” tính từ trang đầu của từng tệp PDF. Các công trình [4]–[7] bổ sung cho câu 4 và 5. Tình huống và câu hỏi phụ được biên soạn để luyện thi."
+        }
+      ],
+      "questions": [
+        {
+          "id": "question-01",
+          "number": 1,
+          "title": "Các cách tiếp cận phát triển tâm lý",
+          "shortTitle": "Các cách tiếp cận phát triển tâm lý",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Dàn ý. Định nghĩa phát triển. So sánh nguồn gốc và cơ chế theo từng tác giả. Phân tích một kỹ năng cụ thể từ hai góc nhìn.",
+              "style": "outline"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Phát triển tâm lý là quá trình biến đổi có quy luật về số lượng, chất lượng và cấu trúc của các chức năng tâm lý và nhân cách trong đời người. Chẳng hạn, trẻ tiến bộ về trí nhớ khi nhớ được nhiều từ hơn và khi biết tự nhóm các từ theo nghĩa để dễ nhớ. [1, tr. 3, 10–15] [2, tr. 20]"
+            },
+            {
+              "kind": "heading",
+              "text": "Các đáp án khác nhau cho câu hỏi “Điều gì làm trẻ thay đổi?”"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Tác giả và cách tiếp cận",
+                  "Cơ chế và dấu hiệu phân biệt"
+                ],
+                [
+                  "G. Stanley Hall và Arnold Gesell\nHướng sinh học",
+                  "Hall từng dùng giả thuyết tái diễn để giải thích phát triển cá thể qua lịch sử phát triển của loài. Đây là quan niệm lịch sử. Gesell nghiên cứu sự chín muồi qua trình tự xuất hiện của các năng lực vận động và hành vi. [1, tr. 12, 43–44, 66–68]"
+                ],
+                [
+                  "John Locke, B. F. Skinner và Albert Bandura\nKinh nghiệm và học tập",
+                  "Locke nhấn mạnh kinh nghiệm sống. Với Skinner, hệ quả của hành động làm thay đổi xác suất hành vi lặp lại. Với Bandura, quan sát cách người khác làm cho phép lĩnh hội một khuôn mẫu trước khi tự thực hiện. [1, tr. 13, 142–144, 200–201] [2, tr. 69–71]"
+                ],
+                [
+                  "William Stern\nHội tụ hai yếu tố",
+                  "Tư chất và điều kiện sống cùng tham gia vào phát triển. Trẻ cũng chủ động tìm kiếm và khai thác cơ hội. Khi giải thích một năng lực, cần xét cả điều kiện để tư chất được bộc lộ. [1, tr. 15, 44–45]"
+                ],
+                [
+                  "Sigmund Freud\nPhân tâm học",
+                  "Xung năng vô thức, trải nghiệm sớm và xung đột giữa ham muốn, thực tế, chuẩn mực góp phần định hình nhân cách. Trình tự tâm lý tính dục gồm các giai đoạn miệng, hậu môn, dương vật, tiềm ẩn và sinh dục. [1, tr. 120–124]"
+                ],
+                [
+                  "Erik H. Erikson\nTâm lý – xã hội",
+                  "Nhân cách tiếp tục phát triển suốt đời khi cá nhân giải quyết các nhiệm vụ trong quan hệ xã hội. Ở tuổi đi học, hoàn thành việc được coi trọng có thể làm nảy sinh cảm nhận mình có năng lực. [1, tr. 124–127, 182–184]"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Các cách tiếp cận cần phân biệt gồm hướng sinh học, thuyết chín muồi, chủ nghĩa hành vi, học tập xã hội, phân tâm học và lý thuyết tâm lý–xã hội.",
+              "style": "note"
+            },
+            {
+              "kind": "heading",
+              "text": "Trẻ hình thành một cách suy nghĩ mới như thế nào?"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Jean Piaget — thuyết phát triển nhận thức. Trẻ xây dựng sơ đồ nhận thức qua hành động. Khi gặp ngựa vằn lần đầu và gọi nó là “ngựa”, trẻ dùng sơ đồ đã có để hiểu đối tượng mới. Đó là đồng hóa. Khi nhận ra các dấu hiệu phân biệt và sửa lại cách phân loại, trẻ thực hiện điều ứng. Sự tái lập cân bằng giữa hai quá trình thúc đẩy phát triển trí tuệ. [1, tr. 128–131, 244–246]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Lev S. Vygotsky — lý thuyết văn hóa – lịch sử. Chức năng tâm lý cấp cao hình thành trước hết trong tương tác giữa người với người. Qua nội tâm hóa, cá nhân dùng ngôn ngữ và các ký hiệu để tự điều khiển hành động. Vùng phát triển gần là khoảng cách giữa việc trẻ tự làm được và việc trẻ có thể làm khi được hướng dẫn. Chẳng hạn, lúc đầu trẻ phân nhóm đồ vật theo câu hỏi gợi ý của cô giáo. Về sau, trẻ tự đặt câu hỏi đó khi làm một mình. [1, tr. 290–299, 348–352, 392–394]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "A. N. Leontiev và D. B. Elkonin. Hoạt động chủ đạo tạo điều kiện cho hoạt động mới nảy sinh, cho các chức năng tâm lý tổ chức lại và cho nhân cách thay đổi. Leontiev nêu vai trò này của hoạt động. Elkonin dùng nó để giải thích sự luân phiên giữa lĩnh hội động cơ, quan hệ xã hội và làm chủ cách thức hành động. Trong trò chơi bán hàng, trẻ phải ghi nhớ vai, tuân thủ quy tắc và phối hợp với bạn. [1, tr. 371–379, 395–400, 513–516] [2, tr. 100–103]"
+            },
+            {
+              "kind": "heading",
+              "text": "Cùng quan sát một trẻ đang phân loại thẻ"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trẻ ban đầu xếp thẻ theo màu. Khi thẻ khác màu nhưng cùng hình xuất hiện, cô giáo hỏi “Nếu đổi màu, hai thẻ này còn điểm gì giống nhau?”. Trẻ đổi tiêu chí và hôm sau tự dùng tiêu chí hình dạng. Theo Piaget, chi tiết quan trọng là trẻ chỉnh sửa sơ đồ phân loại. Theo Vygotsky, hãy theo dõi quá trình câu hỏi gợi ý của cô trở thành câu trẻ có thể tự hỏi. Theo Bandura, cần quan sát xem trẻ đã thấy ai làm mẫu và tái hiện cách làm ấy ra sao. [1, tr. 244–246, 298–299, 392–394] [2, tr. 70–71]"
+            },
+            {
+              "kind": "heading",
+              "text": "Các góc nhìn bổ sung từ giáo trình"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Urie Bronfenbrenner phân tích môi trường thành các hệ liên kết. Gia đình là môi trường trực tiếp của trẻ. Sự phối hợp gia đình – nhà trường, nơi làm việc của cha mẹ và các giá trị văn hóa tác động đến trẻ theo những con đường khác nhau. Paul B. Baltes xét cả vòng đời, trong đó nhiều hướng thay đổi cùng tồn tại và kinh nghiệm tạo ra khác biệt giữa những người cùng tuổi. [2, tr. 71–73] [3, tr. 25–26]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Abraham H. Maslow nhấn mạnh nhu cầu tự hiện thực hóa, tức mong muốn bộc lộ và phát triển những khả năng của chính mình. Chẳng hạn, một giáo viên chọn học tiếp vì muốn dạy được một nội dung mà mình từng thấy quá khó. Góc nhìn nhân văn hướng sự phân tích vào ý nghĩa của mục tiêu do cá nhân lựa chọn. [2, tr. 34, 228]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bài trả lời mẫu"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Phát triển tâm lý là sự biến đổi có quy luật của các quá trình tâm lý, hoạt động và nhân cách trong đời người. Nó bao gồm biến đổi về số lượng và sự xuất hiện của những cách hành động mới về chất. Các cách tiếp cận giải thích nguồn gốc và cơ chế của những biến đổi này theo các hướng khác nhau."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Arnold Gesell nhấn mạnh vai trò của sự chín muồi. William Stern coi phát triển là kết quả hội tụ giữa tư chất di truyền và điều kiện môi trường. Theo B. F. Skinner, hệ quả của hành vi và sự củng cố có vai trò quan trọng. Albert Bandura cho thấy giá trị của việc quan sát mẫu. Sigmund Freud liên hệ sự hình thành nhân cách với xung năng, xung đột và kinh nghiệm sớm. Erik H. Erikson mô tả các nhiệm vụ tâm lý–xã hội mà con người giải quyết trong suốt cuộc đời."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Theo Jean Piaget, trẻ chủ động xây dựng các sơ đồ nhận thức. Trẻ đưa kinh nghiệm mới vào sơ đồ hiện có qua đồng hóa và sửa đổi sơ đồ qua điều ứng. Trong lý thuyết văn hóa–lịch sử của Lev S. Vygotsky, các chức năng tâm lý cấp cao hình thành trước hết trong hoạt động chung. Ví dụ, lúc đầu trẻ phân nhóm thẻ nhờ câu hỏi của người lớn, rồi tự đặt những câu hỏi đó cho mình. Đây là một ví dụ về nội tâm hóa. A. N. Leontiev và D. B. Elkonin chỉ ra vai trò của hoạt động chủ đạo trong việc tổ chức lại các quá trình tâm lý và quan hệ của trẻ. Khi giải thích một thay đổi cụ thể, cần nêu cơ chế mà từng tác giả chú trọng."
+            },
+            {
+              "kind": "heading",
+              "text": "Câu hỏi phụ để luyện vấn đáp"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đồng hóa khác điều ứng thế nào? Khi đồng hóa, trẻ áp dụng sơ đồ hiện có cho đối tượng mới. Khi điều ứng, trẻ sửa đổi sơ đồ để tính đến đặc điểm của đối tượng.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Nhận biết vùng phát triển gần bằng cách nào? So sánh việc trẻ tự giải nhiệm vụ với việc trẻ giải khi được hỗ trợ vừa sức. Sau đó kiểm tra phần việc nào trẻ có thể tự đảm nhận.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Dấu hiệu nào cho thấy một hoạt động là chủ đạo? Trong hoạt động đó, những hoạt động khác nảy sinh, các quá trình tâm lý được tổ chức lại và hình thành những phẩm chất nhân cách quan trọng cho lứa tuổi.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Các khái niệm dùng trong bài nói dựa vào [1, tr. 124–131, 244–246, 298–299, 371–374] và [2, tr. 69–71, 100–103].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/person/piaget",
+            "#/person/vygotsky",
+            "#/person/skinner",
+            "#/person/bandura",
+            "#/person/freud",
+            "#/person/erikson",
+            "#/person/maslow",
+            "#/interventions/authors/developmental/vygotsky/t01"
+          ]
+        },
+        {
+          "id": "question-02",
+          "number": 2,
+          "title": "Phân kỳ phát triển tâm lý người",
+          "shortTitle": "Phân kỳ phát triển tâm lý người",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Dàn ý. Nêu tiêu chí phân kỳ. Trình bày Vygotsky và Elkonin ở tuổi thơ. Dùng Erikson để mở rộng từ nhũ nhi đến tuổi già.",
+              "style": "outline"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Phân kỳ xác định các giai đoạn khác nhau về chất. Tuổi theo lịch cho biết thời gian đã sống. Tuổi sinh học phản ánh biến đổi cơ thể, tuổi xã hội phản ánh vai trò đang đảm nhận, còn tuổi tâm lý phản ánh cách tổ chức hoạt động và đời sống tâm lý ở giai đoạn đó. [1, tr. 4–5, 10] [2, tr. 49–53]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Lev S. Vygotsky xét quan hệ đặc thù giữa trẻ và môi trường ở mỗi tuổi. Trong thời kỳ ổn định hình thành cấu tạo tâm lý mới. Khi quan hệ cũ cần tổ chức lại, trẻ bước qua thời kỳ chuyển tiếp. Bài giảng nêu các mốc chào đời, 1, 3, 7 và 13 tuổi. Giáo trình còn ghi mốc 17 tuổi. [1, tr. 365–368] [2, tr. 53–55]"
+            },
+            {
+              "kind": "heading",
+              "text": "Sáu hoạt động chủ đạo theo D. B. Elkonin"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Tuổi gần đúng",
+                  "Hoạt động chủ đạo",
+                  "Trẻ lĩnh hội điều gì?"
+                ],
+                [
+                  "Từ sinh đến 1 tuổi",
+                  "Giao tiếp cảm xúc trực tiếp với người lớn",
+                  "Đáp lại nét mặt, giọng nói và chủ động tìm tiếp xúc."
+                ],
+                [
+                  "1–3 tuổi",
+                  "Hoạt động với đồ vật",
+                  "Học cách dùng đồ vật theo công dụng xã hội, như tự dùng thìa."
+                ],
+                [
+                  "3–7 tuổi",
+                  "Chơi đóng vai theo chủ đề",
+                  "Tiếp nhận vai, quy tắc và quan hệ giữa người với người."
+                ],
+                [
+                  "7–12 tuổi",
+                  "Hoạt động học tập",
+                  "Hình thành cách học, tự kiểm tra và suy xét cách mình giải bài."
+                ],
+                [
+                  "12–15 tuổi",
+                  "Giao tiếp thân tình với bạn đồng trang lứa",
+                  "Xây dựng quan hệ bình đẳng, nhận biết vị trí của mình trong nhóm."
+                ],
+                [
+                  "15–17 tuổi",
+                  "Học tập gắn với định hướng nghề",
+                  "Liên kết môn học, khả năng và kế hoạch chọn nghề."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bảng theo [1, tr. 382–383]. Giáo trình ghi khoảng 6–7 đến 10–11 tuổi cho học sinh nhỏ [2, tr. 56–58]. Sáu hoạt động tạo thành ba cặp tương ứng với tuổi thơ sớm, tuổi thơ và tuổi thiếu niên. Trong mỗi cặp, việc lĩnh hội động cơ và quan hệ xã hội luân phiên với việc làm chủ phương thức hành động. [1, tr. 371–375, 382–383, 395–397] [2, tr. 102–103]",
+              "style": "note"
+            },
+            {
+              "kind": "heading",
+              "text": "Tám nhiệm vụ tâm lý – xã hội và các tiêu chí phân kỳ"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Erik H. Erikson mô tả mỗi giai đoạn bằng một mâu thuẫn tâm lý – xã hội. Giải quyết mâu thuẫn theo hướng thuận lợi giúp một năng lực nhân cách phát triển. Các mốc tuổi và phẩm chất dưới đây theo đúng bảng ở trang 126 của bài trình chiếu. [1, tr. 124–127, 179–188] [2, tr. 79–80]"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Tuổi trong bảng",
+                  "Hai khuynh hướng của nhiệm vụ",
+                  "Phẩm chất có thể hình thành"
+                ],
+                [
+                  "Từ sinh đến 1",
+                  "Tin tưởng cơ bản / ngờ vực",
+                  "Hy vọng"
+                ],
+                [
+                  "1–3",
+                  "Tự chủ / hổ thẹn và nghi ngờ",
+                  "Ý chí"
+                ],
+                [
+                  "3–6",
+                  "Chủ động / mặc cảm có lỗi",
+                  "Khả năng theo đuổi mục đích"
+                ],
+                [
+                  "6–12",
+                  "Siêng năng / cảm giác thua kém",
+                  "Năng lực"
+                ],
+                [
+                  "12–19",
+                  "Bản sắc / mơ hồ về vai trò",
+                  "Sự trung thành"
+                ],
+                [
+                  "20–25",
+                  "Gắn bó thân mật / cô lập",
+                  "Tình yêu"
+                ],
+                [
+                  "26–64",
+                  "Tạo dựng cho thế hệ sau / trì trệ",
+                  "Sự chăm lo"
+                ],
+                [
+                  "Từ 65",
+                  "Toàn vẹn của cái tôi / tuyệt vọng",
+                  "Sự minh triết"
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Vì sao các bảng có số giai đoạn và mốc tuổi khác nhau?"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Jean Piaget dựa vào cấu trúc trí tuệ. Trang 129–131 trình bày bốn giai đoạn gồm cảm giác – vận động (0–2), tiền thao tác (2–7), thao tác cụ thể (7–11) và thao tác hình thức (từ khoảng 12). Trang 249–250 gộp thành ba thời kỳ lớn. Trong bảng này, thời kỳ II gồm cả tiền thao tác lẫn thao tác cụ thể. [1, tr. 129–131, 249–250]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "D. B. Bromley bao quát năm chu kỳ gồm trước sinh, tuổi thơ, tuổi thanh niên, trưởng thành và lão hóa. Riêng chủ đề 16 của bài giảng dùng các khoảng 18–30, 30–45 và 45–55 cho đầu, giữa và cuối tuổi trưởng thành. Khi dùng một mốc tuổi, hãy nêu tên sơ đồ hoặc chủ đề đã cung cấp mốc đó. [1, tr. 670–672, 692] [2, tr. 59, 220–221]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bài trả lời mẫu"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Phân kỳ phát triển là việc xác định các giai đoạn khác nhau về chất và căn cứ của sự chuyển tiếp giữa chúng. Tuổi theo lịch giúp ước lượng thời gian thay đổi. Để mô tả một lứa tuổi về mặt tâm lý, cần xác định những quan hệ, phương thức hoạt động và phẩm chất mới nào hình thành trong giai đoạn đó."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Lev S. Vygotsky mô tả lứa tuổi dựa trên tình huống xã hội của sự phát triển, cấu tạo tâm lý mới theo tuổi và sự xen kẽ giữa thời kỳ ổn định với thời kỳ khủng hoảng. D. B. Elkonin mô tả sự thay đổi hoạt động chủ đạo. Trình tự đi từ giao tiếp cảm xúc trực tiếp giữa trẻ sơ sinh và người lớn, qua thao tác với đồ vật và chơi đóng vai. Học tập trở thành hoạt động chủ đạo ở đầu tuổi đi học, giao tiếp thân tình với bạn đồng trang lứa ở tuổi thiếu niên và học tập gắn với định hướng nghề ở đầu tuổi thanh niên. Qua trò chơi, trẻ lĩnh hội ý nghĩa các vai xã hội. Qua học tập, trẻ học cách phân tích phương pháp chung để giải một bài toán."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Để mô tả cả đời người, có thể dùng mô hình của Erik H. Erikson. Mỗi giai đoạn trong tám giai đoạn gắn với một nhiệm vụ tâm lý–xã hội. Bản sắc nổi bật ở tuổi thanh niên, gắn bó thân mật ở đầu tuổi trưởng thành, đóng góp cho thế hệ sau ở tuổi trưởng thành và tính toàn vẹn của cái tôi ở tuổi già. Jean Piaget lấy cấu trúc trí tuệ làm căn cứ phân kỳ. Khi so sánh các mốc tuổi, cần nêu tác giả, tiêu chí và lĩnh vực phát triển đang xét."
+            },
+            {
+              "kind": "heading",
+              "text": "Câu hỏi phụ để luyện vấn đáp"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vì sao Vygotsky và Elkonin mô tả cùng một bước chuyển theo hai cách? Vygotsky làm rõ sự thay đổi trong quan hệ của trẻ với môi trường xã hội và sự xuất hiện của cấu tạo tâm lý mới. Elkonin chỉ ra hoạt động chủ đạo tạo điều kiện cho thay đổi đó.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vì sao sơ đồ của Piaget trong bài giảng có lúc ghi ba, có lúc ghi bốn? Trong sơ đồ ba thời kỳ lớn, thời kỳ thứ hai gồm hai tiểu giai đoạn tiền thao tác và thao tác cụ thể. Tách hai tiểu giai đoạn ra sẽ có bốn giai đoạn.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "A. V. Petrovsky bổ sung điều gì? Ông nhấn mạnh quan hệ với nhóm có ý nghĩa. Khi gia nhập nhóm, cá nhân lĩnh hội chuẩn mực, thể hiện nét riêng và tìm cách đóng góp được nhóm công nhận.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vygotsky còn phân nhóm các sơ đồ phân kỳ theo tiêu chí bên ngoài, theo một dấu hiệu đơn lẻ hoặc theo các biến đổi bản chất bên trong. Ví dụ, nếu chỉ lấy sự thay răng theo P. P. Blonsky, cần giải thích thêm điều gì thay đổi trong quan hệ, tư duy và nhân cách của trẻ. [1, tr. 18–19] [2, tr. 52–53]",
+              "style": "note"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Các pha của Petrovsky là thích nghi, cá thể hóa và hội nhập. [1, tr. 386–390] [2, tr. 113–114]",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/person/piaget",
+            "#/person/vygotsky",
+            "#/person/erikson",
+            "#/interventions/authors/developmental/elkonin/t03",
+            "#/knowledge/foundation/developmental-psychology/question-03"
+          ]
+        },
+        {
+          "id": "question-03",
+          "number": 3,
+          "title": "Khủng hoảng lứa tuổi và mâu thuẫn phát triển",
+          "shortTitle": "Khủng hoảng lứa tuổi và mâu thuẫn phát triển",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Dàn ý. Gọi tên nhu cầu mới. Xác định hình thức hoạt động hay quan hệ cũ. Giải thích sự tổ chức lại và kết quả tâm lý.",
+              "style": "outline"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khủng hoảng lứa tuổi là một bước ngoặt trong quá trình phát triển. Trong giai đoạn ổn định, năng lực và động cơ mới dần hình thành. Đến lúc cách làm quen thuộc hoặc vị trí hiện có hạn chế điều cá nhân muốn thực hiện. Qua thử nghiệm, thương lượng và hoạt động mới, họ có thể đảm nhận một vị trí khác. Phản ứng bề ngoài chỉ là một phần dữ kiện để giải thích bước chuyển. [1, tr. 14, 365–368, 395–396] [2, tr. 56–58, 101–102]"
+            },
+            {
+              "kind": "heading",
+              "text": "Mỗi tác giả giải thích phần nào của bước chuyển?"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Tác giả",
+                  "Câu hỏi để phân tích"
+                ],
+                [
+                  "Lev S. Vygotsky",
+                  "Quan hệ đặc thù giữa trẻ với môi trường đã thay đổi ra sao? Cấu tạo tâm lý mới khiến trẻ trải nghiệm cùng một yêu cầu của người lớn theo cách mới như thế nào? [1, tr. 365–368]"
+                ],
+                [
+                  "A. N. Leontiev và D. B. Elkonin",
+                  "Nhu cầu, động cơ nào đã nảy sinh trong hoạt động cũ? Trẻ còn thiếu cách hành động hoặc vị trí nào để thực hiện nó? Việc thử một hoạt động mới mở ra khả năng gì? [1, tr. 371–375, 395–400] [2, tr. 100–103]"
+                ],
+                [
+                  "L. I. Bozhovich",
+                  "Điều gì đã thay đổi trong cách trẻ hiểu về chính mình? Khoảng ba tuổi, trẻ trải nghiệm mình là chủ thể tự làm. Khoảng bảy tuổi, trẻ hiểu mình đang giữ một vị trí trong các quan hệ xã hội. [1, tr. 498–501, 530–531] [2, tr. 112–113, 163–164]"
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Phân tích «Con tự làm» ở tuổi lên ba"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trẻ muốn tự cài dép. Người lớn quen làm hộ để kịp giờ. Trẻ có thể hất tay người lớn dù vẫn muốn đi chơi. Nhu cầu ở đây là được làm chủ hành động. Người lớn có thể giữ chiếc dép và giao cho trẻ phần cài quai vừa sức. Trẻ vừa học một thao tác, vừa trải nghiệm rằng sáng kiến của mình có chỗ trong quan hệ với người lớn. [1, tr. 496–506] [2, tr. 143–146]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi được hỏi về dấu hiệu, có thể nêu bảy biểu hiện được mô tả sau E. Köhler và Lev S. Vygotsky. Đó là phản ứng phủ định, khăng khăng, chống nếp cũ, đòi tự quyết, phản kháng, hạ thấp điều từng quý và áp đặt ý mình. Chìa khóa giải thích vẫn là động cơ đứng sau hành vi. [1, tr. 496–503] [2, tr. 143–145]"
+            },
+            {
+              "kind": "heading",
+              "text": "Phân tích mâu thuẫn từ nhũ nhi đến tuổi già"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Bước chuyển",
+                  "Nhu cầu mới gặp giới hạn nào?",
+                  "Hình thức hoạt động hoặc quan hệ mới"
+                ],
+                [
+                  "Khoảng 1 tuổi",
+                  "Trẻ muốn tự đến gần và thao tác với đồ vật. Đi, nói và phối hợp với người lớn đang hình thành.",
+                  "Trẻ chỉ vật mình muốn, bước đến và nhờ hỗ trợ bằng cử chỉ hay từ đầu tiên. [1, tr. 419–421]"
+                ],
+                [
+                  "Khoảng 7 tuổi",
+                  "Trẻ muốn được công nhận ở vai trò học sinh. Trò chơi quen thuộc chưa đáp ứng hết mong muốn được giao việc có ý nghĩa.",
+                  "Trẻ tự chuẩn bị đồ dùng, thực hiện nhiệm vụ và xét kết quả theo yêu cầu chung. Hình thành vị thế bên trong của người học sinh. [1, tr. 530–536] [2, tr. 163–164]"
+                ],
+                [
+                  "Tuổi thiếu niên",
+                  "Cảm giác mình đã lớn gặp cách kiểm soát vốn phù hợp với trẻ nhỏ. Nhóm bạn trở thành nguồn công nhận quan trọng.",
+                  "Thiếu niên cùng bàn quy tắc, được tham gia quyết định và chịu trách nhiệm. Mức độ xung đột phụ thuộc cả cách người lớn ứng xử. [1, tr. 599–608]"
+                ],
+                [
+                  "Cuối phổ thông",
+                  "Mong muốn tự chọn con đường sống gặp yêu cầu đưa ra quyết định thật khi kinh nghiệm nghề còn hạn chế.",
+                  "Tìm hiểu nghề, trao đổi với người đi làm và thử một nhiệm vụ nghề giúp cụ thể hóa dự định. [1, tr. 646, 655–660] [2, tr. 211–213]"
+                ],
+                [
+                  "Giữa đời",
+                  "Người trưởng thành cân nhắc khoảng cách giữa dự định thời trẻ, thành tựu hiện tại và điều còn muốn đóng góp.",
+                  "Có thể học thêm, đổi nội dung công việc, hướng dẫn đồng nghiệp hoặc xác lập lại ưu tiên gia đình. [1, tr. 681–682] [2, tr. 229–231, 235–236]"
+                ],
+                [
+                  "Khi nghỉ hưu",
+                  "Nhu cầu được tham gia và được cần đến vẫn còn, trong khi vị trí công tác và các cuộc gặp hằng ngày thay đổi.",
+                  "Cá nhân có thể nhận vai trò cố vấn, tham gia một nhóm hoặc duy trì quan hệ cũ theo thỏa thuận mới. [1, tr. 689–691] [2, tr. 241–243]"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ở bảy tuổi, Bozhovich nhấn mạnh vị thế bên trong của người học sinh. Vygotsky nhấn mạnh sự khái quát hóa trải nghiệm. Chẳng hạn, sau nhiều lần thành công, trẻ có thể hình thành một nhận định bền hơn về khả năng của mình và dự đoán kết quả trước khi hành động. [2, tr. 163–164]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bước chuyển ở người trưởng thành có gì riêng?"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ở tuổi trưởng thành, công việc, gia đình, sức khỏe và cơ hội lựa chọn khiến cùng một bước ngoặt có nhiều diễn biến. Daniel J. Levinson mô tả các thời kỳ chuyển tiếp quanh 30 và 40–45 tuổi trong những đường đời ông nghiên cứu. Erik H. Erikson đặt một câu hỏi khác ở trung niên, đó là cá nhân có đầu tư vào sự trưởng thành của người khác hay rơi vào trì trệ. Khi phân tích trường hợp cụ thể, cần có dữ kiện về mục tiêu, vai trò và trải nghiệm của người đó. [1, tr. 187, 681–682, 692] [2, tr. 231, 235–236]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bài trả lời mẫu"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khủng hoảng lứa tuổi là bước ngoặt phát triển, khi nhu cầu và khả năng mới mâu thuẫn với các hình thức hoạt động và quan hệ đã hình thành. Trong thời kỳ ổn định, thay đổi tích lũy dần. Khi chuyển giai đoạn, cá nhân tổ chức lại quan hệ với người xung quanh và học những cách hành động phù hợp với vị trí mới."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong quan điểm văn hóa–lịch sử của Lev S. Vygotsky, tình huống xã hội của sự phát triển được tổ chức lại. A. N. Leontiev cho thấy nhu cầu hành động có thể đi trước những khả năng mà hoạt động cũ tạo ra. L. I. Bozhovich phân tích sự thay đổi vị thế bên trong của trẻ. Ví dụ, một trẻ ba tuổi nói «con tự làm» và muốn tự cài giày, trong khi người lớn theo thói quen làm giúp để đi nhanh. Khi được làm phần vừa sức, trẻ học cách hành động mới và trải nghiệm mình là người có thể tự thực hiện."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ở tuổi lên bảy, trẻ muốn đảm nhận vị trí học sinh có ý nghĩa xã hội. Ở tuổi thiếu niên, cảm giác đã lớn có thể mâu thuẫn với cách kiểm soát cũ. Khi trưởng thành, khoảng cách giữa kế hoạch cuộc đời và những gì đã đạt được có thể dẫn tới việc xem lại mục tiêu nghề. Muốn giải thích khủng hoảng, cần nêu nhu cầu mới, giới hạn cũ và sự thay đổi trong hoạt động hoặc quan hệ mở ra bước phát triển tiếp theo. Thời điểm và mức độ khó khăn khác nhau ở mỗi người."
+            },
+            {
+              "kind": "heading",
+              "text": "Câu hỏi phụ để luyện vấn đáp"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Phân biệt phản ứng phủ định với từ chối thông thường thế nào? Trong phản ứng phủ định, điều quyết định là yêu cầu đến từ người lớn. Trong từ chối thông thường, bản thân hành động có thể khiến trẻ không muốn làm. Cần tìm hiểu động cơ của trẻ.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khăng khăng khác kiên trì thế nào? Khi khăng khăng, trẻ giữ quyết định vì đã tuyên bố trước đó. Khi kiên trì, trẻ tiếp tục nỗ lực vì mục tiêu vẫn có ý nghĩa.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bozhovich liên hệ khủng hoảng tuổi lên bảy với thay đổi nào? Vị thế bên trong của trẻ thay đổi. Trẻ nhận thức rõ hơn về cái tôi xã hội và ý nghĩa của trách nhiệm học sinh. Cần tìm hiểu cách trẻ trải nghiệm vai trò này khi vào trường.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đọc thêm hai ví dụ phân biệt hành vi và động cơ trong [2, tr. 143–145, 163–164]. Cách người lớn điều chỉnh quan hệ với thiếu niên được trình bày ở [1, tr. 604–608].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/person/vygotsky",
+            "#/person/erikson",
+            "#/interventions/authors/developmental/leontiev/t01",
+            "#/knowledge/foundation/developmental-psychology/self-check"
+          ]
+        },
+        {
+          "id": "question-04",
+          "number": 4,
+          "title": "Sự hình thành bản sắc nghề nghiệp ở tuổi trưởng thành",
+          "shortTitle": "Sự hình thành bản sắc nghề nghiệp ở tuổi trưởng thành",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Dàn ý. Định nghĩa bản sắc nghề. Dùng Klimov giải thích sự thay đổi vai trò. Phân tích cách người trưởng thành đánh giá lại công việc và đóng góp mình muốn theo đuổi.",
+              "style": "outline"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bản sắc nghề nghiệp trả lời câu hỏi “Tôi là ai trong nghề, vì sao công việc này có ý nghĩa đối với tôi, và tôi nhận trách nhiệm gì trước người khác?”. Sự lựa chọn ban đầu được kiểm nghiệm qua nhiệm vụ thật, phản hồi của tập thể và các quyết định cá nhân sẵn sàng chịu trách nhiệm. Đây là cách tổng hợp khái niệm từ phần phát triển nghề của bài giảng và phần ý nghĩa cá nhân của công việc trong giáo trình. [1, tr. 657–658, 679–682, 693] [2, tr. 228–231]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bảy vị trí trong chu kỳ phát triển nghề của E. A. Klimov"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Vị trí",
+                  "Đặc điểm theo Klimov",
+                  "Ví dụ về một giáo viên"
+                ],
+                [
+                  "1. Người chọn nghề",
+                  "Đang chọn nghề hoặc hướng nghề.",
+                  "So sánh nghề dạy học với những lựa chọn khác."
+                ],
+                [
+                  "2. Người học nghề",
+                  "Được đào tạo, lĩnh hội kiến thức, kỹ năng và giá trị nghề.",
+                  "Học phương pháp dạy và tập thiết kế bài giảng."
+                ],
+                [
+                  "3. Người đang thích nghi nghề",
+                  "Bắt đầu làm việc độc lập, thích nghi với tập thể và văn hóa nghề.",
+                  "Nhận lớp đầu tiên, tìm hiểu nếp làm việc ở trường."
+                ],
+                [
+                  "4. Người hành nghề độc lập",
+                  "Tự đảm nhiệm các nhiệm vụ có độ phức tạp trung bình.",
+                  "Tự chuẩn bị, dạy và điều chỉnh một bài học quen thuộc."
+                ],
+                [
+                  "5. Người vững tay nghề",
+                  "Có tay nghề cao, xử lý được những nhiệm vụ phức tạp.",
+                  "Điều chỉnh một bài khó cho lớp có trình độ rất khác nhau."
+                ],
+                [
+                  "6. Người có uy tín chuyên môn",
+                  "Có uy tín và ảnh hưởng chuyên môn trong tập thể.",
+                  "Đồng nghiệp chủ động xin ý kiến về một tình huống khó."
+                ],
+                [
+                  "7. Người cố vấn",
+                  "Có tay nghề cao và muốn chuyển giao kinh nghiệm.",
+                  "Giúp giáo viên mới tự phân tích rồi tự giải quyết tình huống."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Các đặc điểm ở cột giữa theo [1, tr. 679–681]. Cột cuối là ví dụ vận dụng. Các vị trí mô tả quan hệ với công việc, mức làm chủ và vai trò xã hội. Cùng tuổi, hai người có thể ở các vị trí khác nhau.",
+              "style": "note"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Tự định hướng nghề là lựa chọn hoặc điều chỉnh đường nghề. Phát triển nghề bao gồm việc học và đảm nhận công việc. Bản sắc nghề dần rõ khi người lao động gắn kinh nghiệm ấy với cách hiểu về chính mình và cộng đồng nghề mà mình thuộc về. [1, tr. 679–682] [2, tr. 228–231]"
+            },
+            {
+              "kind": "heading",
+              "text": "Từ tay nghề đến bản sắc nghề nghiệp"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ở đầu tuổi trưởng thành, việc làm độc lập cho phép kiểm nghiệm hình dung có từ khi chọn nghề. Kết quả công việc cho biết mình làm được gì. Phản hồi từ đồng nghiệp cho biết cộng đồng nghề coi trọng tiêu chuẩn nào. Qua những lựa chọn có hệ quả thực tế, người lao động dần nhận ra giá trị mình sẵn sàng bảo vệ và trách nhiệm mình muốn nhận. [1, tr. 657–658, 671, 679–681] [2, tr. 228–231]"
+            },
+            {
+              "kind": "heading",
+              "text": "Trường hợp một giáo viên được đề nghị làm tổ trưởng"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Một giáo viên 43 tuổi nhiều lần giải quyết tốt các lớp học khó. Cô được mời làm tổ trưởng nhưng còn phân vân vì muốn tiếp tục dạy và giúp giáo viên mới. Khi được hỏi “Điều gì khiến cô thấy mình vẫn đang phát triển?”, cô trả lời rằng niềm vui lớn nhất là thấy đồng nghiệp tự xử lý được một lớp mà trước đây họ rất ngại nhận."
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Góc nhìn",
+                  "Dữ kiện nào có sức giải thích?"
+                ],
+                [
+                  "Klimov\nMức làm chủ và vai trò",
+                  "Xử lý lớp khó thể hiện tay nghề. Được tập thể hỏi ý kiến cho thấy uy tín. Giúp đồng nghiệp dần tự chủ cho thấy vai trò hướng dẫn. Chức danh tổ trưởng chỉ cung cấp một phần thông tin. [1, tr. 680–681]"
+                ],
+                [
+                  "Erikson\nÝ nghĩa của đóng góp",
+                  "Mong người khác trưởng thành là một biểu hiện của xu hướng đóng góp cho thế hệ sau. Một người có thể thực hiện điều ấy qua dạy học, cố vấn, công việc sáng tạo hoặc chăm lo cho thế hệ sau. [1, tr. 187] [2, tr. 230–231]"
+                ],
+                [
+                  "Phản tư nghề nghiệp\nCách cô tự lý giải lựa chọn",
+                  "Cô có thể thử phụ trách một nhóm giáo viên mới, xin phản hồi rồi quyết định giữa quản lý, chuyên môn sâu hoặc kết hợp hai vai trò. Sự lựa chọn cho thấy cô muốn trở thành kiểu người làm nghề nào. [1, tr. 681–682] [2, tr. 229–231]"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bài giảng còn dùng thuật ngữ khoa học về sự phát triển đến độ trưởng thành để chỉ lĩnh vực nghiên cứu sự trưởng thành tâm lý và nghề nghiệp. Cơ hội phát triển chuyên môn tùy thuộc vào điều kiện xã hội, môi trường gần như gia đình và tập thể, cùng nỗ lực tự phát triển. Với người giáo viên trong ví dụ, quỹ thời gian của nhà trường và người sẵn sàng cộng tác sẽ ảnh hưởng đến việc cô có thực hiện được dự định cố vấn hay không. [1, tr. 673–674]"
+            },
+            {
+              "kind": "heading",
+              "text": "Đọc mở rộng về các vai trò đồng thời"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Donald E. Super mô tả sự nghiệp như tổ hợp và trình tự các vai trò trong đời người. Một người có thể đồng thời là người lao động, người học và người chăm sóc gia đình. Hai phương án nghề đều phù hợp với năng lực nhưng đòi hỏi thời gian và cam kết khác nhau. Góc nhìn này giúp giải thích vì sao hai đồng nghiệp ngang tay nghề có thể chọn những đường đi khác nhau. [4]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi phân tích giữa đời, bài giảng đối chiếu dự định thuở trẻ với thành quả thực tế. Giáo trình bổ sung việc đánh giá lại mục tiêu cá nhân, gia đình và nghề nghiệp. [1, tr. 681–682] [2, tr. 229–231, 235–236]",
+              "style": "note"
+            },
+            {
+              "kind": "heading",
+              "text": "Bài trả lời mẫu"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bản sắc nghề nghiệp là cách một người hiểu về chính mình với tư cách thành viên của một nghề. Nó bao gồm hiểu biết về khả năng, giá trị, trách nhiệm và cảm nhận thuộc về cộng đồng nghề nghiệp. Lựa chọn nghề xác định hướng đi ban đầu. Trong quá trình làm việc, người lao động kiểm nghiệm lựa chọn đó, nhận phản hồi và suy ngẫm về ý nghĩa của công việc."
+            },
+            {
+              "kind": "paragraph",
+              "text": "E. A. Klimov mô tả bảy vị trí trong quá trình phát triển nghề. Người chọn nghề đang cân nhắc hướng đi. Người học nghề được đào tạo. Người đang thích nghi nghề làm quen với tập thể. Người hành nghề độc lập tự xử lý nhiệm vụ có độ khó trung bình. Người vững tay nghề giải quyết nhiệm vụ khó, người có uy tín được đồng nghiệp công nhận và người cố vấn truyền kinh nghiệm tích lũy. Trình tự này cho thấy quan hệ của cá nhân với nghề thay đổi thế nào. Để hiểu bản sắc nghề, còn cần hỏi chính người đó giải thích vai trò và lựa chọn của mình ra sao."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ví dụ, một giáo viên giàu kinh nghiệm được đề nghị làm quản lý nhưng muốn tiếp tục dạy và giúp đồng nghiệp trẻ. Lựa chọn đó bộc lộ giá trị và vị thế nghề nghiệp của cô. Theo Erik H. Erikson, quan tâm đến sự trưởng thành của thế hệ sau là biểu hiện của xu hướng đóng góp. Ở giữa tuổi trưởng thành, một người có thể xem lại kế hoạch trước đây, đi sâu vào chuyên môn, học một vai trò mới hoặc đổi hướng công việc. Ý nghĩa của những quyết định này gắn với hoàn cảnh sống và cách người đó hiểu về mình."
+            },
+            {
+              "kind": "heading",
+              "text": "Câu hỏi phụ để luyện vấn đáp"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bản sắc nghề nghiệp khác trình độ chuyên môn thế nào? Trình độ chuyên môn phản ánh mức thực hiện nhiệm vụ. Bản sắc cho biết người lao động hiểu vị trí của mình, giá trị nghề và trách nhiệm của bản thân ra sao.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Người vững tay nghề, người có uy tín và người cố vấn khác nhau thế nào? Dấu hiệu tương ứng là giải quyết nhiệm vụ phức tạp, được đồng nghiệp thừa nhận và chủ động truyền kinh nghiệm cho người khác.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Giải thích chuyển nghề ở tuổi trưởng thành ra sao? Đối chiếu mục tiêu trước đây với giá trị và hoàn cảnh hiện tại. Người lao động có thể chuyển một phần kinh nghiệm sang lĩnh vực mới, đồng thời học cách xử lý những nhiệm vụ chưa quen.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Căn cứ cho bài nói và câu hỏi phụ nằm ở [1, tr. 670–674, 679–682] và [2, tr. 228–231, 235–236].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/self-report/motivation/klimov",
+            "#/person/erikson",
+            "#/knowledge/foundation/developmental-psychology/self-check"
+          ]
+        },
+        {
+          "id": "question-05",
+          "number": 5,
+          "title": "Thích nghi, duy trì nhận thức và kết nối xã hội",
+          "shortTitle": "Thích nghi, duy trì nhận thức và kết nối xã hội",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Dàn ý. Giải thích sự thay đổi không đồng đều. Phân biệt các chức năng nhận thức. Chọn cách thích nghi và duy trì quan hệ phù hợp với mục tiêu của một người cụ thể.",
+              "style": "outline"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bài giảng xem tuổi già trong quan hệ giữa thể trạng, đời sống tâm lý và vai trò xã hội. Sự thay đổi có tính không đồng thời. Cùng một người có thể cần thêm thời gian để xử lý tín hiệu mới, đồng thời tiếp tục làm tốt công việc quen thuộc cần kinh nghiệm. Theo Paul B. Baltes, phát triển diễn ra suốt đời, có được và có mất. Tính mềm dẻo cho phép điều chỉnh trong những giới hạn và điều kiện cụ thể. [1, tr. 676–679, 683–684, 687–691] [3, tr. 25–26]"
+            },
+            {
+              "kind": "heading",
+              "text": "Chức năng nào đang được sử dụng?"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Chức năng",
+                  "Biểu hiện có thể gặp",
+                  "Cách vận dụng"
+                ],
+                [
+                  "Trí tuệ linh hoạt",
+                  "Suy ra quy tắc mới hoặc giải tình huống chưa quen có thể cần nhiều thời gian.",
+                  "Khi học ứng dụng mới, cho phép thử từng thao tác, giảm áp lực thời gian rồi thử một nhiệm vụ tương tự."
+                ],
+                [
+                  "Trí tuệ kết tinh",
+                  "Vốn từ, tri thức và kinh nghiệm đã tổ chức có thể tiếp tục là điểm mạnh.",
+                  "Mời người có kinh nghiệm giải thích cách nhận ra lỗi thường gặp, rồi dùng kiến thức ấy làm điểm tựa học quy trình mới."
+                ],
+                [
+                  "Chú ý và tốc độ xử lý",
+                  "Chuyển đổi giữa hai việc hoặc lọc thông tin trong nơi ồn có thể tốn công hơn.",
+                  "Giảm nhiễu, làm từng việc và sắp thứ tự thao tác để duy trì độ chính xác."
+                ],
+                [
+                  "Trí nhớ",
+                  "Học thuộc các dữ kiện rời rạc và nhớ một việc cần làm đúng lúc có yêu cầu khác với nhớ nội dung có ý nghĩa.",
+                  "Liên kết thông tin mới với kiến thức quen thuộc. Dùng sổ hẹn hoặc tín hiệu nhắc khi cần thực hiện một ý định."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Phân biệt hai dạng trí tuệ theo [1, tr. 687–688] và [3, tr. 157–158]. Nghiên cứu về khác biệt theo tuổi của J. L. Horn và R. B. Cattell được dẫn ở [5]. Chú ý, trí nhớ và phương tiện hỗ trợ được trình bày ở [1, tr. 688–689], [2, tr. 240–241] và [3, tr. 152].",
+              "style": "note"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi đọc kết quả bài tập, cần xác định người học đã có kinh nghiệm với nội dung hay chưa và họ chịu giới hạn thời gian nào. Một người làm chậm bài tìm quy luật mới vẫn có thể đưa ra nhận định chuyên môn chính xác khi có thời gian cân nhắc. [1, tr. 687–688] [3, tr. 157–158]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ở tuổi trung niên, học thêm một công cụ nghề, cùng đồng nghiệp phân tích tình huống mới hoặc tham gia một nhóm chuyên môn vừa tạo cơ hội rèn nhận thức vừa duy trì quan hệ. Mục tiêu và cách luyện có thể tiếp tục điều chỉnh khi chuyển sang tuổi già. [1, tr. 674–679] [2, tr. 220–222]"
+            },
+            {
+              "kind": "heading",
+              "text": "Thích nghi sau nghỉ hưu qua một hoạt động có ý nghĩa"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Nghỉ hưu có thể làm thay đổi đồng thời cấu trúc ngày, thu nhập, vị trí nghề và những cuộc gặp tự nhiên. Cá nhân cần xác định điều mình muốn tiếp tục, điều cần điều chỉnh và người mình muốn giữ liên hệ. Erik H. Erikson xem khả năng nhìn lại và chấp nhận cuộc đời như một chỉnh thể là nhiệm vụ của tuổi già. Một vai trò mới có thể nối kinh nghiệm quá khứ với đóng góp hiện tại. [1, tr. 188, 683–684, 689–691] [2, tr. 241–243]"
+            },
+            {
+              "kind": "heading",
+              "text": "Một trường hợp minh họa"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Một kỹ sư đã nghỉ hưu muốn tiếp tục dạy thanh niên sửa đồ điện tử. Ông nhanh mệt trong buổi gặp đông người, vẫn nhận ra rất nhanh các lỗi kỹ thuật quen thuộc và thường quên giờ hẹn mới. Ông chọn gặp một nhóm nhỏ mỗi tuần, chuẩn bị trước một lỗi để cùng phân tích và dùng lịch có tín hiệu nhắc. Khi thành viên tự chẩn đoán được lỗi, họ kể lại cách làm để ông góp ý."
+            },
+            {
+              "kind": "heading",
+              "text": "Ba cơ chế thích nghi trong mô hình của P. B. Baltes và M. M. Baltes"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Khái niệm mở rộng",
+                  "Cơ chế trong tình huống"
+                ],
+                [
+                  "Lựa chọn",
+                  "Giữ mục tiêu truyền nghề mà ông coi trọng và tập trung vào một nhóm nhỏ phù hợp với sức lực."
+                ],
+                [
+                  "Tối ưu hóa",
+                  "Chuẩn bị ví dụ, sắp mức khó và tập trước cách hướng dẫn để sử dụng kinh nghiệm hiệu quả hơn."
+                ],
+                [
+                  "Bù trừ",
+                  "Lịch nhắc là phương tiện thay thế việc phải tự nhớ giờ. Đồng hướng dẫn hoặc ghi chú cũng có thể hỗ trợ khi điều kiện thay đổi."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Mô hình lựa chọn, tối ưu hóa và bù trừ do Paul B. Baltes và Margret M. Baltes trình bày [6]. Quan điểm phát triển suốt đời của Paul B. Baltes trong giáo trình nằm ở [3, tr. 25–26].",
+              "style": "note"
+            },
+            {
+              "kind": "heading",
+              "text": "Chất lượng và tính hai chiều của quan hệ"
+            },
+            {
+              "kind": "paragraph",
+              "text": "L. L. Carstensen và cộng sự giải thích rằng khi con người cảm nhận thời gian phía trước có giới hạn, mục tiêu có ý nghĩa cảm xúc thường được ưu tiên. Trong ví dụ, nhóm nhỏ có thể đáp ứng mong muốn gắn bó và trao đổi hai chiều. Nếu một người khác vẫn muốn gặp bạn bè nhưng thiếu phương tiện đi lại, giải pháp phù hợp có thể là giúp họ tiếp cận cuộc gặp. Nên hỏi người đó mong muốn điều gì trước khi diễn giải số lượng liên hệ. [7] [1, tr. 689–691] [2, tr. 241–243]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bài trả lời mẫu"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Thích nghi với những thay đổi theo tuổi liên quan đến thể chất, tâm lý và quan hệ xã hội. Các thay đổi diễn ra với nhịp độ khác nhau. Theo Paul B. Baltes, phát triển kéo dài suốt đời và bao gồm cả mặt được và mặt mất. Khi đánh giá khả năng của người cao tuổi, cần xét kinh nghiệm, điều kiện thực hiện nhiệm vụ và mục tiêu có ý nghĩa với họ."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong nhận thức, cần phân biệt trí tuệ linh hoạt và trí tuệ kết tinh. Trí tuệ linh hoạt thể hiện khi giải quyết nhiệm vụ chưa quen. Trí tuệ kết tinh dựa vào tri thức đã tích lũy, kể cả tri thức nghề nghiệp. Một người có thể cần thêm thời gian để học phần mềm mới, song vẫn nhận ra chính xác một vấn đề nghề nghiệp quen thuộc. Nhóm tài liệu theo nghĩa, học với nhịp độ phù hợp, tập trên nhiệm vụ thực tế và dùng sổ hẹn giúp tổ chức công việc và duy trì khả năng tự chủ."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sau khi nghỉ hưu, nếp sinh hoạt, các cuộc gặp quen thuộc và vai trò xã hội thay đổi. Có người muốn gặp bạn bè thường xuyên hơn, có người muốn hướng dẫn đồng nghiệp trẻ hoặc tham gia công việc chung của gia đình. Quan hệ nên có tính hai chiều và phù hợp với mong muốn của chính người đó. Theo Erik H. Erikson, một nhiệm vụ của tuổi già là đạt được tính toàn vẹn của cái tôi. Khi nhìn lại cuộc đời, cá nhân có thể tìm cách tham gia mới để liên kết kinh nghiệm, mối quan tâm hiện tại và các quan hệ."
+            },
+            {
+              "kind": "heading",
+              "text": "Câu hỏi phụ để luyện vấn đáp"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Vì sao thực hiện một nhiệm vụ chậm chưa mô tả được trí tuệ nói chung? Kết quả phụ thuộc thời hạn, mức độ mới và sự gắn kết giữa nhiệm vụ với kinh nghiệm. Cần đánh giá riêng tri thức và chất lượng phán đoán nghề nghiệp.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Tối ưu hóa khác bù trừ thế nào? Tối ưu hóa phát triển hoặc tận dụng tốt hơn phương pháp đang có. Bù trừ bổ sung một phương pháp hoặc phương tiện khác, chẳng hạn tín hiệu bên ngoài để nhớ giờ hẹn.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Mạng lưới giao tiếp nhỏ có luôn có nghĩa là cô đơn? Cần hỏi người đó có hài lòng với việc giao tiếp hay không. Việc chủ động chọn một số quan hệ thân thiết và tình trạng bị cô lập cần được giải thích theo các căn cứ khác nhau.",
+              "style": "answer"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Nguồn của bài nói là [1, tr. 187–188, 687–691], [2, tr. 240–243] và [3, tr. 25–26, 152, 157–158]. Hai câu hỏi phụ cuối vận dụng các công trình [6] và [7].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/person/erikson",
+            "#/knowledge/foundation/general-psychology/question-14",
+            "#/knowledge/foundation/general-psychology/question-16",
+            "#/knowledge/foundation/developmental-psychology/self-check"
+          ]
+        }
+      ],
+      "supplements": [
+        {
+          "id": "self-check",
+          "title": "Tự kiểm tra qua hai tình huống",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Đọc hai tình huống và thử trả lời thành tiếng bằng tiếng Nga trước khi xem gợi ý. Với mỗi nhận định, hãy chỉ ra chi tiết trong tình huống làm căn cứ cho cách giải thích."
+            },
+            {
+              "kind": "heading",
+              "text": "Tình huống 1. Hai trẻ cùng vào lớp một"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Mai và An cùng bảy tuổi. Cả hai biết đếm. Mai thích được giao việc, tự kiểm tra lời giải. An vẫn thích chơi cửa hàng và chỉ phân loại được tiền đồ chơi khi người lớn gợi ý. Yêu cầu. Dùng Vygotsky, Elkonin và Bozhovich để nêu ba điều cần quan sát thêm."
+            },
+            {
+              "kind": "heading",
+              "text": "Tình huống 2. Một người thợ sau khi nghỉ hưu"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Một người thợ có kinh nghiệm mất nhiều thời gian làm quen với máy mới. Các học viên vẫn thường nhờ ông chỉ nguyên nhân của những lỗi khó. Ông muốn hướng dẫn hai người tại nhà, nhưng không muốn dự mọi buổi sinh hoạt đông người. Yêu cầu. Vận dụng một lý thuyết về nghề nghiệp, một khái niệm về nhận thức và một cách giải thích lựa chọn quan hệ."
+            },
+            {
+              "kind": "heading",
+              "text": "Gợi ý đối chiếu"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Tình huống 1. Với Vygotsky, có thể so sánh việc An làm độc lập và khi được gợi ý, rồi thử một bộ tiền có màu khác để xem trẻ tự dùng được tiêu chí nào. Với Elkonin, hãy quan sát mục đích hành động khi trẻ chơi bán hàng và khi giải bài phân loại. Với Bozhovich, hãy hỏi trẻ hiểu ý nghĩa của việc được giao nhiệm vụ ở lớp ra sao. Cùng tuổi theo lịch và cùng biết đếm vẫn có thể đi kèm các động cơ học khác nhau. [1, tr. 298–299, 382–383, 530–536] [2, tr. 112–113, 163–164]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Tình huống 2. Học viên tìm đến ông cho thấy uy tín. Muốn truyền kinh nghiệm và giúp họ tự chẩn đoán là dấu hiệu của vai trò cố vấn theo Klimov. Máy mới đòi hỏi học cách thao tác, còn việc nhận ra lỗi quen huy động tri thức đã tích lũy. Trước khi kết luận về quan hệ xã hội, cần hỏi ông thích nhóm nhỏ vì thân thiết hay vì trở ngại tham gia nhóm lớn. Có thể cùng ông chọn lịch hướng dẫn phù hợp và giữ một kênh liên lạc với các học viên. [1, tr. 680–681, 687–691] [2, tr. 241–243] [3, tr. 157–158] [7]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bốn cặp thuật ngữ để tự giải thích"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Cặp thuật ngữ Nga",
+                  "Tự đặt câu hỏi phân biệt"
+                ],
+                [
+                  "Nội tâm hóa / đồng hóa",
+                  "Cá nhân biến phương tiện xã hội thành phương tiện tự điều khiển hay dùng sơ đồ đã có để hiểu đối tượng mới?"
+                ],
+                [
+                  "Cấu tạo tâm lý mới / hoạt động chủ đạo",
+                  "Điều gì mới hình thành trong tâm lý? Hoạt động nào giúp phẩm chất ấy hình thành?"
+                ],
+                [
+                  "Tự định hướng nghề / bản sắc nghề nghiệp",
+                  "Tôi chọn hoặc điều chỉnh đường nghề nào? Tôi hiểu mình là ai trong nghề?"
+                ],
+                [
+                  "Tối ưu hóa / bù trừ",
+                  "Tôi làm chủ tốt hơn cách đang dùng hay bổ sung một phương tiện khác để đạt mục tiêu?"
+                ]
+              ]
+            }
+          ],
+          "related": []
+        },
+        {
+          "id": "sources",
+          "title": "Tra cứu tài liệu theo câu thi",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Các cột dưới đây ghi số trang của từng tệp PDF. Cột bài trình chiếu là điểm bắt đầu để tra luận điểm, sơ đồ và cách dùng thuật ngữ trong học phần."
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Câu",
+                  "[1] Bài trình chiếu",
+                  "[2] Zhuravleva",
+                  "[3] Nartova-Bochaver và Potapova"
+                ],
+                [
+                  "1",
+                  "12–15, 43–45, 120–144, 244–246, 298–299, 395–400",
+                  "20, 34, 62–73, 100–103, 107–112",
+                  "25–26"
+                ],
+                [
+                  "2",
+                  "124–131, 249–250, 365–368, 382–390, 670–672",
+                  "49–59, 79–80, 113–114",
+                  "25–26"
+                ],
+                [
+                  "3",
+                  "365–368, 419–421, 496–506, 530–536, 599–608, 681–682",
+                  "57–58, 112–113, 143–146, 163–164, 235–236",
+                  "—"
+                ],
+                [
+                  "4",
+                  "187, 657–658, 670–674, 679–682, 693",
+                  "228–231, 235–236",
+                  "—"
+                ],
+                [
+                  "5",
+                  "188, 676–679, 683–684, 687–691",
+                  "220–222, 240–243",
+                  "25–26, 152, 157–158"
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Ba tài liệu của học phần"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[1] S. Yu. Mikhailova (giảng viên). Tâm lý học lứa tuổi và tâm lý học phát triển. Bài trình chiếu chủ đề 1–16. Đại học Moskva thuộc Bộ Nội vụ Nga mang tên V. Ya. Kikot, 2022.",
+              "style": "bibliography"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[2] T. L. Zhuravleva. Tâm lý học phát triển và tâm lý học lứa tuổi. Đại học Sankt-Peterburg thuộc Bộ Nội vụ Nga, 2018.",
+              "style": "bibliography"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[3] S. K. Nartova-Bochaver, A. V. Potapova. Nhập môn tâm lý học phát triển. Ấn bản thứ 5. Moskva, FLINTA, 2022.",
+              "style": "bibliography"
+            },
+            {
+              "kind": "heading",
+              "text": "Công trình đọc mở rộng cho câu 4 và câu 5"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[4] Super, D. E. (1980). A life-span, life-space approach to career development. Journal of Vocational Behavior, 16(3), 282–298.",
+              "style": "bibliography",
+              "links": [
+                [
+                  "A life-span, life-space approach to career development",
+                  "https://doi.org/10.1016/0001-8791(80)90056-1"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[5] Horn, J. L., & Cattell, R. B. (1967). Age differences in fluid and crystallized intelligence. Acta Psychologica, 26(2), 107–129.",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Age differences in fluid and crystallized intelligence",
+                  "https://pubmed.ncbi.nlm.nih.gov/6037305/"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[6] Baltes, P. B., & Baltes, M. M. (1990). Psychological perspectives on successful aging: The model of selective optimization with compensation. Trong Successful Aging: Perspectives from the Behavioral Sciences, tr. 1–34. Cambridge University Press.",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Psychological perspectives on successful aging: The model of selective optimization with compensation",
+                  "https://doi.org/10.1017/CBO9780511665684.003"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[7] Carstensen, L. L., Isaacowitz, D. M., & Charles, S. T. (1999). Taking time seriously: A theory of socioemotional selectivity. American Psychologist, 54(3), 165–181.",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Taking time seriously: A theory of socioemotional selectivity",
+                  "https://pubmed.ncbi.nlm.nih.gov/10199217/"
+                ]
+              ]
+            }
+          ],
+          "related": []
+        }
+      ]
+    },
+    {
+      "id": "general-psychology",
+      "title": "Tâm lý học đại cương",
+      "intro": [
+        {
+          "kind": "paragraph",
+          "text": "17 câu hỏi ôn thi cuối năm"
+        },
+        {
+          "kind": "paragraph",
+          "text": "F là Fedotov và Sudarik (2021), G là Gyurdzhyan, Osipova và Avdeeva (2019). Số trang dẫn trực tiếp đến sơ đồ hoặc đoạn văn trong sách. Các đoạn trích từ giáo trình đã được dịch sang tiếng Việt. Số trong ngoặc vuông dẫn đến nguồn bổ sung."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Phần còn thiếu trong giáo trình  Hai giáo trình chưa trình bày có hệ thống câu 12 về cơ chế phòng vệ. Cũng chưa tìm thấy công thức ba định luật và cách đọc đường cong ở câu 8, hay công thức Stern ở câu 17. Các câu có bổ sung đều ghi rõ nguồn.",
+          "style": "note"
+        }
+      ],
+      "questions": [
+        {
+          "id": "question-01",
+          "number": 1,
+          "title": "Khái niệm, cấu trúc và nội dung của tâm lý",
+          "shortTitle": "Tâm lý và hình ảnh tâm lý",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Tâm lý cho phép sinh vật phản ánh hiện thực và điều chỉnh hoạt động dựa trên sự phản ánh ấy. Cùng một sự vật có thể hiện lên khác nhau tùy nhiệm vụ, kiến thức và kinh nghiệm của mỗi người. Nhờ vậy, con người có thể hình dung trước kết quả và điều chỉnh hành động khi đang thực hiện."
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Tâm lý là chức năng của não, thể hiện ở sự phản ánh chủ quan hiện thực khách quan bằng các hình ảnh tinh thần. Trên cơ sở đó, hoạt động sống của cơ thể và sự tương tác của con người với môi trường bên ngoài được điều chỉnh.” [F, tr. 15]",
+              "style": "quote"
+            },
+            {
+              "kind": "heading",
+              "text": "Bốn nhóm hiện tượng tâm lý"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Nhóm",
+                  "Dấu hiệu phân biệt và ví dụ"
+                ],
+                [
+                  "Quá trình",
+                  "Diễn ra theo thời gian. Tri giác và tư duy giúp nhận thức, cảm xúc thể hiện thái độ, nỗ lực ý chí giúp duy trì mục đích."
+                ],
+                [
+                  "Trạng thái",
+                  "Nền tâm lý tạm thời của hoạt động. Mệt cuối buổi học hoặc lo trước khi trả lời có thể ảnh hưởng đồng thời đến nhiều quá trình."
+                ],
+                [
+                  "Thuộc tính",
+                  "Những đặc điểm tương đối ổn định của cá nhân, gồm khí chất, tính cách, xu hướng nhân cách và năng lực."
+                ],
+                [
+                  "Cấu tạo tâm lý",
+                  "Kết quả hình thành qua kinh nghiệm, gồm tri thức, kỹ xảo và kỹ năng. Người học sử dụng chúng trong những hành động sau này."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Nội dung của hình ảnh tâm lý"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Hình ảnh tâm lý thể hiện sự vật, thuộc tính hoặc tình huống đối với chủ thể. Nó có thể mang tính thị giác, thính giác hoặc xúc giác. Khi tri giác, sự vật đang tác động vào giác quan. Biểu tượng trí nhớ tái hiện cái đã tri giác, còn tưởng tượng dựng nên hình ảnh của cái có thể xảy ra. Một giai điệu đang nghe và giai điệu ta nhẩm lại hôm sau có nguồn hình thành khác nhau."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trang tra cứu  F, tr. 15, 17 — định nghĩa, hình ảnh và bốn nhóm. G, tr. 16 — nhận thức cảm tính và hình ảnh thứ cấp.",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/knowledge/foundation/general-psychology/question-04",
+            "#/knowledge/foundation/general-psychology/question-09"
+          ]
+        },
+        {
+          "id": "question-02",
+          "number": 2,
+          "title": "Định nghĩa và cấu trúc của hoạt động. Hành động là đơn vị cấu trúc. Các loại hoạt động",
+          "shortTitle": "Hoạt động và hành động",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Hoạt động là tính tích cực của con người do nhu cầu thúc đẩy và ý thức điều chỉnh. Qua hoạt động, con người lĩnh hội, cải biến thế giới và chính mình. Hoạt động có đối tượng, mang tính xã hội và hướng đích. Đối tượng là cái con người tác động tới, còn phương tiện là cái được dùng để hành động."
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Hành động là bộ phận của hoạt động có mục đích riêng mà con người ý thức được.” [F, tr. 31]",
+              "style": "quote"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Cấp độ theo A. N. Leontiev",
+                  "Phân tích việc ôn thi"
+                ],
+                [
+                  "Hoạt động — động cơ",
+                  "Vì điều gì? Sinh viên học để nắm vững nghề nghiệp. Nhu cầu tạo sức thúc đẩy ban đầu, động cơ hướng việc học vào một đối tượng xác định."
+                ],
+                [
+                  "Hành động — mục đích",
+                  "Cần đạt kết quả nào? Hôm nay sinh viên muốn giải thích hai định luật. Họ có thể kiểm tra kết quả qua công thức và ví dụ."
+                ],
+                [
+                  "Thao tác — điều kiện",
+                  "Thực hiện bằng cách nào? Ở nhà sinh viên gõ thẻ ôn tập, khi đi đường thì đọc để điện thoại ghi âm. Mục đích giữ nguyên, điều kiện làm thay đổi thao tác."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Việc thực hiện dựa trên các chức năng tâm sinh lý như phân biệt tín hiệu cảm giác và phối hợp vận động. Qua luyện tập, một hành động có thể trở thành thao tác của hành động khác. Khi đã gõ phím thành thạo, sinh viên dành sự chú ý cho cách lập luận."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Hành động cũng có thể thay đổi hình thức. Từ đếm bằng đồ vật đến tính nhẩm là quá trình nhập tâm. Khi người học sắp đồ vật lên bàn để giải thích cách tính cho bạn, phương án bên trong được biểu hiện ra ngoài. [F, tr. 33]"
+            },
+            {
+              "kind": "heading",
+              "text": "Bốn loại hoạt động chính"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Giao tiếp giúp trao đổi thông tin và xác lập quan hệ. Trong vui chơi, con người trải nghiệm vai và quy tắc trong tình huống giả định. Học tập nhằm lĩnh hội tri thức và phương thức hành động. Lao động tạo ra sản phẩm vật chất hoặc tinh thần có ích cho xã hội. Một buổi đóng vai trên lớp có thể kết hợp nhiều loại hoạt động. Động cơ cho biết loại nào giữ vai trò chủ đạo."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trang tra cứu  F, tr. 30–35 — định nghĩa, cấp độ, điều kiện thực hiện, các loại hoạt động và quá trình lĩnh hội.",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/interventions/authors/developmental/leontiev",
+            "#/knowledge/foundation/developmental-psychology/question-02",
+            "#/knowledge/foundation/general-psychology/question-05"
+          ]
+        },
+        {
+          "id": "question-03",
+          "number": 3,
+          "title": "Tự đánh giá và mức kỳ vọng. Hành vi ứng với các kiểu tự đánh giá",
+          "shortTitle": "Tự đánh giá và mức kỳ vọng",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Tự đánh giá là nhận định của cá nhân về phẩm chất, khả năng và vị trí của mình trong quan hệ với người khác. Mức kỳ vọng hay mức nguyện vọng thể hiện ở độ khó của mục tiêu người đó tự chọn. Khái niệm thứ nhất trả lời “Hiện tôi làm được gì?”, khái niệm thứ hai trả lời “Tôi chọn chinh phục mức khó nào?”."
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Tự đánh giá gắn chặt với mức kỳ vọng, tức mức độ khó của những mục tiêu mà con người tự đặt ra.” [G, tr. 47]",
+              "style": "quote"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cần xét mức cao hay thấp, độ sát thực tế và độ ổn định của việc tự đánh giá trước những lần thành công, thất bại. Người giàu kinh nghiệm có thể đánh giá cao bản thân một cách chính xác. Muốn xét độ sát thực tế, cần đối chiếu trong một lĩnh vực cụ thể qua nhiều lần thực hiện."
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Kiểu tự đánh giá",
+                  "Cách có thể phản ứng với nhiệm vụ và phản hồi"
+                ],
+                [
+                  "Sát thực tế",
+                  "Đối chiếu độ khó với khả năng. Khi mắc lỗi, xác định cách làm cần sửa rồi điều chỉnh mục tiêu tiếp theo."
+                ],
+                [
+                  "Cao hơn thực lực",
+                  "Ước lượng quá cao mức sẵn sàng, nhận nhiệm vụ khi chưa đủ chuẩn bị, có thể bỏ tập hoặc bác bỏ góp ý có căn cứ."
+                ],
+                [
+                  "Thấp hơn thực lực",
+                  "Có thể từ chối việc vừa sức, liên tục kiểm tra lại đáp án đúng hoặc quy nhiều lần thành công cho may mắn."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Quan sát mối liên hệ qua một bài tập"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sau khi trả lời đúng ba trong năm câu, sinh viên tự nhận xét kết quả rồi chọn độ khó của lượt sau. Cùng ba câu đúng, người này xem là tiến bộ, người khác xem là thất bại vì mục tiêu trước đó là đúng cả năm. Cần ghi mục tiêu ban đầu, kết quả thực tế và lựa chọn mới. Một phản ứng riêng lẻ còn chịu ảnh hưởng của mệt mỏi và ý nghĩa của điểm số."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Mức kỳ vọng có thể thay đổi. Sau thành công, người học thường chọn nhiệm vụ tiếp theo khó hơn. Sau nhiều lần thất bại, họ có thể hạ độ khó hoặc đổi cách chuẩn bị. Cần đối chiếu lựa chọn qua nhiều lượt liên tiếp để nhận ra sự điều chỉnh. [1]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  Fedotov chưa trình bày có hệ thống cặp khái niệm này. Định nghĩa chính ở G, tr. 47–48. F, tr. 48 nêu liên hệ giữa nỗi sợ thất bại và tự đánh giá. Các tình huống trên là ví dụ minh họa.",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/self-report/emotion/self-attitude",
+            "#/knowledge/foundation/general-psychology/question-11"
+          ]
+        },
+        {
+          "id": "question-04",
+          "number": 4,
+          "title": "Quan hệ giữa điều chỉnh hành vi có ý thức và không có ý thức. Các hiện tượng tâm lý không được ý thức",
+          "shortTitle": "Điều chỉnh có ý thức và không có ý thức",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Điều chỉnh có ý thức cho phép dự kiến kết quả, chọn phương tiện, nhận ra sai sót và sửa kế hoạch. Đồng thời, những thao tác quen thuộc, kinh nghiệm trước đây và một số động cơ vẫn ảnh hưởng đến hành vi bên ngoài sự nhận biết hiện thời. Con người có thể đạt mục đích có ý thức bằng những thao tác được thực hiện tự động."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Kỹ xảo đã hình thành có đặc điểm là “sự kiểm soát có ý thức đối với nó được thu gọn (giảm bớt)”. [F, tr. 35]",
+              "style": "quote"
+            },
+            {
+              "kind": "heading",
+              "text": "Ba nhóm theo cách phân loại của Yu. B. Gippenreiter [2]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "1. Cơ chế ngoài ý thức của hành động có ý thức. Có dạng tự động nguyên phát như chớp mắt và dạng hình thành qua học tập như cử động ngón tay khi gõ phím. Tâm thế là sự sẵn sàng tri giác hay hành động theo một hướng trước khi chủ thể lựa chọn có ý thức. Những cử chỉ vô tình hoặc sự căng cơ lúc trả lời là hiện tượng đi kèm."
+            },
+            {
+              "kind": "paragraph",
+              "text": "2. Động lực ngoài ý thức. Một người biết mình đang làm gì nhưng lời giải thích của họ có thể chỉ phản ánh một phần động cơ. Việc luôn muốn trả lời trước có thể xuất phát từ cả hứng thú lẫn nhu cầu được công nhận. Với một trường hợp cụ thể, cần thêm dữ liệu để kiểm tra giả thuyết này."
+            },
+            {
+              "kind": "paragraph",
+              "text": "3. Quá trình “siêu ý thức”. Trong cách phân loại này, thuật ngữ chỉ sự xử lý bên trong kéo dài, đến khi cả lời giải hoặc cách hiểu mới xuất hiện trong ý thức. Ví dụ, sau nhiều lần thử chưa thành, người học bất chợt nhận ra cách chứng minh."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi đổi cách bố trí bàn phím, người gõ thành thạo lại phải nhìn vị trí từng phím. Khó khăn mới khiến thao tác trở về dưới sự kiểm soát của chú ý. Khái niệm vô thức gắn với xung đột và dồn nén trong phân tâm học được làm rõ ở câu 12."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  F, tr. 35, 43, 55 — kỹ xảo, động cơ và ý chí. G, tr. 8–9, 40, 49 — các cấp điều chỉnh và tâm thế. Hệ thống ba nhóm lấy từ bài giảng 5–6 [2].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/person/freud",
+            "#/knowledge/foundation/general-psychology/question-12"
+          ]
+        },
+        {
+          "id": "question-05",
+          "number": 5,
+          "title": "Động cơ trong tâm lý học hoạt động. Sự đối tượng hóa nhu cầu và sự phát triển động cơ",
+          "shortTitle": "Động cơ và sự đối tượng hóa nhu cầu",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Tâm lý học hoạt động đặt câu hỏi vì sao một người chọn hoạt động này và nó có ý nghĩa gì với họ. Nhu cầu tạo ra sự sẵn sàng tìm kiếm. Động cơ gắn hoạt động với đối tượng có khả năng thỏa mãn nhu cầu. Mục đích xác định kết quả cụ thể mà chủ thể ý thức được khi hành động."
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Động cơ là hình thức biểu hiện của nhu cầu, là cái thúc đẩy con người tiến hành một hoạt động nhất định.” [F, tr. 30]",
+              "style": "quote"
+            },
+            {
+              "kind": "heading",
+              "text": "Nhu cầu tìm được đối tượng như thế nào [2]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trước khi gặp đối tượng, con người cảm thấy thiếu hụt và thử nhiều cách để đáp ứng. Chẳng hạn, một sinh viên năm nhất thiếu giao tiếp trong lớp mới. Bạn ấy tham gia nhiều hoạt động nhưng chưa hướng vào hoạt động cụ thể nào."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi gặp đối tượng, sinh viên nhận thấy việc cùng thảo luận ở câu lạc bộ đáp ứng nhu cầu giao tiếp. Từ đây, thảo luận với người khác có sức thúc đẩy việc tham gia. Theo A. N. Leontiev, nhu cầu đã được đối tượng hóa. Đối tượng có thể là vật, người khác, tri thức hoặc chính cách thức tương tác."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sau khi nhu cầu được đối tượng hóa, sự tìm kiếm có tính chọn lọc. Sinh viên quay lại đúng câu lạc bộ đó và đặt mục đích cụ thể như chuẩn bị một câu hỏi cho buổi gặp. Một hoạt động thường có nhiều động cơ. Bên cạnh hứng thú với chủ đề còn có thể có mong muốn được nhóm công nhận."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong các động cơ cùng tồn tại, động cơ chủ đạo có thể tạo ý nghĩa cá nhân cho hoạt động. Chẳng hạn, sinh viên tâm lý học để biết cách giúp người khác, còn điểm cao khuyến khích họ hoàn tất một bài khó. Leontiev phân biệt động cơ tạo nghĩa và động cơ kích thích. [2]"
+            },
+            {
+              "kind": "heading",
+              "text": "Khi mục đích trở thành động cơ"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ban đầu, sinh viên đọc bài nghiên cứu để lấy điểm. Về sau, chính việc tìm lời giải thích trở nên có giá trị, nên thi xong họ vẫn đọc tiếp. Đó là sự chuyển động cơ sang mục đích. Trong đối tượng hóa, nhu cầu tìm được đối tượng. Trong sự chuyển này, mục đích trước đây của hành động có sức thúc đẩy độc lập."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  F, tr. 30, 43–45 — nhu cầu, động cơ, tính đa động cơ và các chức năng thúc đẩy, định hướng, điều chỉnh. G, tr. 48–49 — các loại động cơ. Sự đối tượng hóa và phát triển động cơ được giải thích trong tác phẩm của A. N. Leontiev và bài giảng 8 của Yu. B. Gippenreiter [2].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/interventions/authors/developmental/leontiev/t01",
+            "#/diagnosis/self-report/motivation/goal-motivation",
+            "#/knowledge/foundation/general-psychology/question-11"
+          ]
+        },
+        {
+          "id": "question-06",
+          "number": 6,
+          "title": "Khái niệm năng khiếu. Quan hệ giữa năng khiếu, tài năng và thiên tài",
+          "shortTitle": "Năng khiếu, tài năng, thiên tài",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Năng khiếu là tổ hợp năng lực đặc thù tạo tiền đề để cá nhân có thể thành công trong một lĩnh vực. Cần xem các năng lực hỗ trợ nhau ra sao. Chẳng hạn, sáng tác âm nhạc đòi hỏi biểu tượng thính giác, trí nhớ về mô-típ và khả năng tổ chức chúng thành một chỉnh thể."
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Tổ hợp các năng lực được gọi là năng khiếu, sự kết hợp đặc biệt thuận lợi giữa các năng lực là tài năng, còn thiên tài là khả năng tạo ra những thành tựu có ý nghĩa thời đại.” [G, tr. 50]",
+              "style": "quote"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Khái niệm",
+                  "Dấu hiệu để nhận biết"
+                ],
+                [
+                  "Năng khiếu",
+                  "Tổ hợp năng lực thể hiện qua việc nắm bắt nhiệm vụ mới nhanh, giải quyết linh hoạt và có nét riêng. Đây là tiềm năng phát triển trong một lĩnh vực."
+                ],
+                [
+                  "Tài năng",
+                  "Tổ hợp năng lực phát triển cao thể hiện qua hoạt động độc lập và có kết quả. Căn cứ đánh giá là chất lượng, tính độc đáo và sự ổn định của thành quả."
+                ],
+                [
+                  "Thiên tài",
+                  "Đóng góp sáng tạo có tầm vóc đặc biệt. Công trình mở ra một hướng đi mới hoặc làm thay đổi lâu dài cách giải quyết vấn đề trong khoa học, nghệ thuật hay kỹ thuật."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Phân biệt qua cùng một ví dụ"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Một học sinh nhanh chóng nắm được thủ pháp sáng tác và biết vận dụng vào bản nhạc lạ. Đây là dấu hiệu gợi ý năng khiếu âm nhạc. Một loạt tác phẩm độc lập, giàu sức biểu đạt cho phép bàn đến tài năng. Để nói đến thiên tài, cần xét ảnh hưởng của tác phẩm đối với lịch sử âm nhạc, đôi khi sau nhiều năm."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Quá trình phát triển qua các mức này phụ thuộc vào học tập, luyện tập, cơ hội hoạt động và yêu cầu của môi trường. Một điểm số ở trường hay kết quả của một bài đo chỉ phản ánh một phần quá trình đó."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trang tra cứu  F, tr. 38, 41 — ba khái niệm trong hệ thống năng lực, năng lực chung và chuyên biệt. G, tr. 49–50 — định nghĩa và điều kiện phát triển.",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/knowledge/foundation/general-psychology/question-07",
+            "#/knowledge/foundation/general-psychology/question-17",
+            "#/diagnosis/objective/cognitive-motor/seashore"
+          ]
+        },
+        {
+          "id": "question-07",
+          "number": 7,
+          "title": "Quan hệ giữa tư chất, khuynh hướng và năng lực",
+          "shortTitle": "Tư chất, khuynh hướng, năng lực",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Ba khái niệm mô tả ba mặt khác nhau của quá trình lĩnh hội hoạt động. Tư chất là tiền đề tự nhiên. Khuynh hướng thể hiện ở mong muốn bền vững được tham gia hoạt động đó. Năng lực bộc lộ qua cách con người lĩnh hội và thực hiện hoạt động, nhất là khi gặp nhiệm vụ mới."
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Cơ sở của năng lực là những đặc điểm giải phẫu – sinh lý bẩm sinh của cơ thể con người, được gọi là tư chất.” [G, tr. 49]",
+              "style": "quote"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Khái niệm",
+                  "Nhận biết qua ví dụ âm nhạc"
+                ],
+                [
+                  "Tư chất",
+                  "Đặc điểm của hệ thính giác và hệ thần kinh có thể tạo thuận lợi cho việc phân biệt âm. Một lần làm đúng bài nghe chưa đủ để kết luận về nguồn gốc của năng lực."
+                ],
+                [
+                  "Khuynh hướng",
+                  "Người học tự chọn chơi nhạc và thường xuyên quay lại luyện tập. Dấu hiệu quan trọng là chủ động chọn chính hoạt động ấy nhiều lần, kể cả khi kết quả ban đầu còn khiêm tốn. [3]"
+                ],
+                [
+                  "Năng lực",
+                  "Trong điều kiện học tập tương đương, người học nhanh chóng nhận biết các quãng và vận dụng cách đã học vào giai điệu chưa quen. Cần xét tốc độ, chất lượng và sự linh hoạt khi lĩnh hội."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Ba yếu tố liên hệ với nhau ra sao"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cùng một tư chất có thể phát triển theo nhiều hướng. Sự nhạy với khác biệt âm thanh có thể hữu ích cho cả âm nhạc lẫn học ngữ âm. Khuynh hướng thúc đẩy luyện tập tự nguyện, còn thành công có thể củng cố khuynh hướng. Năng lực hình thành và bộc lộ trong chính hoạt động."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Theo giáo trình, nhờ năng lực, con người “có thể nhanh chóng và thành công trong việc lĩnh hội một hoạt động”. [F, tr. 38] Biết nốt nhạc và thuộc một bản đàn thể hiện kinh nghiệm đã tích lũy. Tốc độ và mức tự chủ khi học bản nhạc tiếp theo cho biết thêm về năng lực. Khi so sánh, cần tính đến việc người học từng được hướng dẫn và có cơ hội luyện tập đến đâu."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  F, tr. 35, 38, 41 — kỹ xảo, năng lực chung và chuyên biệt. G, tr. 49–50 — tư chất và khả năng phát triển theo nhiều hướng. Định nghĩa khuynh hướng được bổ sung từ [3].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/objective/situational/learning-ability",
+            "#/knowledge/foundation/developmental-psychology/question-04"
+          ]
+        },
+        {
+          "id": "question-08",
+          "number": 8,
+          "title": "Các định luật tâm vật lý. Ngưỡng cảm giác, độ nhạy và đường cong tâm trắc",
+          "shortTitle": "Ngưỡng, đường cong tâm trắc và ba định luật",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Tâm vật lý học nghiên cứu mối liên hệ giữa cường độ vật lý của kích thích với khả năng phát hiện, phân biệt và độ lớn cảm giác chủ quan. Đây là ba nhiệm vụ đo khác nhau. Ta có thể hỏi người tham gia có nhận ra tín hiệu không, có phân biệt được hai tín hiệu không, hoặc cảm thấy tín hiệu mạnh đến mức nào."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Về cường độ cảm giác, giáo trình viết “được xác định bởi cường độ của kích thích đang tác động và trạng thái chức năng của thụ thể”. [F, tr. 71]",
+              "style": "quote"
+            },
+            {
+              "kind": "heading",
+              "text": "Ngưỡng tuyệt đối và ngưỡng sai biệt"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ngưỡng tuyệt đối dưới I₀ là cường độ tại đó tín hiệu được phát hiện với xác suất quy định trong điều kiện xác định. Ngưỡng tuyệt đối trên là giới hạn cường độ mà cảm giác thuộc loại và chất lượng đó còn duy trì. Theo cách biểu diễn cổ điển, độ nhạy tuyệt đối E = 1/I₀. Cường độ cần để phát hiện càng nhỏ thì độ nhạy càng cao. [4]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ngưỡng sai biệt ΔI (ngưỡng tương đối, hay ngưỡng phân biệt) là mức thay đổi nhỏ nhất có thể nhận ra một cách đáng tin cậy so với cường độ ban đầu I. Tỷ số Weber bằng ΔI/I. Cùng một I, người phân biệt được ΔI nhỏ hơn có độ nhạy sai biệt cao hơn."
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Định luật và công thức",
+                  "Cách giải thích [4] [5]"
+                ],
+                [
+                  "Bouguer–Weber\nΔI/I ≈ k",
+                  "Trong một loại cảm giác và một khoảng cường độ, mức tăng vừa đủ nhận ra xấp xỉ một tỷ lệ cố định của kích thích ban đầu. Nếu nhận ra thêm 2 g trên nền 100 g, thì trên nền 200 g sẽ cần khoảng 4 g với cùng tỷ lệ."
+                ],
+                [
+                  "Weber–Fechner\nΨ = a ln(I/I₀)",
+                  "Nếu mỗi sai biệt vừa nhận thấy tương ứng với một bước cảm giác bằng nhau, cường độ cảm giác Ψ tăng theo logarit. Nhân I với cùng một hệ số sẽ làm Ψ tăng thêm những lượng bằng nhau."
+                ],
+                [
+                  "Stevens\nΨ = b In",
+                  "Đánh giá trực tiếp độ lớn cảm giác cho quan hệ lũy thừa. Số mũ n phụ thuộc loại cảm giác. Với 0 < n < 1, cảm giác tăng chậm dần, với n = 1 tăng tuyến tính, còn với n > 1 tăng nhanh dần."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong các công thức, I là cường độ vật lý, Ψ là độ lớn cảm giác chủ quan, I₀ là ngưỡng, a và b là hằng số tỷ lệ. Khi I tăng gấp đôi, theo Fechner thì Ψ tăng thêm a ln 2, còn theo Stevens thì Ψ được nhân với 2n. Hai dự đoán này có thể kiểm tra bằng thực nghiệm. [5]"
+            },
+            {
+              "kind": "heading",
+              "text": "Cách đọc đường cong tâm trắc"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Cùng một kích thích yếu có thể được phát hiện ở lượt này nhưng bị bỏ sót ở lượt khác. Người làm thí nghiệm trình bày nhiều lần ở từng cường độ. Trục ngang biểu thị cường độ, trục dọc là tỷ lệ của loại câu trả lời đang xét. Trong nhiệm vụ phát hiện, đường cong thường có dạng chữ S. [6]"
+            },
+            {
+              "kind": "figure",
+              "image": "media/general-psychophysics-vi.png",
+              "caption": "Hình 1. Đường cong minh họa. Mỗi chấm đánh dấu tiêu chí ngưỡng đã chọn ở cường độ 5 đơn vị quy ước. Dựa trên nguyên tắc mô tả trong [6]."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bên trái. Với câu hỏi “Có tín hiệu không?”, ta tính tỷ lệ trả lời “có” ở từng cường độ. Khi tỷ lệ báo động giả thấp, thường dùng tiêu chí 50%. Ở ví dụ giả định, đường 50% cắt đường cong tại I = 5. Đọc giá trị này trên trục ngang."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Bên phải. Tín hiệu nằm ở một trong hai khoảng thời gian và người tham gia chọn khoảng có tín hiệu. Đoán ngẫu nhiên đã cho 50% đáp án đúng. Vì vậy thường chọn tiêu chí 75%, nằm giữa mức đoán mò và 100%. Ví dụ cũng đặt ngưỡng ở I = 5 để dễ đối chiếu."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đường cong càng dốc ở vùng chuyển tiếp thì tỷ lệ trả lời thay đổi càng mạnh khi cường độ tăng nhẹ. Giá trị ngưỡng phụ thuộc nhiệm vụ và tiêu chí trả lời. Với định luật Fechner và Stevens, đại lượng trên trục dọc là độ lớn cảm giác chủ quan."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  F, tr. 70–71 và G, tr. 17 — các loại ngưỡng và độ nhạy. Chưa tìm thấy công thức ba định luật và phần giải thích đường cong tâm trắc trong hai giáo trình. Các phần này dựa trên [4] [5] [6]. Số liệu và hình là ví dụ minh họa.",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/objective/cognitive-motor/seashore",
+            "#/knowledge/foundation/general-psychology/question-09"
+          ]
+        },
+        {
+          "id": "question-09",
+          "number": 9,
+          "title": "Khái niệm và phân loại các phương pháp tâm lý học",
+          "shortTitle": "Các phương pháp tâm lý học",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Phương pháp là cách chung để thu thập và kiểm tra tri thức. Kỹ thuật hoặc quy trình cụ thể quy định nhiệm vụ, hướng dẫn, điều kiện thực hiện và cách xử lý. Phương pháp luận đặt ra các nguyên tắc xây dựng nghiên cứu. Chẳng hạn, thực nghiệm là phương pháp, còn so sánh hai cách học thuộc với thời lượng bằng nhau là một cách triển khai."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Phương pháp bao gồm “tập hợp các cách thức và thao tác để nắm bắt hiện thực về mặt thực tiễn hoặc lý luận”. [F, tr. 27]",
+              "style": "quote"
+            },
+            {
+              "kind": "heading",
+              "text": "Ba nhóm trong sơ đồ của Fedotov và Sudarik"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Nhóm",
+                  "Phương pháp và nhiệm vụ"
+                ],
+                [
+                  "Tâm lý học giải thích theo hướng khoa học tự nhiên",
+                  "Quan sát, thực nghiệm, trắc nghiệm, phân tích sản phẩm hoạt động, phương pháp toán học. Nhà nghiên cứu ghi nhận dấu hiệu và kiểm tra các mối liên hệ có quy luật."
+                ],
+                [
+                  "Tâm lý học mô tả theo hướng khoa học nhân văn",
+                  "Tự quan sát, tự thuật, quan sát tham dự, lắng nghe thấu cảm, hỏi đáp và phương pháp tiểu sử. Các phương pháp này giúp hiểu trải nghiệm và ý nghĩa của sự kiện đối với cá nhân."
+                ],
+                [
+                  "Tâm lý học thực hành",
+                  "Đánh giá tâm lý, dự phòng tâm lý và điều chỉnh tâm lý. Việc lựa chọn phụ thuộc vào mục đích đánh giá, phòng ngừa khó khăn hoặc hỗ trợ tâm lý."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Nếu đề hỏi cách phân loại của B. G. Ananyev [7]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Theo vai trò trong quá trình nghiên cứu có nhóm tổ chức (so sánh, nghiên cứu dọc, nghiên cứu phức hợp), nhóm thực chứng (thu thập dữ liệu bằng quan sát, thực nghiệm, trắc nghiệm), nhóm xử lý (phân tích định lượng và định tính) và nhóm diễn giải (phương pháp phát sinh làm rõ sự phát triển, phương pháp cấu trúc làm rõ quan hệ giữa các thành phần)."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi nghiên cứu sự xao nhãng, người quan sát ghi lỗi trong môi trường quen thuộc. Trong thực nghiệm, nhà nghiên cứu chủ động thay đổi điều kiện có hoặc không có tiếng ồn, giữ các yếu tố khác tương đương rồi đo số lỗi. Muốn suy luận nguyên nhân, cần kiểm soát các khác biệt khác giữa hai điều kiện."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Với trắc nghiệm, cần xét chuẩn hóa, độ tin cậy và độ giá trị. Cùng cách hướng dẫn giúp so sánh kết quả. Độ tin cậy cho biết mức chính xác và ổn định của phép đo. Độ giá trị cho biết kết luận rút ra từ điểm số có cơ sở đến đâu đối với mục đích sử dụng. [11]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trang tra cứu  F, tr. 27–29 — phương pháp luận và ba nhóm. G, tr. 10–12 — quan sát, thực nghiệm, trò chuyện và trắc nghiệm. Cách phân loại Ananyev lấy từ [7].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/collection",
+            "#/diagnosis/classifications",
+            "#/diagnosis/selection"
+          ]
+        },
+        {
+          "id": "question-10",
+          "number": 10,
+          "title": "Các nét tính cách và cách sử dụng khi xây dựng chân dung tâm lý cá nhân",
+          "shortTitle": "Nét tính cách và chân dung tâm lý",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Tính cách là hệ thống những đặc điểm tương đối bền vững, biểu hiện trong cách ứng xử điển hình và thể hiện thái độ của cá nhân. Khí chất chủ yếu mô tả mặt động thái như tốc độ và cường độ phản ứng. Hai người có nhịp độ làm việc khác nhau vẫn có thể thực hiện cam kết với tinh thần trách nhiệm như nhau."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Tính cách được định nghĩa là “tổ hợp những đặc điểm cá nhân bền vững của nhân cách, được hình thành và biểu hiện trong hoạt động và giao tiếp”. [F, tr. 38]",
+              "style": "quote"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Mặt quan hệ",
+                  "Biểu hiện có thể quan sát khi viết chân dung"
+                ],
+                [
+                  "Với người khác",
+                  "Tinh thần hợp tác, tôn trọng, sẵn lòng giúp đỡ. Để người đối thoại nói hết ý, hỏi lại để hiểu rõ hoặc chủ động giúp."
+                ],
+                [
+                  "Với hoạt động",
+                  "Tận tâm, kiên trì, có tổ chức. Kiểm tra kết quả, hoàn tất việc đang làm, báo trước khi chậm tiến độ."
+                ],
+                [
+                  "Với bản thân",
+                  "Tự phê bình, tự trọng, tự tin. Thừa nhận lỗi cụ thể, tìm kiếm góp ý và bảo vệ quan điểm bằng lý lẽ."
+                ],
+                [
+                  "Với thế giới xung quanh, kể cả đồ vật",
+                  "Giữ gìn và ngăn nắp có thể thể hiện qua cách sử dụng rồi hoàn trả tài liệu hoặc dụng cụ chung."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Cách lập luận cho một nhận định"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trước hết, mô tả hành vi cụ thể cùng hoàn cảnh. Tiếp đó, tìm sự lặp lại trong các tình huống khác nhau và đối chiếu quan sát, trò chuyện, sản phẩm hoạt động. Ghi cả trường hợp ngoại lệ. Nhờ vậy có thể phân biệt xu hướng ổn định với phản ứng do mệt, đảm nhận vai trò lạ hoặc thiếu thời gian."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Một đoạn chân dung. “Trong ba dự án nhóm, sinh viên này đều chủ động kiểm tra nguồn và sửa lỗi phát hiện được. Một lần sát hạn nộp, bạn ấy bỏ qua một bước kiểm tra. Những quan sát này gợi ý tính tận tâm khi xử lý tài liệu.” Người đọc thấy rõ căn cứ và phạm vi của nhận xét."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trang tra cứu  F, tr. 38 — các mặt quan hệ và nét tính cách. G, tr. 11, 52–53 — giới hạn của quan sát, nét tính cách và điều kiện biểu hiện.",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/self-report/personality/leonhard-schmieschek",
+            "#/diagnosis/self-report/personality/16pf"
+          ]
+        },
+        {
+          "id": "question-11",
+          "number": 11,
+          "title": "Ảnh hưởng của động cơ đến năng suất và chất lượng hoạt động. Hướng tới thành công và né tránh thất bại",
+          "shortTitle": "Động cơ và kết quả hoạt động",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Động cơ chi phối việc chọn mục tiêu, mức nỗ lực, sự bền bỉ và ý muốn sửa sai. Có thể đo năng suất bằng số bài giải trong một khoảng thời gian, còn chất lượng bằng tỷ lệ đáp án chính xác, độ sâu lập luận hoặc số lỗi. Tăng tốc độ làm bài và nâng chất lượng có thể cho hai kết quả khác nhau."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong sơ đồ Atkinson, động cơ hướng tới thành công được mô tả là “mong muốn bền vững của con người đạt kết quả cao”. [F, tr. 48]",
+              "style": "quote"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Xu hướng trội",
+                  "Lựa chọn nhiệm vụ và phản ứng trước thất bại"
+                ],
+                [
+                  "Hướng tới thành công",
+                  "Thường chọn nhiệm vụ vừa sức nhưng có thách thức, chủ động và dùng lỗi để chỉnh cách làm. Nhiệm vụ khó vừa phải cho phản hồi có ý nghĩa về nỗ lực."
+                ],
+                [
+                  "Né tránh thất bại",
+                  "Tập trung vào khả năng bị chê trách. Có thể né nhiệm vụ có trách nhiệm, chọn việc quá dễ hoặc quá khó để dễ quy thất bại cho hoàn cảnh."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong mô hình J. Atkinson, xu hướng hướng tới thành công tỷ lệ với M × p × (1 − p), trong đó M là sức mạnh động cơ thành công, p là xác suất thành công theo chủ quan và 1 − p là giá trị thúc đẩy của thành công. Nếu M cố định, tích đạt cực đại khi p = 0,5. Hai xu hướng có thể cùng tồn tại ở một người. [F, tr. 48]"
+            },
+            {
+              "kind": "heading",
+              "text": "Vì sao muốn đạt điểm cao hơn đôi khi lại làm bài kém đi"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi mức hoạt hóa thấp, người học khó bắt đầu. Khi quá căng, một phần chú ý bị hút vào lo âu và kiểm soát lỗi. Điều này đặc biệt gây khó cho việc mới hoặc phức tạp. Với việc quen thuộc, người làm có thể chịu mức hoạt hóa cao hơn. Ý tưởng về mức tối ưu Yerkes–Dodson phụ thuộc vào nhiệm vụ. Thí nghiệm gốc đo cường độ kích thích và việc học, nên mong muốn đạt điểm cao không tự nó xác định một mức tối ưu chung cho mọi người. [G, tr. 10] [8]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trang tra cứu  F, tr. 43–44, 48 — chức năng của động cơ và mô hình thành đạt. G, tr. 10 — ví dụ lo âu thi cử. Giới hạn khi khái quát định luật Yerkes–Dodson được phân tích ở [8].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/self-report/motivation/goal-motivation",
+            "#/diagnosis/self-report/motivation/failure-avoidance",
+            "#/diagnosis/self-report/motivation/marps"
+          ]
+        },
+        {
+          "id": "question-12",
+          "number": 12,
+          "title": "Các cơ chế phòng vệ tâm lý. Quan điểm của Sigmund Freud về bản chất của phòng vệ",
+          "shortTitle": "Cơ chế phòng vệ theo Freud",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  Chưa tìm thấy phần trả lời có hệ thống trong hai giáo trình đính kèm. F, tr. 83 nhắc đến dồn nén trong một trường hợp riêng. G, tr. 43 nêu Freud là người sáng lập lý thuyết tâm động học. Phần trả lời dưới đây dựa vào [9] [10] [11].",
+              "style": "note"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong mô hình phân tâm học, phòng vệ là những cách mà cái Tôi, phần lớn ngoài ý thức, dùng để ứng phó với lo âu khi có xung đột giữa xung năng của cái Ấy, đòi hỏi của cái Siêu tôi và thực tại. Phòng vệ có thể thay đổi khả năng nhận biết trải nghiệm, cách diễn giải nó hoặc hướng của xung năng. Lo âu có thể tạm thời giảm dù vấn đề bên ngoài vẫn còn."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong công trình năm 1894 về các chứng loạn thần kinh do phòng vệ, Freud đã gắn phòng vệ với mâu thuẫn giữa một biểu tượng tâm lý và điều cái Tôi có thể chấp nhận. Trong mô hình về sau, lo âu báo hiệu nguy cơ cho cái Tôi và khởi động sự phòng vệ. [9]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong tác phẩm năm 1926, Sigmund Freud phân biệt phòng vệ, tên gọi chung cho các cách thức của cái Tôi, với dồn nén, một cách thức cụ thể. Anna Freud hệ thống hóa các cơ chế trong sách xuất bản năm 1936. Bảng dưới trình bày các cơ chế trong truyền thống phân tâm học. [9] [10] [11]"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Cơ chế",
+                  "Điều gì thay đổi qua ví dụ minh họa"
+                ],
+                [
+                  "Dồn nén",
+                  "Nội dung khó chấp nhận bị giữ ngoài ý thức. Theo mô hình Freud, một người có thể không ý thức được mong muốn thù địch vốn làm họ thấy có lỗi."
+                ],
+                [
+                  "Phủ nhận",
+                  "Một sự thật khó đối diện không được thừa nhận. Đã nhận kết quả chính thức, sinh viên vẫn tin rằng bài chưa được chấm."
+                ],
+                [
+                  "Phóng chiếu",
+                  "Gán trải nghiệm của mình cho người khác. Một người cho rằng đồng nghiệp đố kỵ với mình trong khi chính họ đang đố kỵ mà không nhận ra."
+                ],
+                [
+                  "Di chuyển",
+                  "Xung năng hướng sang đối tượng ít gây e ngại hơn. Sau khi bị khiển trách, một người lại cáu với người thân."
+                ],
+                [
+                  "Hợp lý hóa",
+                  "Một lý do nghe hợp lý che đi động cơ khó đối diện. Sau khi bị từ chối, ứng viên tự thuyết phục rằng vị trí ấy vốn chẳng đáng quan tâm."
+                ],
+                [
+                  "Hình thành phản ứng ngược",
+                  "Cảm xúc khó chấp nhận biểu lộ thành thái độ đối lập. Ác cảm mạnh có thể biểu hiện bằng vẻ niềm nở quá mức."
+                ],
+                [
+                  "Thăng hoa",
+                  "Năng lượng của xung năng được biểu hiện theo cách sáng tạo, được xã hội chấp nhận, chẳng hạn trong sáng tác nghệ thuật."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Chủ động quyết định hoãn một cuộc trò chuyện khó chịu là hành vi có ý thức. Muốn diễn giải một hành vi cụ thể theo cơ chế phòng vệ, cần có thêm căn cứ ngoài hành vi quan sát được."
+            }
+          ],
+          "related": [
+            "#/person/freud",
+            "#/person/anna-freud",
+            "#/interventions/authors/psychodynamic/anna-freud/t03"
+          ]
+        },
+        {
+          "id": "question-13",
+          "number": 13,
+          "title": "Rối loạn chú ý. Tính chú ý như một thuộc tính nhân cách",
+          "shortTitle": "Rối loạn chú ý và tính chú ý",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Chú ý giúp lựa chọn điều có ý nghĩa và tập trung vào đó theo yêu cầu của nhiệm vụ. Các thuộc tính gồm sức tập trung, độ bền vững, khối lượng, sự phân phối và chuyển hướng chú ý. Khi mô tả rối loạn, cần chỉ ra chức năng nào gặp khó và ảnh hưởng thế nào đến hoạt động."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sự trì trệ của chú ý được mô tả là “khó chuyển từ đối tượng này sang đối tượng khác”. [F, tr. 66]",
+              "style": "quote"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Biểu hiện theo Fedotov và Sudarik",
+                  "Dấu hiệu khi thực hiện nhiệm vụ"
+                ],
+                [
+                  "Đãng trí, thiếu tập trung",
+                  "Khó duy trì hướng chú ý vào đối tượng cần thiết. Khi đọc, người học nhiều lần lạc dòng hoặc mất mạch ý."
+                ],
+                [
+                  "Dễ bị phân tán",
+                  "Kích thích ngoài nhiệm vụ dễ thu hút chú ý. Mỗi tiếng động đều làm gián đoạn công việc."
+                ],
+                [
+                  "Chú ý mau suy kiệt",
+                  "Lúc đầu tập trung tốt, sau đó giảm rõ rệt. Số lần bỏ sót tăng dần về cuối loạt bài."
+                ],
+                [
+                  "Thu hẹp khối lượng chú ý",
+                  "Số yếu tố có thể bao quát cùng lúc giảm. Người làm chỉ thấy một mục trong hướng dẫn và bỏ qua mục bên cạnh."
+                ],
+                [
+                  "Trì trệ chú ý",
+                  "Khó rời quy tắc cũ để chuyển sang quy tắc mới ngay cả sau khi hướng dẫn đã thay đổi."
+                ],
+                [
+                  "Mất chú ý (aprosexia)",
+                  "Mức cực độ, chỉ sự vắng mặt hoàn toàn của chú ý. Thuật ngữ này chỉ mức độ rối loạn, khác với sự lơ đãng thông thường."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Tính chú ý như một đặc điểm bền vững"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Người có tính chú ý thường nhận ra chi tiết quan trọng, giữ được mục đích, tự kiểm tra đúng lúc và chuyển trọng tâm theo yêu cầu. Cần xem hành vi lặp lại ở nhiều hoàn cảnh. Một lần bỏ sót vì thiếu ngủ phản ánh trạng thái lúc đó. Người đọc say mê có thể không nghe ai gọi vì đang tập trung sâu vào sách."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trang tra cứu  F, tr. 61, 64–66 — định nghĩa, thuộc tính và sáu dạng rối loạn. G, tr. 21–22, 50 — thuộc tính của chú ý và tính chú ý trong nhóm năng lực chung.",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/objective/cognitive-motor/bourdon",
+            "#/knowledge/foundation/general-psychology/question-16"
+          ]
+        },
+        {
+          "id": "question-14",
+          "number": 14,
+          "title": "Các yếu tố ảnh hưởng đến sự quên. Mất trí nhớ và các rối loạn khác. Ức chế và giao thoa",
+          "shortTitle": "Quên, giao thoa và mất trí nhớ",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Quên biểu hiện khi thông tin đã học trở nên khó tái hiện hoặc nhận lại. Đôi khi chỉ cần một gợi ý là nhớ ra. Vì vậy, khi phân tích, cần tách chất lượng ghi nhớ ban đầu, khả năng lưu giữ và khả năng truy xuất khi cần."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Quên được định nghĩa là “quá trình trí nhớ diễn ra theo chiều ngược với ghi nhớ và lưu giữ”. [F, tr. 81]",
+              "style": "quote"
+            },
+            {
+              "kind": "heading",
+              "text": "Những yếu tố ảnh hưởng đến khả năng nhớ lại"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sự chú ý bị chia sẻ và việc thiếu tổ chức thông tin theo nghĩa làm giảm chất lượng mã hóa ban đầu. Khoảng cách dài không ôn, tài liệu học sau quá giống, thiếu gợi ý phù hợp và mệt khi trả lời đều có thể làm giảm khả năng nhớ lại. Trong thí nghiệm của Ebbinghaus với vật liệu ít ý nghĩa, mức quên ban đầu nhanh rồi chậm dần. Không có một tỷ lệ quên cố định cho mọi nội dung. [F, tr. 82] [G, tr. 22–24] [11]"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Chiều giao thoa",
+                  "Học danh sách A trước, B sau"
+                ],
+                [
+                  "Giao thoa xuôi, A cản B",
+                  "Khi được yêu cầu nhắc cặp từ mới, người học nhớ đến cặp cũ có cùng từ gợi ý. Việc tái hiện B bị ảnh hưởng."
+                ],
+                [
+                  "Giao thoa ngược, B cản A",
+                  "Sau khi học B, người học khó nhớ đáp án cũ trong A. Kiểm tra A sau B rồi so với điều kiện không học danh sách cạnh tranh."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Theo thuật ngữ cổ điển, đây là ức chế xuôi và ức chế ngược. Một gợi ý chung làm hoạt hóa các đáp án cạnh tranh. Theo mô hình ức chế, chọn đáp án cần thiết có thể tạm thời làm đáp án kia khó truy xuất hơn. Cạnh tranh và ức chế chủ động là hai cơ chế giải thích khác nhau. Giao thoa tự nó chưa chứng minh dấu vết trí nhớ bị xóa. [11] [12]"
+            },
+            {
+              "kind": "heading",
+              "text": "Các rối loạn trí nhớ"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Mất trí nhớ là mất một phần hoặc toàn bộ ký ức về một giai đoạn, hoặc suy giảm rõ khả năng hình thành ký ức mới. Mất trí nhớ ngược chiều liên quan sự kiện trước khi rối loạn khởi phát, mất trí nhớ thuận chiều ảnh hưởng việc ghi nhận sự kiện mới sau đó. Giảm nhớ là trí nhớ suy yếu, tăng nhớ là hồi ức tăng mạnh bất thường, loạn nhớ là ký ức bị biến dạng. Trong hiện tượng bịa nhớ, một ký ức sai mà người đó tin là thật lấp chỗ trống. [F, tr. 83] [G, tr. 24] [11]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  F, tr. 81–83 và G, tr. 22–24 trình bày sự quên và các rối loạn. Phần giải thích có hệ thống hai chiều giao thoa và giả thuyết ức chế được bổ sung từ [11] [12].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/objective/cognitive-motor/wms",
+            "#/knowledge/foundation/general-psychology/question-16"
+          ]
+        },
+        {
+          "id": "question-15",
+          "number": 15,
+          "title": "Các phương pháp tự điều chỉnh. Bản chất của luyện tập tự sinh",
+          "shortTitle": "Tự điều chỉnh và luyện tập tự sinh",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Tự điều chỉnh là điều chỉnh trạng thái và hành động của chính mình theo yêu cầu nhiệm vụ. Cá nhân nhận ra trạng thái hiện tại, xác định thay đổi mong muốn, chọn cách tác động và xem cách đó có giúp quay lại công việc hay không. Chẳng hạn, trước khi trả lời, người học cần bớt hấp tấp mà vẫn giữ được khả năng suy nghĩ."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Giáo trình nêu “bài tập thở, điều chỉnh trương lực cơ, luyện tập bằng hình dung vận động và luyện tập tự sinh”. [G, tr. 39]",
+              "style": "quote"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Phương pháp",
+                  "Trọng tâm thực hiện"
+                ],
+                [
+                  "Điều hòa hơi thở",
+                  "Chú ý đến nhịp thở đều, dễ chịu. Một quãng dừng trước khi nói giúp thiết lập nhịp trả lời."
+                ],
+                [
+                  "Thư giãn cơ",
+                  "Học nhận ra và thả lỏng phần cơ đang căng. Trong thư giãn cơ tiến triển, người tập lần lượt cảm nhận sự khác nhau giữa căng và thả lỏng ở từng nhóm cơ."
+                ],
+                [
+                  "Luyện tập bằng hình dung vận động",
+                  "Hình dung trình tự và cảm giác của từng động tác, chẳng hạn cách đặt ngón tay chính xác khi chơi nhạc cụ."
+                ],
+                [
+                  "Tự điều chỉnh bằng lời",
+                  "Tự nhắc một chỉ dẫn ngắn, thực hiện được, để đưa chú ý về nhiệm vụ. Ví dụ, “tìm điều kiện trước, rồi nêu quy tắc”."
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Phương pháp luyện tập tự sinh của J. H. Schultz"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong tư thế thoải mái, người tập nhẩm những câu tự nhủ ngắn và tập trung thụ động vào cảm giác cơ thể. “Thụ động” có nghĩa là bình tĩnh ghi nhận và để cảm giác diễn ra tự nhiên. Một câu tự nhủ có thể là “Hai tay tôi trĩu nặng”. Trình tự cổ điển gồm cảm giác nặng ở tay chân, ấm ở tay chân, tim đập bình ổn, hơi thở đều, ấm ở vùng đám rối dương (vùng bụng trên) và mát ở trán. Các nội dung được tập dần. [13]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong luyện tập tự sinh, câu tự nhủ và sự chú ý hướng đến trạng thái thư giãn. Trong luyện tập bằng hình dung vận động, nội dung trung tâm là việc thực hiện động tác trong đầu. Dựa vào đối tượng của sự chú ý có thể nhận ra phương pháp được mô tả trong đề thi."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  F, tr. 55 — điều chỉnh bằng ý chí. G, tr. 39–40 — các phương pháp và định nghĩa luyện tập tự sinh. Trình tự sáu bài tập được bổ sung từ [13].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/knowledge/foundation/stress-exercises/exercise-10",
+            "#/knowledge/foundation/stress-exercises/exercise-03",
+            "#/knowledge/foundation/stress-exercises/exercise-11"
+          ]
+        },
+        {
+          "id": "question-16",
+          "number": 16,
+          "title": "Các phương pháp đánh giá trí nhớ. Cách rèn luyện và cải thiện các thuộc tính trí nhớ",
+          "shortTitle": "Đánh giá và rèn luyện trí nhớ",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Trước hết cần xác định thuộc tính cần đo. Dung lượng cho biết giữ được bao nhiêu thông tin, độ chính xác cho biết tái hiện đúng bao nhiêu. Số lượt để học được phản ánh tốc độ lĩnh hội, kiểm tra sau một khoảng trễ cho biết mức lưu giữ. Nhớ lại tự do đòi hỏi tự truy xuất, còn nhận lại đòi hỏi xác định mục đã gặp trong số các lựa chọn. [F, tr. 80–82]"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "Phương pháp",
+                  "Nhiệm vụ của người làm và chỉ số ghi nhận"
+                ],
+                [
+                  "“10 từ” của A. R. Luria [14]",
+                  "Nhắc lại danh sách đã nghe trong nhiều lượt, sau đó nhớ lại sau khoảng trễ. Ghi số từ đúng ở từng lượt, từ ngoài danh sách và kết quả nhớ lại sau trễ để dựng đường cong học."
+                ],
+                [
+                  "Trắc nghiệm học lời qua thính giác của Rey, RAVLT [15]",
+                  "Sau danh sách A là danh sách gây nhiễu B. So sánh việc học A, nhớ lại sau B, nhớ lại sau trễ và nhận lại theo quy trình. Nhờ vậy đánh giá được khả năng chống nhiễu."
+                ],
+                [
+                  "Dãy số và các khối Corsi [16]",
+                  "Nhắc dãy số xuôi đánh giá lưu giữ tức thời, nhắc ngược đòi hỏi thêm thao tác đảo trật tự. Với Corsi, người làm tái hiện chuỗi vị trí trong không gian. Ghi độ dài chuỗi và số lỗi."
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ví dụ với bài “10 từ”. Dãy 4, 6, 8, 9, 9 cho thấy số từ nhớ được tăng qua năm lần nghe. Nếu sau khoảng trễ chỉ nhớ 6 từ, ghi riêng điểm sau trễ và mức giảm ba từ so với lượt cuối. Riêng dãy điểm này chưa đủ cho một kết luận chẩn đoán."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Khi diễn giải cần xét tuổi, ngôn ngữ, hướng dẫn, chú ý và chuẩn của đúng phiên bản. Để đánh giá thay đổi cần các dạng tương đương và cùng thời gian trễ, vì quen lại với chính đề cũ đã có thể làm tăng điểm."
+            },
+            {
+              "kind": "heading",
+              "text": "Rèn luyện và kiểm tra kết quả"
+            },
+            {
+              "kind": "paragraph",
+              "text": "“Việc xác định trước nhiệm vụ ghi nhớ giúp ghi nhớ tốt hơn.” [F, tr. 82]",
+              "style": "quote"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Chủ động nhớ lại và ôn cách quãng giúp duy trì kiến thức đã học lâu hơn. Đóng tài liệu, tự trả lời, đối chiếu, sửa sai rồi lặp lại sau những khoảng cách. Tổ chức theo ý nghĩa nối dữ kiện với lời giải thích và ví dụ của người học. [F, tr. 82] [17]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Ví dụ, hôm nay tự giải thích ba định luật cảm giác, sau 2 và 7 ngày kiểm tra lại bằng ví dụ mới. So sánh tỷ lệ giải thích đúng ở cùng độ trễ. Các khoảng ôn này chỉ minh họa cách lập kế hoạch."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  F, tr. 79–82 và G, tr. 22–23 nêu thuộc tính và quy luật trí nhớ. Quy trình các phép đo và bằng chứng về cách học lấy từ [14] [15] [16] [17].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/objective/cognitive-motor/wms",
+            "#/diagnosis/objective/cognitive-motor/meili"
+          ]
+        },
+        {
+          "id": "question-17",
+          "number": 17,
+          "title": "Khái niệm trí tuệ nhận thức. Chỉ số trí tuệ theo William Stern",
+          "shortTitle": "Trí tuệ nhận thức và IQ của Stern",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Trí tuệ nhận thức là tổ hợp năng lực học từ kinh nghiệm, hiểu quan hệ, suy luận và tìm lời giải trong tình huống mới. Nó biểu hiện khi một người phát hiện quy tắc của dãy, hiểu quan hệ tương tự hoặc hình dung cách xoay một hình trong không gian. Mỗi nhiệm vụ chỉ phản ánh một phần của hồ sơ năng lực."
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sơ đồ của Fedotov và Sudarik nêu “cấu trúc trí tuệ (các năng lực chung) của R. Amthauer”. [F, tr. 41]",
+              "style": "quote"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Sơ đồ gồm năng lực ngôn ngữ, toán học, ghi nhớ và tư duy không gian. Giáo trình cung cấp cơ sở để giải thích trí tuệ theo cách này. Công thức tỷ số theo tuổi do một nhà nghiên cứu khác, William Stern, đề xuất. [F, tr. 38, 41] [18]"
+            },
+            {
+              "kind": "heading",
+              "text": "Chỉ số lịch sử và cách tính"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Năm 1912, Stern đề xuất lấy tuổi trí tuệ chia cho tuổi đời. Tuổi trí tuệ biểu thị mức hoàn thành nhiệm vụ điển hình ở trẻ thuộc một độ tuổi nhất định trên thang đo đang dùng. Tuổi đời là tuổi thực của trẻ. Hai đại lượng phải dùng cùng đơn vị. [18] [19]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Q = tuổi trí tuệ / tuổi đời",
+              "style": "formula"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Trong truyền thống Stanford–Binet, L. Terman biểu diễn tỷ số theo thang có mốc 100 bằng cách nhân với 100. Nếu trẻ 10 tuổi đạt mức điển hình của trẻ 12 tuổi, Q = 12/10 = 1,2. IQ lịch sử = 100 × 1,2 = 120. Khi hai tuổi bằng nhau, Q = 1 và IQ = 100. [19]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "IQ = (tuổi trí tuệ / tuổi đời) × 100",
+              "style": "formula"
+            },
+            {
+              "kind": "heading",
+              "text": "Cách hiểu IQ hiện đại"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Các thang hiện đại thường so kết quả với phân bố điểm của nhóm chuẩn cùng tuổi. Nhiều thang dùng trung bình 100 và độ lệch chuẩn 15. Khi đó, 115 điểm tương ứng cao hơn trung bình một độ lệch chuẩn. Ý nghĩa điểm còn phụ thuộc trắc nghiệm và sai số đo. Công thức tuổi lịch sử không áp dụng cho người trưởng thành. [11] [18]"
+            },
+            {
+              "kind": "paragraph",
+              "text": "Đối chiếu nguồn  Chưa tìm thấy công thức Stern và cách chuẩn hóa điểm theo tuổi hiện nay trong hai giáo trình. F, tr. 41 trình bày mô hình Amthauer, G, tr. 50 xếp trí tuệ vào nhóm năng lực chung. Cách tính lịch sử và chấm điểm theo chuẩn hiện đại lấy từ [18] [19] [11].",
+              "style": "note"
+            }
+          ],
+          "related": [
+            "#/diagnosis/objective/reasoning/wais",
+            "#/diagnosis/objective/reasoning/stanford-binet",
+            "#/knowledge/foundation/developmental-psychology/question-05"
+          ]
+        }
+      ],
+      "supplements": [
+        {
+          "id": "sources",
+          "title": "Tài liệu tham khảo",
+          "blocks": [
+            {
+              "kind": "heading",
+              "text": "Hai giáo trình và các nguồn bổ sung"
+            },
+            {
+              "kind": "heading",
+              "text": "Hai giáo trình đính kèm"
+            },
+            {
+              "kind": "paragraph",
+              "text": "F. S. N. Fedotov, A. N. Sudarik. Tâm lý học đại cương qua sơ đồ. Đại học Moskva thuộc Bộ Nội vụ Nga mang tên V. Ya. Kikot, 2021. 98 trang. ISBN 978-5-9694-1021-3.",
+              "style": "bibliography"
+            },
+            {
+              "kind": "paragraph",
+              "text": "G. G. A. Gyurdzhyan, A. S. Osipova, S. I. Avdeeva. Tâm lý học. Đại học Krasnodar thuộc Bộ Nội vụ Nga, 2019. 90 trang. ISBN 978-5-9266-1527-9.",
+              "style": "bibliography"
+            },
+            {
+              "kind": "heading",
+              "text": "Nguồn bổ sung 1–9"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[1] A. Zander, H. Medow. Group Aspirations and Group Coping Behavior. Đại học Michigan, 1964. Chương 2, tr. 39–42.  Bài nghiên cứu",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bài nghiên cứu",
+                  "https://cdn.isr.umich.edu/pubFiles/historicPublications/Groupaspirations_2290_.PDF#page=45"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[2] Yu. B. Gippenreiter. Nhập môn tâm lý học đại cương, bài giảng 5–6 và 8. A. N. Leontiev. Hoạt động, ý thức và nhân cách. Moskva, 1975. Chương V, mục 4.  Bài giảng  Tác phẩm của Leontiev",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bài giảng",
+                  "https://www.ebbinghaus.ru/wp-content/uploads/2021/03/YU.B.-Gippenrejter-Vvedenie-v-obshhuyu-psihologiyu.pdf"
+                ],
+                [
+                  "Tác phẩm của Leontiev",
+                  "https://www.marxists.org/russkij/leontiev/1975/dyeatyelnost/deyatyelnost-soznyanie-lichnost.pdf#page=93"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[3] E. F. Zeer (chủ biên). Tâm lý học tư vấn nghề nghiệp. Ekaterinburg, 2009. Phần về khuynh hướng.  Giáo trình",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Giáo trình",
+                  "https://elar.rsvpu.ru/bitstream/123456789/23552/1/978-5-8050-0360-9_2009.pdf#page=76"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[4] A. G. Maklakov. Tâm lý học đại cương. Sankt-Peterburg, Piter, 2001. Chương 7, phần ngưỡng cảm giác.  Chương 7",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Chương 7",
+                  "https://umc-pedagog.ru/media/1529067747_-PSIHOLOGIYa.pdf#page=157"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[5] M. Kuhn. Psychophysics of Perception. Đại học Cambridge, 2004. Đối chiếu các định luật. Dạng lũy thừa cơ bản cũng được trình bày trong giáo trình Đại học Minnesota.  Cambridge  Minnesota",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Cambridge",
+                  "https://www.cl.cam.ac.uk/teaching/0405/InfoTheory/mgk/slides-2up.pdf#page=23"
+                ],
+                [
+                  "Minnesota",
+                  "https://open.lib.umn.edu/sensationandperception/chapter/psychophysical-methods/"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[6] M. Kalloniatis, C. Luu. Psychophysics of Vision. Webvision. Mục 3, hình 13–14.  Chương sách",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Chương sách",
+                  "https://www.ncbi.nlm.nih.gov/books/NBK11513/"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[7] R. L. Livshits, A. A. Shumeyko, E. V. Opevalova. Về phân loại phương pháp nghiên cứu tâm lý – giáo dục. Bảng 1.  Bảng phân loại",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bảng phân loại",
+                  "https://prepod.nspu.ru/pluginfile.php/358988/mod_resource/content/0/K_probleme_klassifikacii_metodov_psikhologo-pedagogicheskikh_issledovanii.pdf#page=2"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[8] K. H. Teigen. Yerkes-Dodson: A Law for All Seasons. Theory & Psychology, 1994, 4, 525–547.  Bài nghiên cứu",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bài nghiên cứu",
+                  "https://doi.org/10.1177/0959354394044004"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[9] S. Freud. Ức chế, triệu chứng và lo âu, 1926. Phần bổ sung về dồn nén và phòng vệ, Revised Standard Edition, tập XX, tr. 144–145. Freud đã trình bày quan điểm ban đầu trong công trình năm 1894 về các chứng loạn thần kinh do phòng vệ.  Repression and Defence  Công trình năm 1894",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Repression and Defence",
+                  "https://stage.pep-web.org/content/RSE.020.0144A"
+                ],
+                [
+                  "Công trình năm 1894",
+                  "https://www.valas.fr/IMG/pdf/Freud_Complete_Works.pdf#page=306"
+                ]
+              ]
+            },
+            {
+              "kind": "heading",
+              "text": "Nguồn bổ sung 10–19"
+            },
+            {
+              "kind": "paragraph",
+              "text": "[10] A. Freud. Cái Tôi và các cơ chế phòng vệ. Nguyên tác năm 1936. Bản tiếng Anh, chương IV–V.  Sách",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Sách",
+                  "https://psptraining.com/wp-content/uploads/Freud-A.-1936-1993.The-ego-and-the-mechanisms-of-defence.-London-Karnac-Books.pdf"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[11] R. M. Spielman, W. J. Jenkins, M. D. Lovett. Psychology 2e. OpenStax, 2020. Các mục về trí tuệ, trí nhớ và tâm động học.  Mục 7.5  Mục 8.3  Mục 11.2",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Mục 7.5",
+                  "https://openstax.org/books/psychology-2e/pages/7-5-measures-of-intelligence"
+                ],
+                [
+                  "Mục 8.3",
+                  "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory"
+                ],
+                [
+                  "Mục 11.2",
+                  "https://openstax.org/books/psychology-2e/pages/11-2-freud-and-the-psychodynamic-perspective"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[12] M. C. Anderson. Rethinking Interference Theory: Executive Control and the Mechanisms of Forgetting. Journal of Memory and Language, 2003, 49, 415–445.  Bài nghiên cứu",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bài nghiên cứu",
+                  "https://doi.org/10.1016/j.jml.2003.08.006"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[13] Bộ Cựu chiến binh Hoa Kỳ. Whole Health Library. Autogenic Training. Mục What It Is, tr. 1.  Sáu bài tập",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Sáu bài tập",
+                  "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/autogenic-training.pdf"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[14] Đại học Sư phạm Quốc gia Krasnoyarsk mang tên V. P. Astafyev. Tài liệu thực tập, 2019. Phương pháp số 7, ghi nhớ 10 từ của A. R. Luria.  Quy trình",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Quy trình",
+                  "https://elib.kspu.ru/get/73256#page=66"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[15] Alzheimer’s Disease Neuroimaging Initiative. ADNI GO Procedures Manual. Trắc nghiệm học lời qua thính giác của Rey, tr. 132.  Quy trình",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Quy trình",
+                  "https://adni.loni.usc.edu/wp-content/uploads/2024/02/ADNI_GO_Procedures_Manual.pdf#page=136"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[16] R. P. C. Kessels và cộng sự. The Backward Span of the Corsi Block-Tapping Task and Its Association with the WAIS-III Digit Span. Assessment, 2008, 15, 426–434.  Bài nghiên cứu",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bài nghiên cứu",
+                  "https://pubmed.ncbi.nlm.nih.gov/18483192/"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[17] J. Dunlosky và cộng sự. Improving Students’ Learning With Effective Learning Techniques. Psychological Science in the Public Interest, 2013, 14, 4–58.  Bài tổng quan",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bài tổng quan",
+                  "https://pubmed.ncbi.nlm.nih.gov/26173288/"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[18] K. Kovacs, C. Pléh. William Stern: The Relevance of His Program of ‘Differential Psychology’ for Contemporary Intelligence Measurement and Research. 2023, mục 5.  Bài nghiên cứu",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Bài nghiên cứu",
+                  "https://pmc.ncbi.nlm.nih.gov/articles/PMC10054024/"
+                ]
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": "[19] L. M. Terman. The Measurement of Intelligence, 1916. Về hệ số nhân 100, xem thêm Intelligence: Measurement, Theory, and Public Policy, R. L. Linn chủ biên, 1989, tr. 15.  Terman  Lịch sử công thức",
+              "style": "bibliography",
+              "links": [
+                [
+                  "Terman",
+                  "https://www.gutenberg.org/files/20662/20662-h/20662-h.htm"
+                ],
+                [
+                  "Lịch sử công thức",
+                  "https://gwern.net/doc/iq/1989-linn-intelligencemeasurementtheoryandpublicpolicy.pdf#page=21"
+                ]
+              ]
+            }
+          ],
+          "related": []
+        }
+      ]
+    }
+  ]
+}
