@@ -163,6 +163,33 @@
 }
 .study-heading { padding: 9px 0 12px; }
 .study-heading h1 { font-size: clamp(1.75rem, 6.5vw, 3.15rem); overflow-wrap: anywhere; }
+.foundation-guide, .foundation-reading {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.foundation-guide { margin: 0 0 14px; }
+.foundation-guide > summary { padding: 12px 15px; color: var(--forest); font-weight: 700; cursor: pointer; }
+.foundation-guide > .foundation-reading { border: 0; padding-top: 0; }
+.foundation-reading { padding: clamp(14px, 4vw, 26px); overflow-wrap: anywhere; }
+.foundation-reading > h2 { font-size: clamp(1.12rem, 3.7vw, 1.45rem); margin: 1.25em 0 .45em; }
+.foundation-reading > h2:first-child { margin-top: 0; }
+.foundation-reading > p { margin: .65em 0; }
+.foundation-reading > figure { margin: 16px 0; }
+.foundation-reading > figure img { width: 100%; height: auto; }
+.foundation-reading figcaption { margin-top: 6px; color: var(--muted); font-size: .88rem; }
+.foundation-reading .foundation-note,
+.foundation-reading .foundation-outline,
+.foundation-reading .foundation-quote {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--pale-green);
+}
+.foundation-reading .foundation-quote { border-inline-start: 3px solid var(--green); }
+.foundation-reading .foundation-formula { font-weight: 700; color: var(--forest); }
+.foundation-reading .foundation-answer { padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
+.foundation-extra { margin-top: 14px; }
 .study-list { display: grid; gap: 7px; }
 .study-row, .study-message {
   display: flex;

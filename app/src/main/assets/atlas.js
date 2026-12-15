@@ -134,8 +134,8 @@ function route() {
   if (kind === "personal" && path.length <= 2) {
     return {tab:kind, path:"#/personal", section:["notes", "documents"].includes(id) ? id : "favorites"};
   }
-  if (kind === "knowledge" && id === "foundation" && branch === "stress-exercises" &&
-      (path.length === 3 || (path.length === 4 && /^exercise-\d{2}$/.test(path[3])))) {
+  if (kind === "knowledge" && id === "foundation" && AtlasStudy.paths.foundation.includes("#/knowledge/foundation/" + branch) &&
+      (path.length === 3 || (path.length === 4 && slug.test(path[3])))) {
     return {tab:kind, path:canonical, section:id, parts:path.slice(1)};
   }
   if (kind === "knowledge" && path.length <= 2) {
@@ -182,9 +182,9 @@ function pageIndex(language) {
   if (!indexes.has(language)) {
     const pending = Promise.all([
       catalogue(language, "people"), catalogue(language, "diagnosis"), catalogue(language, "interventions"), attributions(),
-      catalogue(language, "stress-exercises"),
-    ]).then(([people, diagnosis, interventions, attributionPack, stress]) =>
-      AtlasCatalog.build(people, diagnosis, interventions, attributionPack, stress, language, messages[language]));
+      catalogue(language, "stress-exercises"), catalogue(language, "foundation"),
+    ]).then(([people, diagnosis, interventions, attributionPack, stress, foundation]) =>
+      AtlasCatalog.build(people, diagnosis, interventions, attributionPack, stress, foundation, language, messages[language]));
     indexes.set(language, pending.catch(error => {
       indexes.delete(language);
       throw error;
@@ -408,8 +408,10 @@ async function render() {
     } else if (next.tab === "personal") {
       screen.innerHTML = AtlasPersonal.personal(next.section);
     } else if (next.tab === "knowledge") {
-      screen.innerHTML = next.parts.length >= 2 ? AtlasStress.page(packs.get("stress-exercises-" + locale), next.parts[2]) :
-        AtlasStudy.knowledge(next.section, locale, index);
+      const [,course,article] = next.parts;
+      if (course === "stress-exercises") screen.innerHTML = AtlasStress.page(packs.get("stress-exercises-" + locale), article);
+      else if (course) screen.innerHTML = AtlasFoundation.page(packs.get("foundation-" + locale),course,article);
+      else screen.innerHTML = AtlasStudy.knowledge(next.section, locale, index);
       AtlasStudy.connectKnowledge(screen, index, m);
     } else if (next.tab === "quiz") {
       AtlasQuiz.mount(quiz, (bank,manage) => {
@@ -519,7 +521,10 @@ window.atlasBack = () => {
     return true;
   }
   if (currentRoute.tab === "home") return false;
-  if (currentRoute.tab === "knowledge") location.replace(AtlasStress.parent(currentRoute.parts));
+  if (currentRoute.tab === "knowledge") {
+    const path = currentRoute.path;
+    location.replace(path === "#/knowledge" ? "#/home" : path.slice(0,path.lastIndexOf("/")));
+  }
   else if (currentRoute.tab === "quiz") location.replace(AtlasQuiz.parent(currentRoute.parts));
   else if (currentRoute.tab === "personal" && currentRoute.section !== "favorites") location.replace("#/personal");
   else location.replace("#/home");

@@ -1,7 +1,7 @@
 "use strict";
 
 const AtlasCatalog = (() => {
-  function build(people, diagnosis, interventions, attributionPack, stress, language, m) {
+  function build(people, diagnosis, interventions, attributionPack, stress, foundation, language, m) {
     const pages = new Map();
     const authors = new Map();
     const names = new Map(attributionPack.identities.map(author => [author.id, author[language]]));
@@ -85,9 +85,25 @@ const AtlasCatalog = (() => {
     add("#/knowledge", ui.knowledge, "knowledge");
     for (const key of Object.keys(AtlasStudy.paths)) add("#/knowledge/" + key, ui[key], "knowledge");
     AtlasStress.register(stress, add);
+    AtlasFoundation.register(foundation, add);
     add("#/quiz", ui.quiz, "quiz");
     add("#/home", ui.home, "home");
     add("#/personal", ui.personal, "personal");
+
+    const studyLinks = new Map();
+    function connectStudy(from,to) {
+      if (!studyLinks.has(from.path)) studyLinks.set(from.path,new Set());
+      studyLinks.get(from.path).add(to);
+    }
+
+    for (const page of pages.values()) {
+      for (const target of page.studyLinks || []) {
+        const other = pages.get(target);
+        if (!other) continue;
+        connectStudy(page,other);
+        connectStudy(other,page);
+      }
+    }
 
     function related(page) {
       const sections = [];
@@ -102,6 +118,14 @@ const AtlasCatalog = (() => {
         for (const [category, entries] of links) {
           sections.push({category, name:names.get(authorId), direct:direct.includes(authorId), entries:Array.from(entries.values())});
         }
+      }
+      const byCategory = new Map();
+      for (const entry of studyLinks.get(page.path) || []) {
+        if (!byCategory.has(entry.category)) byCategory.set(entry.category,[]);
+        byCategory.get(entry.category).push(entry);
+      }
+      for (const [category, entries] of byCategory) {
+        sections.push({category, name:categories[category], direct:true, entries});
       }
       return sections;
     }

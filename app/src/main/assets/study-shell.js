@@ -8,9 +8,9 @@ const AtlasStudy = (() => {
       people: "Tác giả và trường phái", diagnosis: "Công cụ và phương pháp",
       interventions: "Kỹ thuật và quy trình", knowledgeDescription: "Chủ đề và thuật ngữ",
       library: "Thư viện", resume: "Đọc tiếp", open: "Mở bài", explore: "Mở thư viện",
-      intro: "Thư viện tâm lý học", search: "Tìm bài tập",
+      intro: "Thư viện tâm lý học", search: "Tìm môn học, câu hỏi hoặc bài tập",
       foundation: "Kiến thức nền tảng", terms: "Thuật ngữ", references: "Tài liệu học tập",
-      foundationNote: "Bài tập vượt qua stress",
+      foundationNote: "Câu hỏi ôn tập và bài tập vượt qua stress",
       future: "Tính năng sẽ được cập nhật trong phiên bản sau.",
       related: "Kiến thức liên quan", author: "Tất cả kỹ thuật của tác giả",
     },
@@ -21,15 +21,19 @@ const AtlasStudy = (() => {
       interventions: "Техники и процедуры", knowledgeDescription: "Темы и термины",
       tileTitles: {diagnosis:"Диагностика", interventions:"Интервенции"},
       library: "Библиотека", resume: "Продолжить чтение", open: "Открыть", explore: "Открыть библиотеку",
-      intro: "Библиотека психологии", search: "Поиск упражнений",
+      intro: "Библиотека психологии", search: "Поиск дисциплин, вопросов и упражнений",
       foundation: "Основы психологии", terms: "Термины", references: "Учебные материалы",
-      foundationNote: "Упражнения для преодоления стресса",
+      foundationNote: "Вопросы для подготовки и упражнения для преодоления стресса",
       future: "Этот раздел появится в одном из следующих обновлений.",
       related: "Связанные материалы", author: "Все техники автора",
     },
   };
 
-  const paths = {foundation:["#/knowledge/foundation/stress-exercises"], terms:[], references:[]};
+  const paths = {foundation:[
+    "#/knowledge/foundation/developmental-psychology",
+    "#/knowledge/foundation/general-psychology",
+    "#/knowledge/foundation/stress-exercises",
+  ], terms:[], references:[]};
   const nav = ["quiz", "exam", "home", "personal", "ai-client"];
   const upcoming = new Set(["exam", "ai-client"]);
   const symbols = {
@@ -124,7 +128,7 @@ const AtlasStudy = (() => {
       return backLink("#/knowledge", c.knowledge) + heading(c[group]) +
         '<div class="study-list">' + paths[group].map(path => {
           const page = index.pages.get(path);
-          return linkRow(path, page.title, "", "book");
+          return linkRow(path, page.title, page.detail, "book");
         }).join("") + '</div>';
     }
     const rows = Object.keys(paths).map(key =>
@@ -141,13 +145,13 @@ const AtlasStudy = (() => {
     if (!input) return;
     const groups = screen.querySelector("#knowledge-groups");
     const results = screen.querySelector("#knowledge-results");
-    const entries = [...index.pages.values()].filter(page => page.path.startsWith(AtlasStress.path));
+    const entries = [...index.pages.values()].filter(page => page.category === "knowledge" && page.searchable);
     input.addEventListener("input", () => {
       const words = filterValue(input.value).split(/\s+/).filter(Boolean);
       groups.hidden = words.length > 0;
       results.hidden = words.length === 0;
-      results.innerHTML = entries.filter(page => words.every(word => filterValue(page.title).includes(word)))
-        .map(page => linkRow(page.path, page.title, index.categories[page.category], categoryIcon(page.category))).join("") ||
+      results.innerHTML = entries.filter(page => words.every(word => filterValue(page.title + " " + (page.detail || "")).includes(word)))
+        .map(page => linkRow(page.path, page.title, page.detail || index.categories.knowledge, "book")).join("") ||
         '<p class="empty">' + escapeHtml(m.none) + '</p>';
     });
   }
@@ -159,7 +163,8 @@ const AtlasStudy = (() => {
       icon("chain") + escapeHtml(c.related) + '</h2></div>' + groups.map(({category, name, direct, entries}) =>
         '<details class="study-related-group"' + (direct && entries.length <= 9 ? ' open' : '') + '><summary>' +
         '<span class="study-glyph">' + icon(categoryIcon(category)) + '</span><strong>' +
-        escapeHtml(name) + '<span>' + escapeHtml(index.categories[category]) + '</span></strong><small>' +
+        escapeHtml(name) + (name === index.categories[category] ? "" : '<span>' + escapeHtml(index.categories[category]) + '</span>') +
+        '</strong><small>' +
         entries.length + '</small></summary>' +
         '<div class="study-list">' + entries.map(page => linkRow(page.path, page.title,
           page.kind === "intervention-author" ? c.author : page.detail, categoryIcon(category), "study-related-link")).join("") +

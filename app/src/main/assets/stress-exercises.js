@@ -16,16 +16,10 @@ const AtlasStress = (() => {
 
   function register(pack,add) {
     const {title} = labels[pack.locale];
-    add(path,title,"knowledge");
+    add(path,title,"knowledge",{searchable:true});
     for (const exercise of pack.exercises) {
-      add(path + "/" + exercise.id,exercise.title,"knowledge",{detail:title,recent:true});
+      add(path + "/" + exercise.id,exercise.title,"knowledge",{detail:title,recent:true,searchable:true});
     }
-  }
-
-  function parent(parts) {
-    if (parts.length === 3) return path;
-    if (parts.length === 2) return foundation;
-    return parts.length === 1 ? "#/knowledge" : "#/home";
   }
 
   function page(pack,id) {
@@ -45,5 +39,5 @@ const AtlasStress = (() => {
         exercise.pages.join(", ")) + '</p></section></article>';
   }
 
-  return {path,register,parent,page};
+  return {register,page};
 })();
